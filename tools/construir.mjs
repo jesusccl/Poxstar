@@ -55,6 +55,8 @@ const img = (ruta, base, alt, extra = '') => { const [w, h] = tam(ruta); return 
 const url = (j, base) => (j.externo ? j.url : base + j.url);
 const ext = j => (j.externo ? ' target="_blank" rel="noopener"' : '');
 const ficha = (j, base) => `${base}juegos/${j.id}/`;
+// anclajes de la portada anterior (poxstar.com/#jugar, #furious, #lemuy…) que siguen llevando al juego
+const ANCLAS = { 'furious-cars-2': 'furious', 'republica-de-lemuy': 'lemuy', 'furious-cars': 'jugar' };
 const heroImg = j => j.hero || (j.capturas[0] && j.capturas[0].img) || j.portada;
 const ogImg = j => (existsSync(join(RAIZ, `img/og/${j.id}.jpg`)) ? `img/og/${j.id}.jpg` : heroImg(j));
 
@@ -113,7 +115,7 @@ function bloqueDestacados() {
 function tarjeta(j, base, grande) {
   const buscar = norm([j.titulo, j.subtitulo, j.resumen, j.descripcion, generos(j), modos(j), ...(j.palabras || []), ...j.etiquetas].join(' '));
   return `
-      <article class="tarjeta${grande ? ' tarjeta-grande' : ''}" data-juego="${j.id}" data-alta="${j.alta}" data-generos="${j.generos.join(' ')}" data-modos="${j.modos.join(' ')}" data-tags="${j.etiquetas.join(' ')}" data-tactil="${j.compat.tactil ? 1 : 0}" data-arcade="${j.arcade ? 1 : 0}" data-buscar="${esc(buscar)}" style="--a1:${j.acento.a};--a2:${j.acento.b};--a3:${j.acento.c}">
+      <article class="tarjeta${grande ? ' tarjeta-grande' : ''}" id="${ANCLAS[j.id] || j.id}" data-juego="${j.id}" data-alta="${j.alta}" data-generos="${j.generos.join(' ')}" data-modos="${j.modos.join(' ')}" data-tags="${j.etiquetas.join(' ')}" data-tactil="${j.compat.tactil ? 1 : 0}" data-arcade="${j.arcade ? 1 : 0}" data-buscar="${esc(buscar)}" style="--a1:${j.acento.a};--a2:${j.acento.b};--a3:${j.acento.c}">
         <a class="tarjeta-img" href="${url(j, base)}"${ext(j)} tabindex="-1" aria-hidden="true">${img(j.portada, base, '', 'loading="lazy" decoding="async"')}</a>
         <div class="tarjeta-tags">${insignias(j)}</div>
         <button class="fav" type="button" data-fav="${j.id}" aria-pressed="false" aria-label="Guardar ${esc(j.titulo)} en favoritos">${SVG.estrella}</button>

@@ -985,11 +985,11 @@
         }
       ],
       "compat": {
-        "tactil": null,
+        "tactil": true,
         "teclado": true,
         "mando": false,
         "horizontal": false,
-        "comprobado": "Ratón o teclado; táctil por comprobar"
+        "comprobado": "Probado con toques emulados (Pixel 7 en Chromium): las piezas se toman tocándolas. También ratón o teclado."
       },
       "guardado": {
         "tipo": "record",

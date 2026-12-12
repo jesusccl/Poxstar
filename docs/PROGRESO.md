@@ -48,16 +48,26 @@ este entorno; `main` sirve de respaldo).
 7. Imágenes: capturas reales nuevas y Open Graph 1200×630 (agente «imagenes»).
 8. SEO, 404, accesibilidad, rendimiento, pruebas en 8 tamaños, documentación.
 
-## Estado
+## Estado (12-12-2026)
 
 - [x] Fase 1 auditoría
-- [ ] Datos + generador
-- [ ] Core
-- [ ] Portal
-- [ ] Mi PoxStar y logros
-- [ ] Integración en juegos
-- [ ] Pichanga (agente)
-- [ ] Imágenes (agente)
-- [ ] Fichas por juego, SEO, 404
-- [ ] Pruebas y medición final
-- [ ] Documentación
+- [x] Datos + generador
+- [x] Core
+- [x] Portal
+- [x] Mi PoxStar y logros
+- [x] Integración en juegos (10 internos; evento piloto en Battle Universe)
+- [x] Pichanga: copiar código, WhatsApp, QR local
+- [x] Imágenes: capturas nuevas y Open Graph 1200×630
+- [x] Fichas por juego, SEO, 404, anclajes antiguos
+- [x] Pruebas y medición (ver docs/PRUEBAS.md)
+- [x] Documentación
+- [ ] Publicar en producción (`main`): **pendiente de autorización**
+
+## Pendiente / ideas
+
+- Más eventos desde los juegos (sector ganado en BU, gol en Pichanga…) para
+  logros en el momento, no al volver a la portada.
+- Probar en teléfonos reales, Safari y Firefox.
+- BREACH // 2044: en móvil la cabecera del juego se sale por la derecha (ya
+  pasaba antes; no se tocó el juego).
+- Rankings globales: requieren backend (ver docs/DESPLIEGUE.md).
