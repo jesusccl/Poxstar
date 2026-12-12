@@ -4,43 +4,37 @@ Página oficial de **PoxStar**, estudio indie de videojuegos de AugustoCLive.
 Sitio estático servido desde GitHub Pages en [poxstar.com](https://poxstar.com),
 con los juegos jugables directamente en el navegador.
 
-## 🏠 La portada
+## 🏠 La portada (PoxStar 2.0)
 
-Rediseñada en octubre de 2026 para ser más ligera: fondo claro (u oscuro, con
-el botón de la barra o según el sistema), una sola tipografía —Archivo,
-variable— y casi nada que se mueva solo. De arriba abajo:
+La portada, las fichas de cada juego, Mi PoxStar y la 404 se **generan** desde
+`data/juegos.json` y `data/novedades.json` con:
 
-- **Portada** (`#top`): la de siempre, con menos peso. Franja naranja
-  `#FF4A1C` (en los dos temas, con el texto siempre negro), los rótulos en
-  mono —«Estudio independiente», «// Estudio de AugustoCLive», «11 juegos ·
-  jugables»—, la ficha negra con la estrella, «poxstar» en grande (las letras
-  suben una vez al cargar), «// Since 2026 · por AugustoCLive», el lema
-  «Construimos juegos pequeños con ideas grandes», los botones a los juegos y
-  al canal, el gran estreno (Pichanga, `#pichanga`) con el césped a rayas, la
-  fila de datos y la cinta con los juegos. La ficha con la estrella también
-  es el logo de la barra y del pie.
-- **Juegos** (`#juegos`): la novedad, Battle Universe, a lo ancho
-  (`#battle-universe`), y Polemon, Furious Cars 2, República de Lemuy y Putup
-  en tarjetas grandes (`#polemon`, `#furious`, `#lemuy`, `#putup`), cada una
-  con «Jugar» y «Ver capturas», que abre una ficha (`<dialog>`) con la galería,
-  el texto largo y los datos. Debajo, los cinco arcades con su portada
-  (Furious Cars 1 es `#jugar`).
-- **Canal** (`#canal`): el canal de YouTube de AugustoCLive —avatar,
-  suscriptores, botón de suscribirse, el último vídeo y la lista de los seis
-  últimos—. Ver [Canal de YouTube](#-canal-de-youtube).
-- **Estudio** (`#estudio`) y **comunidad** (`#comunidad`): quién hace PoxStar,
-  Discord, YouTube y el correo.
+```bash
+node tools/construir.mjs
+```
 
-Con la versión anterior se fueron las franjas a pantalla completa de cada juego
-con sus carruseles, la cinta, el cursor propio, el grano, el panel de tweaks
-(`tweaks.js`), el juego embebido y el formulario del boletín, que no mandaba
-nada a ningún sitio. Las anclas de siempre siguen llevando a su juego.
+El generador reescribe los bloques entre `<!-- gen:NOMBRE -->` y
+`<!-- /gen:NOMBRE -->` de `index.html` (no edites a mano lo que hay dentro),
+escribe `juegos/<id>/index.html`, `mi-poxstar.html`, `404.html`, `sitemap.xml` y
+el catálogo dentro de `js/poxstar-core.js`. El bloque del canal
+(`<!-- canal:inicio -->`) sigue siendo del bot de YouTube.
 
-Las portadas de los arcades (`img/arcade-*.webp`, 800×500) son capturas de los
-juegos en marcha; las de las tarjetas grandes (`img/card-*.webp`, 960×540) son
-versiones reducidas de una captura de cada uno. Las fichas de capturas se
-generaron una vez a partir de las imágenes de `img/` y ahora son HTML normal
-dentro de `index.html`, entre `<!-- fichas:inicio -->` y `<!-- fichas:fin -->`.
+De arriba abajo: cabecera de marca con la animación del logo, carrusel de
+destacados (Pichanga, Battle Universe, Polemon, Furious Cars 2, República de
+Lemuy, Putup), accesos rápidos y «Dame una sorpresa», «Continuar jugando»,
+catálogo con buscador, filtros y orden, POXSTAR ARCADE, novedades, Lemuy,
+canal, estudio y pie. En móvil hay una barra inferior.
+
+Archivos: `css/poxstar.css`, `js/tema.js` (tema claro/oscuro y Halloween; va en
+línea en el `<head>`), `js/portal.js` (portada), `js/poxstar-core.js` (perfil,
+logros, eventos), `js/mi-poxstar.js`, `js/pagina-juego.js`.
+
+Más documentación: [CHANGELOG.md](CHANGELOG.md),
+[docs/AGREGAR-JUEGOS.md](docs/AGREGAR-JUEGOS.md),
+[docs/POXSTAR-CORE.md](docs/POXSTAR-CORE.md),
+[docs/SISTEMA-LOGROS.md](docs/SISTEMA-LOGROS.md),
+[docs/PRUEBAS.md](docs/PRUEBAS.md), [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md) y
+[docs/PROGRESO.md](docs/PROGRESO.md).
 
 ## 📺 Canal de YouTube
 
@@ -408,7 +402,17 @@ degradados, no con sombras desenfocadas enormes.
 
 ```
 .
-├── index.html          # Página principal (el bloque del canal lo escribe tools/canal.mjs)
+├── index.html          # Portada (bloques gen:* los escribe tools/construir.mjs; el del canal, tools/canal.mjs)
+├── mi-poxstar.html     # Perfil local (generado)
+├── 404.html            # Página no encontrada (generada)
+├── juegos/<id>/        # Una ficha por juego (generadas)
+├── data/juegos.json    # Catálogo: fuente única de los juegos
+├── data/novedades.json # Novedades con fecha real
+├── tools/construir.mjs # Generador de portada, fichas, perfil, 404, core y sitemap
+├── css/poxstar.css     # Estilos del sitio
+├── js/                 # poxstar-core.js, portal.js, mi-poxstar.js, pagina-juego.js, tema.js
+├── docs/               # Agregar juegos, core, logros, pruebas, despliegue, progreso
+├── CHANGELOG.md        # Cambios
 ├── polemon.html        # Juego 03 — empaquetado desde jesusccl/Concurso (ver arriba)
 ├── furious-cars-2.html # Juego 04 — copia de jesusccl/miprogramagpt (ver arriba)
 ├── pichanga.html       # Juego 01 — fútbol online, un solo archivo hecho aquí
@@ -422,7 +426,7 @@ degradados, no con sombras desenfocadas enormes.
 ├── build-putup.cjs     # Genera putup.html desde outputs/putup/
 ├── outputs/            # Material de Putup tal y como sale de su compilación
 ├── launcher.html       # Launcher web (no enlazado desde la home)
-├── img/                # Capturas de los juegos, tarjetas (card-*) y portadas de los arcades (arcade-*)
+├── img/                # Capturas, tarjetas (card-*), arcades (arcade-*), Open Graph por juego (og/)
 ├── tools/canal.mjs     # Trae los últimos vídeos de YouTube a la portada
 ├── mods/agentes/       # Mod de Claude Code: panel con los agentes trabajando (ver PROYECTO.md)
 ├── PROYECTO.md         # Guía para retomar el proyecto desde otro PC

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEON RUNNER — Un botón para invertir la gravedad | PoxStar</title>
+<meta name="description" content="NEON RUNNER: Un botón para invertir la gravedad. Gratis en el navegador, sin descargas. Un juego de PoxStar, el estudio de AugustoCLive.">
+<link rel="canonical" href="https://poxstar.com/juegos/neon-runner/">
+<meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E10" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PoxStar">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://poxstar.com/juegos/neon-runner/">
+<meta property="og:title" content="NEON RUNNER — juega gratis en PoxStar">
+<meta property="og:description" content="Un botón para invertir la gravedad.">
+<meta property="og:image" content="https://poxstar.com/img/og/neon-runner.jpg">
+<meta property="og:image:alt" content="NEON RUNNER">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NEON RUNNER — juega gratis en PoxStar">
+<meta name="twitter:description" content="Un botón para invertir la gravedad.">
+<meta name="twitter:image" content="https://poxstar.com/img/og/neon-runner.jpg">
+<link rel="icon" type="image/svg+xml" href="../../img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap" media="print" onload="this.media='all';this.onload=null">
+<link rel="stylesheet" href="../../css/poxstar.css">
+<script>(function () {
+  var h = document.documentElement, t = null;
+  h.className += ' js';
+  try { t = localStorage.getItem('pox-theme'); } catch (e) {}
+  if (t === 'dark' || t === 'light') h.dataset.theme = t;
+  var d = new Date(), m = d.getMonth(), q = /[?&]halloween=([01])/.exec(location.search);
+  if (q ? q[1] === '1' : (m === 9 || (m === 10 && d.getDate() <= 2))) h.className += ' halloween';
+  document.addEventListener('DOMContentLoaded', function () {
+    var b = document.getElementById('tema');
+    if (!b) return;
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var oscuro = function () { return h.dataset.theme ? h.dataset.theme === 'dark' : mq.matches; };
+    var pinta = function () { b.setAttribute('aria-label', oscuro() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'); };
+    b.addEventListener('click', function () {
+      var nuevo = oscuro() ? 'light' : 'dark';
+      h.dataset.theme = nuevo;
+      try { localStorage.setItem('pox-theme', nuevo); } catch (e) {}
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (x) { x.setAttribute('content', nuevo === 'dark' ? '#0E0E10' : '#FAFAF7'); });
+      pinta();
+    });
+    if (mq.addEventListener) mq.addEventListener('change', pinta);
+    pinta();
+  });
+})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://poxstar.com/#studio","name":"PoxStar","alternateName":"PoxStar Studio","url":"https://poxstar.com/","email":"hola@poxstar.studio","foundingDate":"2026","description":"Estudio independiente de videojuegos de AugustoCLive.","logo":"https://poxstar.com/img/og/poxstar.jpg","founder":{"@type":"Person","name":"AugustoCLive","url":"https://www.youtube.com/@AugustoCLive"},"sameAs":["https://www.youtube.com/@AugustoCLive","https://discord.gg/ANgzAWCRS"]},{"@type":"VideoGame","name":"NEON RUNNER","url":"https://poxstar.com/neon-runner.html","mainEntityOfPage":"https://poxstar.com/juegos/neon-runner/","image":"https://poxstar.com/img/og/neon-runner.jpg","description":"Un botón, dos suelos. Invierte la gravedad para esquivar la ciudad que viene a por ti. Cuanto más lejos llegas, menos margen te queda.","genre":["Arcade","Runner"],"gamePlatform":"Navegador web","applicationCategory":"Game","operatingSystem":"Web","playMode":"SinglePlayer","inLanguage":"es","datePublished":"2026-08-28","dateModified":"2026-08-28","author":{"@id":"https://poxstar.com/#studio"},"publisher":{"@id":"https://poxstar.com/#studio"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PoxStar","item":"https://poxstar.com/"},{"@type":"ListItem","position":2,"name":"Juegos","item":"https://poxstar.com/#juegos"},{"@type":"ListItem","position":3,"name":"NEON RUNNER","item":"https://poxstar.com/juegos/neon-runner/"}]}]}</script>
+</head>
+<body class="pagina-juego">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="wrap cab-fila">
+    <a class="marca" href="../../" aria-label="PoxStar, inicio"><span class="sello" aria-hidden="true"><svg class="estrella" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></span><span aria-hidden="true">poxstar</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="../../#juegos">Juegos</a><a href="../../#arcade">Arcade</a><a href="../../#novedades">Novedades</a><a href="../../#estudio">Estudio</a>
+    </nav>
+    <div class="cab-acciones">
+      <a class="icono" href="../../mi-poxstar.html" aria-label="Mi PoxStar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+      <button class="icono" id="tema" type="button" aria-label="Cambiar a tema oscuro"><svg class="i-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg><svg class="i-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="contenido" class="wrap" style="--a1:#0A0F1E;--a2:#FF4FB0;--a3:#33D6FF">
+  <nav class="migas" aria-label="Estás en"><ol><li><a href="../../">PoxStar</a></li><li><a href="../../#juegos">Juegos</a></li><li><span aria-current="page">NEON RUNNER</span></li></ol></nav>
+
+  <section class="juego-hero">
+    <div class="juego-hero-img"><img src="../../img/arcade-neon-runner-1.webp" width="1440" height="810" alt="Neon Runner: el cubo cian corre por el suelo de neón de una ciudad violeta hacia un obstáculo, con los bloques magenta colgando del techo" fetchpriority="high" decoding="async"></div>
+    <div class="juego-hero-texto">
+      <div class="destacado-tags"><span class="insignia insignia-arcade">Arcade</span></div>
+      <h1>NEON RUNNER</h1>
+      <p class="juego-resumen">Un botón para invertir la gravedad.</p>
+      <p class="tarjeta-meta">Arcade · Runner · Un jugador</p>
+      <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li></ul>
+      <div class="destacado-acciones">
+        <a class="btn btn-primario" href="../../neon-runner.html" data-jugar="neon-runner">Jugar ahora <span aria-hidden="true">→</span></a>
+        <button class="btn btn-borde" type="button" data-fav="neon-runner" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg><span data-fav-texto>Favorito</span></button>
+        <button class="btn btn-borde" type="button" data-compartir>Compartir</button>
+      </div>
+      
+    </div>
+  </section>
+
+  <div class="juego-columnas">
+    <div class="juego-principal">
+      <section aria-labelledby="t-sobre"><h2 id="t-sobre">Sobre el juego</h2><p>Un botón, dos suelos. Invierte la gravedad para esquivar la ciudad que viene a por ti. Cuanto más lejos llegas, menos margen te queda.</p></section>
+      <section aria-labelledby="t-como"><h2 id="t-como">Cómo se juega</h2><p>Cambia de suelo para esquivar los obstáculos el mayor tiempo posible.</p></section>
+      <section aria-labelledby="t-capturas"><h2 id="t-capturas">Capturas</h2>
+        <div class="galeria-pagina">
+          <figure><img src="../../img/arcade-neon-runner-1.webp" width="1440" height="810" alt="Neon Runner: el cubo cian corre por el suelo de neón de una ciudad violeta hacia un obstáculo, con los bloques magenta colgando del techo" loading="lazy" decoding="async"><figcaption><b>Carrera por el suelo.</b> Neon Runner: el cubo cian corre por el suelo de neón de una ciudad violeta hacia un obstáculo, con los bloques magenta colgando del techo</figcaption></figure>
+          <figure><img src="../../img/arcade-neon-runner-2.webp" width="1440" height="810" alt="Neon Runner con la gravedad invertida: el cubo, ahora magenta, flota hacia el techo entre la silueta de rascacielos de neón" loading="lazy" decoding="async"><figcaption><b>Gravedad invertida.</b> Neon Runner con la gravedad invertida: el cubo, ahora magenta, flota hacia el techo entre la silueta de rascacielos de neón</figcaption></figure>
+        </div>
+      </section>
+      
+      <section aria-labelledby="t-logros" data-logros-juego="neon-runner" hidden><h2 id="t-logros">Logros</h2><ul class="logros-lista"></ul></section>
+    </div>
+    <aside class="juego-lado">
+      <section class="panel" aria-labelledby="t-controles"><h2 id="t-controles">Controles</h2>
+        <dl class="controles"><div><dt>Invertir gravedad</dt><dd>Espacio, clic o toque</dd></div></dl></section>
+      <section class="panel" aria-labelledby="t-datos"><h2 id="t-datos">Ficha técnica</h2>
+        <dl class="controles">
+          <div><dt>Género</dt><dd>Arcade · Runner</dd></div>
+          <div><dt>Modalidad</dt><dd>Un jugador</dd></div>
+          <div><dt>Guardado</dt><dd>Guarda tu récord en este navegador. Guarda tu récord.</dd></div>
+          <div><dt>Compatibilidad</dt><dd>README: espacio, clic o toque</dd></div>
+          <div><dt>En PoxStar desde</dt><dd><time datetime="2026-08-28">28 de agosto de 2026</time></dd></div>
+          <div><dt>Última actualización</dt><dd><time datetime="2026-08-28">28 de agosto de 2026</time></dd></div>
+          <div><dt>Precio</dt><dd>Gratis, sin compras</dd></div>
+        </dl></section>
+    </aside>
+  </div>
+
+  <section class="seccion-chica" aria-labelledby="t-rel"><h2 id="t-rel">Si te gusta NEON RUNNER</h2>
+    <div class="rejilla">
+      <article class="tarjeta" id="carrera-loca" data-juego="carrera-loca" data-alta="2026-05-10" data-generos="carreras arcade" data-modos="un-jugador" data-tags="arcade" data-tactil="1" data-arcade="1" data-buscar="carrera loca  carreras sin final en clave neon. endless de carreras en clave neon. otra pista, otro ritmo, la misma regla: aguanta lo maximo posible antes de que la velocidad te coma. carreras · arcade un jugador autos coches carreras conducir neon neon endless infinito arcade" style="--a1:#0A0A14;--a2:#FF4FB0;--a3:#33D6FF">
+        <a class="tarjeta-img" href="../../carrera-loca.html" tabindex="-1" aria-hidden="true"><img src="../../img/arcade-carrera-loca.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></a>
+        <div class="tarjeta-tags"><span class="insignia insignia-arcade">Arcade</span></div>
+        <button class="fav" type="button" data-fav="carrera-loca" aria-pressed="false" aria-label="Guardar Carrera Loca en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></button>
+        <div class="tarjeta-cuerpo">
+          <h3><a href="../../carrera-loca.html">Carrera Loca</a></h3>
+          <p>Carreras sin final en clave neón.</p>
+          <p class="tarjeta-meta">Carreras · Arcade · Un jugador</p>
+          <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li></ul>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-chico" href="../../carrera-loca.html" data-jugar="carrera-loca">Jugar</a>
+            <a class="btn btn-borde btn-chico" href="../../juegos/carrera-loca/">Ficha<span class="oculto"> de Carrera Loca</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-vista="carrera-loca" aria-label="Vista previa de Carrera Loca" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" id="breach-2044" data-juego="breach-2044" data-alta="2026-08-28" data-generos="puzzle arcade" data-modos="un-jugador" data-tags="arcade" data-tactil="1" data-arcade="1" data-buscar="breach // 2044  puzzle de intrusion cyberpunk contra el reloj. recorre la matriz alternando fila y columna, llena el bufer y sube los demones antes de que el ice te expulse. puro nervio y calculo. puzzle · arcade un jugador puzzle hacker cyberpunk matriz logica logica reloj arcade" style="--a1:#05070D;--a2:#00F0FF;--a3:#FF2E97">
+        <a class="tarjeta-img" href="../../breach-2044.html" tabindex="-1" aria-hidden="true"><img src="../../img/arcade-breach.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></a>
+        <div class="tarjeta-tags"><span class="insignia insignia-arcade">Arcade</span></div>
+        <button class="fav" type="button" data-fav="breach-2044" aria-pressed="false" aria-label="Guardar BREACH // 2044 en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></button>
+        <div class="tarjeta-cuerpo">
+          <h3><a href="../../breach-2044.html">BREACH // 2044</a></h3>
+          <p>Puzzle de intrusión cyberpunk contra el reloj.</p>
+          <p class="tarjeta-meta">Puzzle · Arcade · Un jugador</p>
+          <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li></ul>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-chico" href="../../breach-2044.html" data-jugar="breach-2044">Jugar</a>
+            <a class="btn btn-borde btn-chico" href="../../juegos/breach-2044/">Ficha<span class="oculto"> de BREACH // 2044</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-vista="breach-2044" aria-label="Vista previa de BREACH // 2044" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" id="daemon" data-juego="daemon" data-alta="2026-08-28" data-generos="shooter arcade" data-modos="un-jugador" data-tags="arcade" data-tactil="1" data-arcade="1" data-buscar="daemon  una nave contra oleadas de procesos. oleadas de procesos hostiles contra una sola nave. vectores neon, esquiva constante y un bufer de integridad que no perdona. shooter · arcade un jugador disparos shooter nave oleadas espacio neon neon vectores arcade" style="--a1:#06060F;--a2:#5BE37A;--a3:#FF4FB0">
+        <a class="tarjeta-img" href="../../daemon.html" tabindex="-1" aria-hidden="true"><img src="../../img/arcade-daemon.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></a>
+        <div class="tarjeta-tags"><span class="insignia insignia-arcade">Arcade</span></div>
+        <button class="fav" type="button" data-fav="daemon" aria-pressed="false" aria-label="Guardar DAEMON en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></button>
+        <div class="tarjeta-cuerpo">
+          <h3><a href="../../daemon.html">DAEMON</a></h3>
+          <p>Una nave contra oleadas de procesos.</p>
+          <p class="tarjeta-meta">Shooter · Arcade · Un jugador</p>
+          <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li></ul>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-chico" href="../../daemon.html" data-jugar="daemon">Jugar</a>
+            <a class="btn btn-borde btn-chico" href="../../juegos/daemon/">Ficha<span class="oculto"> de DAEMON</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-vista="daemon" aria-label="Vista previa de DAEMON" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="pie">
+  <div class="wrap pie-fila">
+    <div><a class="marca" href="../../" aria-label="PoxStar, inicio"><span class="sello" aria-hidden="true"><svg class="estrella" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></span><span aria-hidden="true">poxstar</span></a>
+      <p>Juegos pequeños con ideas grandes, hechos en Chile por AugustoCLive.</p></div>
+    <nav class="pie-juegos" aria-label="Juegos"><h2>Juegos</h2><ul><li><a href="../../juegos/pichanga/">Pichanga</a></li><li><a href="../../juegos/battle-universe/">Battle Universe</a></li><li><a href="../../juegos/polemon/">Polemon</a></li><li><a href="../../juegos/furious-cars-2/">Furious Cars 2</a></li><li><a href="../../juegos/republica-de-lemuy/">República de Lemuy</a></li><li><a href="../../juegos/putup/">Putup</a></li><li><a href="../../juegos/carrera-loca/">Carrera Loca</a></li><li><a href="../../juegos/breach-2044/">BREACH // 2044</a></li><li><a href="../../juegos/neon-runner/">NEON RUNNER</a></li><li><a href="../../juegos/daemon/">DAEMON</a></li><li><a href="../../juegos/furious-cars/">Furious Cars 1</a></li></ul></nav>
+    <nav aria-label="Síguenos"><h2>Síguenos</h2><ul><li><a href="https://www.youtube.com/@AugustoCLive" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://discord.gg/ANgzAWCRS" target="_blank" rel="noopener">Discord</a></li><li><a href="../../mi-poxstar.html">Mi PoxStar</a></li></ul></nav>
+  </div>
+  <div class="wrap"><p class="pie-legal">© 2026 PoxStar Studio · by AugustoCLive · Sin anuncios, sin compras, sin cuentas.</p></div>
+</footer>
+<script src="../../js/poxstar-core.js" defer></script>
+<script src="../../js/pagina-juego.js" defer></script>
+</body>
+</html>

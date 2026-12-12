@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi PoxStar — tu perfil, favoritos y logros</title>
+<meta name="description" content="Tu perfil de PoxStar: juegos favoritos, recientes, logros y estadísticas. Se guarda solo en este navegador, sin cuentas.">
+<link rel="canonical" href="https://poxstar.com/mi-poxstar.html">
+<meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E10" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="PoxStar">
+<meta property="og:title" content="Mi PoxStar — tu perfil, favoritos y logros">
+<meta property="og:description" content="Tu perfil de PoxStar: juegos favoritos, recientes, logros y estadísticas. Se guarda solo en este navegador, sin cuentas.">
+<meta property="og:image" content="https://poxstar.com/img/og/poxstar.jpg">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=optional" media="print" onload="this.media='all';this.onload=null">
+<link rel="stylesheet" href="css/poxstar.css">
+<script>(function () {
+  var h = document.documentElement, t = null;
+  h.className += ' js';
+  try { t = localStorage.getItem('pox-theme'); } catch (e) {}
+  if (t === 'dark' || t === 'light') h.dataset.theme = t;
+  var d = new Date(), m = d.getMonth(), q = /[?&]halloween=([01])/.exec(location.search);
+  if (q ? q[1] === '1' : (m === 9 || (m === 10 && d.getDate() <= 2))) h.className += ' halloween';
+  document.addEventListener('DOMContentLoaded', function () {
+    var b = document.getElementById('tema');
+    if (!b) return;
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var oscuro = function () { return h.dataset.theme ? h.dataset.theme === 'dark' : mq.matches; };
+    var pinta = function () { b.setAttribute('aria-label', oscuro() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'); };
+    b.addEventListener('click', function () {
+      var nuevo = oscuro() ? 'light' : 'dark';
+      h.dataset.theme = nuevo;
+      try { localStorage.setItem('pox-theme', nuevo); } catch (e) {}
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (x) { x.setAttribute('content', nuevo === 'dark' ? '#0E0E10' : '#FAFAF7'); });
+      pinta();
+    });
+    if (mq.addEventListener) mq.addEventListener('change', pinta);
+    pinta();
+  });
+})();</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="wrap cab-fila">
+    <a class="marca" href="" aria-label="PoxStar, inicio"><span class="sello" aria-hidden="true"><svg class="estrella" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></span><span aria-hidden="true">poxstar</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#juegos">Juegos</a><a href="#arcade">Arcade</a><a href="#novedades">Novedades</a><a href="#estudio">Estudio</a>
+    </nav>
+    <div class="cab-acciones">
+      <a class="icono" href="mi-poxstar.html" aria-label="Mi PoxStar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+      <button class="icono" id="tema" type="button" aria-label="Cambiar a tema oscuro"><svg class="i-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg><svg class="i-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="contenido" class="wrap perfil">
+  <p class="aviso-local" id="sin-core" hidden>No se pudo cargar el perfil. Los juegos funcionan igual.</p>
+  <p class="aviso-local" id="sin-almacenamiento" hidden>Este navegador no deja guardar datos (modo privado o almacenamiento bloqueado): tu perfil durará solo mientras tengas abierta la página.</p>
+  <section class="perfil-cab" aria-labelledby="nombre">
+    <div class="avatar" id="avatar"></div>
+    <div style="flex:1;min-width:220px">
+      <p class="antetitulo">★ Mi PoxStar</p>
+      <h1 id="nombre" style="font-size:clamp(30px,4vw,46px)">Jugador</h1>
+      <p style="color:var(--ink-2)">Nivel de exploración: <b id="exploracion">0 juegos</b></p>
+      <div class="progreso" role="progressbar" aria-label="Juegos probados" aria-valuemin="0" aria-valuenow="0" aria-valuemax="11" style="margin-top:8px;max-width:420px"><i id="barra-exploracion" style="width:0"></i></div>
+    </div>
+  </section>
+  <dl class="cifras-perfil">
+    <div><dt>Juegos probados</dt><dd id="c-juegos">0</dd></div>
+    <div><dt>Sesiones</dt><dd id="c-sesiones">0</dd></div>
+    <div><dt>Tiempo jugado</dt><dd id="c-tiempo">0 min</dd></div>
+    <div><dt>Logros</dt><dd id="c-logros">0</dd></div>
+  </dl>
+  <p class="nota" style="margin-top:10px">El tiempo y las sesiones cuentan desde que existe Mi PoxStar (diciembre de 2026), no antes.</p>
+
+  <section class="bloque-perfil" aria-labelledby="t-cont"><h2 id="t-cont">Continuar jugando</h2>
+    <div class="fila-h" id="continuar"></div><p class="nota" id="vacio-continuar">Todavía no has jugado desde este navegador. <a href="./#juegos">Elige un juego</a>.</p></section>
+  <section class="bloque-perfil" aria-labelledby="t-fav"><h2 id="t-fav">Mis favoritos</h2>
+    <div class="fila-h" id="favoritos"></div><p class="nota" id="vacio-favoritos">Marca juegos con la estrella del catálogo para tenerlos aquí.</p></section>
+  <section class="bloque-perfil" aria-labelledby="t-logros"><h2 id="t-logros">Mis logros</h2>
+    <ul class="logros-lista" id="logros"></ul>
+    <div class="ficha-acciones"><button class="btn btn-borde" type="button" id="compartir-logros" hidden>Crear tarjeta de mis logros</button><a class="btn btn-borde" id="bajar-logros" download="mis-logros-poxstar.png" hidden>Descargar tarjeta</a></div>
+    <canvas class="lienzo-compartir" id="lienzo-logros" width="1080" height="1080" style="max-width:360px" hidden role="img" aria-label="Tarjeta con tus logros"></canvas></section>
+  <section class="bloque-perfil" aria-labelledby="t-hist"><h2 id="t-hist">Historial por juego</h2>
+    <p class="nota" id="vacio-historial">Aún no hay partidas registradas.</p>
+    <div style="overflow-x:auto"><table class="tabla" id="tabla-historial" hidden><thead><tr><th scope="col">Juego</th><th scope="col">Sesiones</th><th scope="col">Tiempo</th><th scope="col">Última vez</th></tr></thead><tbody id="historial"></tbody></table></div></section>
+
+  <section class="bloque-perfil" aria-labelledby="t-perfil"><h2 id="t-perfil">Perfil</h2>
+    <form id="form-alias" class="campo" style="max-width:420px">
+      <label for="alias">Nombre o alias (opcional)</label>
+      <div style="display:flex;gap:8px"><input class="entrada" id="alias" maxlength="24" autocomplete="nickname"><button class="btn btn-primario" type="submit">Guardar</button></div>
+    </form>
+    <div class="campo"><span style="font-weight:700;font-size:14px">Avatar</span><div class="avatares" id="avatares"></div></div>
+  </section>
+  <section class="bloque-perfil" aria-labelledby="t-pref"><h2 id="t-pref">Preferencias</h2>
+    <label><input type="checkbox" id="p-avisos"> Mostrar avisos al desbloquear logros</label>
+    <label><input type="checkbox" id="p-sonido"> Sonido corto al desbloquear un logro</label>
+  </section>
+  <section class="bloque-perfil" aria-labelledby="t-datos"><h2 id="t-datos">Tus datos</h2>
+    <p class="aviso-local">Todo esto se guarda <b>solo en este navegador</b> (clave <code>poxstar_v1</code>). No hay cuentas ni se envía nada a ningún servidor. Para llevarlo a otro dispositivo, expórtalo e impórtalo allí.</p>
+    <div class="ficha-acciones">
+      <button class="btn btn-borde" type="button" id="exportar">Exportar perfil</button>
+      <label class="btn btn-borde" for="importar">Importar perfil<input id="importar" type="file" accept="application/json,.json" class="oculto"></label>
+      <button class="btn btn-borde peligro" type="button" id="borrar">Borrar perfil</button>
+    </div>
+    <p class="nota" id="estado-datos" role="status"></p>
+    <p class="nota">Borrar el perfil no toca las partidas guardadas de cada juego (Polemon, Putup, récords de los arcades…): esas se quedan como están.</p>
+  </section>
+</main>
+<dialog class="ficha dialogo" id="dlg-borrar" aria-labelledby="borrar-t">
+  <div class="ficha-cab"><h2 id="borrar-t">¿Borrar tu perfil de PoxStar?</h2><form method="dialog"><button class="icono" aria-label="Cancelar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form></div>
+  <div class="ficha-cuerpo">
+    <p>Se borrarán tu nombre, avatar, favoritos, historial y logros de este navegador. Tus partidas de cada juego no se tocan.</p>
+    <div class="campo"><label for="confirmar-texto">Escribe BORRAR para confirmar</label><input class="entrada" id="confirmar-texto" autocomplete="off"></div>
+    <div class="ficha-acciones"><button class="btn btn-borde peligro" type="button" id="confirmar-borrar" disabled>Borrar perfil</button></div>
+  </div>
+</dialog>
+<footer class="pie">
+  <div class="wrap pie-fila">
+    <div><a class="marca" href="" aria-label="PoxStar, inicio"><span class="sello" aria-hidden="true"><svg class="estrella" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></span><span aria-hidden="true">poxstar</span></a>
+      <p>Juegos pequeños con ideas grandes, hechos en Chile por AugustoCLive.</p></div>
+    <nav class="pie-juegos" aria-label="Juegos"><h2>Juegos</h2><ul><li><a href="juegos/pichanga/">Pichanga</a></li><li><a href="juegos/battle-universe/">Battle Universe</a></li><li><a href="juegos/polemon/">Polemon</a></li><li><a href="juegos/furious-cars-2/">Furious Cars 2</a></li><li><a href="juegos/republica-de-lemuy/">República de Lemuy</a></li><li><a href="juegos/putup/">Putup</a></li><li><a href="juegos/carrera-loca/">Carrera Loca</a></li><li><a href="juegos/breach-2044/">BREACH // 2044</a></li><li><a href="juegos/neon-runner/">NEON RUNNER</a></li><li><a href="juegos/daemon/">DAEMON</a></li><li><a href="juegos/furious-cars/">Furious Cars 1</a></li></ul></nav>
+    <nav aria-label="Síguenos"><h2>Síguenos</h2><ul><li><a href="https://www.youtube.com/@AugustoCLive" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://discord.gg/ANgzAWCRS" target="_blank" rel="noopener">Discord</a></li><li><a href="mi-poxstar.html">Mi PoxStar</a></li></ul></nav>
+  </div>
+  <div class="wrap"><p class="pie-legal">© 2026 PoxStar Studio · by AugustoCLive · Sin anuncios, sin compras, sin cuentas.</p></div>
+</footer>
+<script type="application/json" id="datos-juegos">[{"id":"pichanga","titulo":"Pichanga","url":"pichanga.html","externo":false,"arcade":false,"alta":"2026-10-08","generos":["deportes","futbol"],"modos":["online","local","un-jugador"],"etiquetas":["estreno","multijugador","destacado"],"tactil":true,"guardado":"preferencias","portada":"img/pichanga-portada.webp","capturas":["img/pichanga-jugada.webp","img/pichanga-partido.webp","img/pichanga-menu.webp","img/pichanga-portada.webp"],"resumen":"Fútbol 2D online con tus amigos: abres una sala, pasas el código y a la cancha.","acento":{"a":"#2F7E35","b":"#F4F1E8","c":"#FF6B2C"}},{"id":"battle-universe","titulo":"Battle Universe","url":"battle-universe.html","externo":false,"arcade":false,"alta":"2026-10-18","generos":["estrategia","espacio"],"modos":["un-jugador"],"etiquetas":["nuevo","destacado"],"tactil":true,"guardado":"progreso","portada":"img/card-bu.webp","capturas":["img/bu-titulo.webp","img/bu-origen.webp","img/bu-batalla.webp","img/bu-abismo.webp","img/bu-nebulosa.webp","img/bu-gigantes.webp"],"resumen":"Estrategia espacial en tiempo real: conquista la galaxia planeta a planeta.","acento":{"a":"#1B2A6B","b":"#7B5CFF","c":"#FF7A5C"}},{"id":"polemon","titulo":"Polemon","url":"polemon.html","externo":false,"arcade":false,"alta":"2026-10-04","generos":["rpg","aventura"],"modos":["un-jugador"],"etiquetas":["destacado"],"tactil":true,"guardado":"progreso","portada":"img/polemon-portada.webp","capturas":["img/polemon-titulo.webp","img/polemon-pueblo.webp","img/polemon-inicial.webp","img/polemon-combate.webp","img/polemon-captura.webp","img/polemon-gimnasio.webp"],"resumen":"RPG de criaturas como los de Game Boy: 121 especies, ocho gimnasios y la Liga.","acento":{"a":"#1A2A6C","b":"#F7D046","c":"#E8483A"}},{"id":"furious-cars-2","titulo":"Furious Cars 2","url":"furious-cars-2.html","externo":false,"arcade":false,"alta":"2026-10-02","generos":["carreras","3d"],"modos":["un-jugador"],"etiquetas":["destacado"],"tactil":true,"guardado":"record","portada":"img/card-fc2.webp","capturas":["img/fc2-peloton.webp","img/fc2-garaje.webp","img/fc2-parrilla.webp","img/fc2-gradas.webp","img/fc2-nitro.webp","img/fc2-cabina.webp"],"resumen":"Carreras arcade en 3D por circuitos chilenos, con nitro, derrapes y modo libre.","acento":{"a":"#C3201D","b":"#141414","c":"#F2B705"}},{"id":"republica-de-lemuy","titulo":"República de Lemuy","url":"https://dell.taila1b256.ts.net/","externo":true,"arcade":false,"alta":"2026-09-11","generos":["mmo","accion","aventura"],"modos":["online"],"etiquetas":["multijugador","destacado"],"tactil":true,"guardado":"servidor","portada":"img/card-lemuy.webp","capturas":["img/lemuy-puqueldon.webp","img/lemuy-combate.webp","img/lemuy-isla.webp","img/lemuy-legendarios.webp","img/lemuy-clases.webp","img/lemuy-chulchuy.webp"],"resumen":"MMO de acción y conquista en la isla de Lemuy, Chiloé, con mitología chilota.","acento":{"a":"#2F6B3A","b":"#1E5F7A","c":"#C9A66B"}},{"id":"putup","titulo":"Putup","url":"putup.html","externo":false,"arcade":false,"alta":"2026-09-22","generos":["simulacion","arcade","cartas"],"modos":["un-jugador"],"etiquetas":["destacado"],"tactil":true,"guardado":"progreso","portada":"img/card-putup.webp","capturas":["img/putup-casa.webp","img/putup-biblioteca.webp","img/putup-salto.webp","img/putup-polenom.webp","img/putup-editor.webp","img/putup-ritmo.webp"],"resumen":"Simulador de creador: graba, edita y publica para hacer crecer tu canal.","acento":{"a":"#16152B","b":"#58E07A","c":"#FFB84D"}},{"id":"carrera-loca","titulo":"Carrera Loca","url":"carrera-loca.html","externo":false,"arcade":true,"alta":"2026-05-10","generos":["carreras","arcade"],"modos":["un-jugador"],"etiquetas":["arcade"],"tactil":true,"guardado":"record","portada":"img/arcade-carrera-loca.webp","capturas":["img/arcade-carrera-loca-1.webp","img/arcade-carrera-loca-2.webp"],"resumen":"Carreras sin final en clave neón.","acento":{"a":"#0A0A14","b":"#FF4FB0","c":"#33D6FF"}},{"id":"breach-2044","titulo":"BREACH // 2044","url":"breach-2044.html","externo":false,"arcade":true,"alta":"2026-08-28","generos":["puzzle","arcade"],"modos":["un-jugador"],"etiquetas":["arcade"],"tactil":true,"guardado":"record","portada":"img/arcade-breach.webp","capturas":["img/arcade-breach-1.webp","img/arcade-breach-2.webp"],"resumen":"Puzzle de intrusión cyberpunk contra el reloj.","acento":{"a":"#05070D","b":"#00F0FF","c":"#FF2E97"}},{"id":"neon-runner","titulo":"NEON RUNNER","url":"neon-runner.html","externo":false,"arcade":true,"alta":"2026-08-28","generos":["arcade","runner"],"modos":["un-jugador"],"etiquetas":["arcade"],"tactil":true,"guardado":"record","portada":"img/arcade-neon-runner.webp","capturas":["img/arcade-neon-runner-1.webp","img/arcade-neon-runner-2.webp"],"resumen":"Un botón para invertir la gravedad.","acento":{"a":"#0A0F1E","b":"#FF4FB0","c":"#33D6FF"}},{"id":"daemon","titulo":"DAEMON","url":"daemon.html","externo":false,"arcade":true,"alta":"2026-08-28","generos":["shooter","arcade"],"modos":["un-jugador"],"etiquetas":["arcade"],"tactil":true,"guardado":"record","portada":"img/arcade-daemon.webp","capturas":["img/arcade-daemon-1.webp","img/arcade-daemon-2.webp"],"resumen":"Una nave contra oleadas de procesos.","acento":{"a":"#06060F","b":"#5BE37A","c":"#FF4FB0"}},{"id":"furious-cars","titulo":"Furious Cars 1","url":"furious-cars.html","externo":false,"arcade":true,"alta":"2026-05-10","generos":["carreras","arcade"],"modos":["un-jugador"],"etiquetas":["arcade"],"tactil":true,"guardado":"record","portada":"img/arcade-furious-cars.webp","capturas":["img/arcade-furious-cars-1.webp","img/arcade-furious-cars-2.webp"],"resumen":"Tráfico infinito, tres vidas y un coche azul.","acento":{"a":"#0E2A1A","b":"#2F6BFF","c":"#FFD447"}}]</script>
+<script src="js/poxstar-core.js"></script>
+<script src="js/mi-poxstar.js"></script>
+</body>
+</html>

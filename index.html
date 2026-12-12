@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
-<title>PoxStar — Estudio de juegos de AugustoCLive</title>
-<meta name="description" content="PoxStar es el estudio indie de videojuegos de AugustoCLive. Once juegos gratis en el navegador: Pichanga, fútbol 2D online para jugar con amigos; Battle Universe, estrategia espacial en tiempo real; Polemon, un RPG de criaturas al estilo de los clásicos de Game Boy; Furious Cars 2, carreras en 3D con modo libre; República de Lemuy, un MMO de conquista en Chiloé; Putup, simulador de creador; y cinco arcades. Sin descargas, sin loot boxes. Y el canal de YouTube de AugustoCLive.">
+<title>PoxStar — Juegos gratis en el navegador, hechos en Chile por AugustoCLive</title>
+<meta name="description" content="Juegos gratis para jugar en el navegador, sin descargas ni cuentas: fútbol online con amigos, estrategia espacial, un RPG de criaturas, carreras por circuitos chilenos, un MMO en la isla de Lemuy y arcades de bolsillo. Hechos en Chile por AugustoCLive.">
 <link rel="canonical" href="https://poxstar.com/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="AugustoCLive">
-
 <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E0E10" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -18,637 +17,432 @@
 <meta property="og:site_name" content="PoxStar">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://poxstar.com/">
-<meta property="og:title" content="PoxStar — Estudio de juegos de AugustoCLive">
-<meta property="og:description" content="Juegos pequeños con ideas grandes. Once juegos en el navegador, gratis y sin descargas — con Pichanga como gran estreno y Battle Universe como novedad.">
-<meta property="og:image" content="https://poxstar.com/og-image.png">
+<meta property="og:title" content="PoxStar — juegos gratis en el navegador">
+<meta property="og:description" content="Juegos pequeños con ideas grandes: gratis, sin descargas y sin cuentas. Hechos en Chile por AugustoCLive.">
+<meta property="og:image" content="https://poxstar.com/img/og/poxstar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PoxStar — estudio de juegos de AugustoCLive">
+<meta property="og:image:alt" content="PoxStar — juegos gratis en el navegador">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PoxStar — Estudio de juegos de AugustoCLive">
-<meta name="twitter:description" content="Juegos pequeños con ideas grandes. Once juegos en el navegador, gratis y sin descargas — con Pichanga como gran estreno y Battle Universe como novedad.">
-<meta name="twitter:image" content="https://poxstar.com/og-image.png">
+<meta name="twitter:title" content="PoxStar — juegos gratis en el navegador">
+<meta name="twitter:description" content="Juegos pequeños con ideas grandes: gratis, sin descargas y sin cuentas. Hechos en Chile por AugustoCLive.">
+<meta name="twitter:image" content="https://poxstar.com/img/og/poxstar.jpg">
 
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF4A1C' d='M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23111114'/%3E%3Cpath fill='%23FF4A1C' d='M12 4 L14.2 9.4 L20 9.9 L15.6 13.7 L17 19.4 L12 16.4 L7 19.4 L8.4 13.7 L4 9.9 L9.8 9.4 Z'/%3E%3C/svg%3E">
-
-<!-- Una sola familia (Archivo, variable) y sin bloquear el primer pintado:
-     la hoja se baja con media="print" y se aplica al llegar. -->
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap"></noscript>
+<link rel="stylesheet" href="css/poxstar.css">
 <link rel="preconnect" href="https://i.ytimg.com">
-
-<script>
-/* Antes del primer pintado: el tema guardado y la temporada de Halloween
-   (del 1 de octubre al 2 de noviembre; ?halloween=1 / ?halloween=0 la
-   fuerzan para probar fuera de fecha). */
-(function () {
+<link rel="preload" as="image" href="img/pichanga-portada.webp" fetchpriority="high">
+<!-- gen:tema --><script>(function () {
   var h = document.documentElement, t = null;
   h.className += ' js';
   try { t = localStorage.getItem('pox-theme'); } catch (e) {}
   if (t === 'dark' || t === 'light') h.dataset.theme = t;
   var d = new Date(), m = d.getMonth(), q = /[?&]halloween=([01])/.exec(location.search);
   if (q ? q[1] === '1' : (m === 9 || (m === 10 && d.getDate() <= 2))) h.className += ' halloween';
-})();
-</script>
-
-<script type="application/ld+json">
+  document.addEventListener('DOMContentLoaded', function () {
+    var b = document.getElementById('tema');
+    if (!b) return;
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var oscuro = function () { return h.dataset.theme ? h.dataset.theme === 'dark' : mq.matches; };
+    var pinta = function () { b.setAttribute('aria-label', oscuro() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'); };
+    b.addEventListener('click', function () {
+      var nuevo = oscuro() ? 'light' : 'dark';
+      h.dataset.theme = nuevo;
+      try { localStorage.setItem('pox-theme', nuevo); } catch (e) {}
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (x) { x.setAttribute('content', nuevo === 'dark' ? '#0E0E10' : '#FAFAF7'); });
+      pinta();
+    });
+    if (mq.addEventListener) mq.addEventListener('change', pinta);
+    pinta();
+  });
+})();</script><!-- /gen:tema -->
+<!-- gen:jsonld --><script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://poxstar.com/#website",
-      "url": "https://poxstar.com/",
-      "name": "PoxStar",
-      "inLanguage": "es",
-      "publisher": { "@id": "https://poxstar.com/#studio" }
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://poxstar.com/#studio",
-      "name": "PoxStar",
-      "alternateName": "PoxStar Studio",
-      "url": "https://poxstar.com/",
-      "email": "hola@poxstar.studio",
-      "foundingDate": "2026",
-      "description": "Estudio independiente de videojuegos de AugustoCLive.",
-      "founder": {
-        "@type": "Person",
-        "name": "AugustoCLive",
-        "url": "https://www.youtube.com/@AugustoCLive"
-      },
-      "sameAs": [
-        "https://www.youtube.com/@AugustoCLive",
-        "https://discord.gg/ANgzAWCRS"
-      ]
-    },
-    {
-      "@type": "VideoGame",
-      "name": "Pichanga",
-      "url": "https://poxstar.com/pichanga.html",
-      "image": "https://poxstar.com/img/pichanga-portada.webp",
-      "description": "Fútbol 2D online en el navegador: salas privadas con código, partida rápida contra gente al azar y de uno contra uno a cuatro contra cuatro, con bots que completan los equipos. También contra la máquina o a dos en el mismo teclado.",
-      "genre": ["Deportes", "Fútbol", "Multijugador", "Arcade"],
-      "gamePlatform": "Navegador web",
-      "playMode": ["MultiPlayer", "SinglePlayer"],
-      "applicationCategory": "Game",
-      "operatingSystem": "Web",
-      "inLanguage": "es",
-      "author": { "@id": "https://poxstar.com/#studio" },
-      "publisher": { "@id": "https://poxstar.com/#studio" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
-    },
-    {
-      "@type": "VideoGame",
-      "name": "Battle Universe",
-      "url": "https://poxstar.com/battle-universe.html",
-      "image": "https://poxstar.com/img/bu-portada.webp",
-      "description": "Estrategia espacial en tiempo real: cada planeta fabrica naves y las flotas conquistan planetas al llegar con más naves que el defensor. Campaña de doce sectores y batallas rápidas contra hasta cuatro imperios, con forjas, fortalezas, gigantes gaseosos, nebulosas y agujeros negros.",
-      "genre": ["Estrategia", "Tiempo real", "Espacio"],
-      "gamePlatform": "Navegador web",
-      "playMode": "SinglePlayer",
-      "applicationCategory": "Game",
-      "operatingSystem": "Web",
-      "inLanguage": "es",
-      "author": { "@id": "https://poxstar.com/#studio" },
-      "publisher": { "@id": "https://poxstar.com/#studio" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
-    },
-    {
-      "@type": "VideoGame",
-      "name": "Polemon: Edición Aventura",
-      "url": "https://poxstar.com/polemon.html",
-      "image": "https://poxstar.com/img/polemon-portada.webp",
-      "description": "RPG de criaturas al estilo de los clásicos de Game Boy: 121 especies, combates por turnos, capturas, evoluciones, ocho gimnasios y la Liga en una región de nueve ciudades. Fan-juego no oficial con gráficos y música propios.",
-      "genre": ["RPG", "Aventura", "Estrategia por turnos"],
-      "gamePlatform": "Navegador web",
-      "playMode": "SinglePlayer",
-      "applicationCategory": "Game",
-      "operatingSystem": "Web",
-      "inLanguage": "es",
-      "author": { "@id": "https://poxstar.com/#studio" },
-      "publisher": { "@id": "https://poxstar.com/#studio" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
-    },
-    {
-      "@type": "VideoGame",
-      "name": "Furious Cars 2",
-      "url": "https://poxstar.com/furious-cars-2.html",
-      "image": "https://poxstar.com/img/fc2-peloton.webp",
-      "description": "Carreras arcade en 3D: seis coches, ocho pilotos y dos circuitos chilenos, Sierra Dorada y el volcán Osorno. Nitro, derrapes, relator en español y un modo libre para bajarse del auto y recorrer la ciudad.",
-      "genre": ["Carreras", "Arcade", "3D", "Mundo abierto"],
-      "gamePlatform": "Navegador web",
-      "playMode": "SinglePlayer",
-      "applicationCategory": "Game",
-      "operatingSystem": "Web",
-      "inLanguage": "es",
-      "author": { "@id": "https://poxstar.com/#studio" },
-      "publisher": { "@id": "https://poxstar.com/#studio" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
-    },
-    {
-      "@type": "VideoGame",
-      "name": "República de Lemuy",
-      "url": "https://dell.taila1b256.ts.net/",
-      "image": "https://poxstar.com/img/lemuy-chulchuy.webp",
-      "description": "MMO de acción y conquista sobre la isla de Lemuy, en Chiloé: diez villas, veinticuatro criaturas de la mitología chilota, clanes, territorios y banderas.",
-      "genre": ["MMO", "Acción", "Aventura", "Estrategia"],
-      "gamePlatform": "Navegador web",
-      "playMode": "MultiPlayer",
-      "applicationCategory": "Game",
-      "operatingSystem": "Web",
-      "inLanguage": "es",
-      "author": { "@id": "https://poxstar.com/#studio" },
-      "publisher": { "@id": "https://poxstar.com/#studio" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
-    },
-    {
-      "@type": "VideoGame",
-      "name": "Putup",
-      "url": "https://poxstar.com/putup.html",
-      "image": "https://poxstar.com/img/putup-casa.webp",
-      "description": "Simulador de creador de contenido: vives en una casa 3D, grabas partidas de seis minijuegos, las editas y las publicas para hacer crecer tu canal. Incluye Polenom, un juego de cartas con quince criaturas originales.",
-      "genre": ["Simulación", "Arcade", "Cartas", "Aventura"],
-      "gamePlatform": "Navegador web",
-      "playMode": "SinglePlayer",
-      "applicationCategory": "Game",
-      "operatingSystem": "Web",
-      "inLanguage": "es",
-      "author": { "@id": "https://poxstar.com/#studio" },
-      "publisher": { "@id": "https://poxstar.com/#studio" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
-    },
-    {
-      "@type": "VideoGame",
-      "name": "Furious Cars 1",
-      "url": "https://poxstar.com/furious-cars.html",
-      "image": "https://poxstar.com/img/arcade-furious-cars.webp",
-      "description": "Endless racer top-down. Tres vidas, tráfico infinito, récord persistente.",
-      "genre": ["Arcade", "Endless runner", "Racing"],
-      "gamePlatform": "Navegador web",
-      "playMode": "SinglePlayer",
-      "applicationCategory": "Game",
-      "operatingSystem": "Web",
-      "inLanguage": "es",
-      "author": { "@id": "https://poxstar.com/#studio" },
-      "publisher": { "@id": "https://poxstar.com/#studio" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
-    },
-    {
-      "@type": "VideoGame",
-      "name": "Carrera Loca",
-      "url": "https://poxstar.com/carrera-loca.html",
-      "image": "https://poxstar.com/img/arcade-carrera-loca.webp",
-      "description": "Endless arcade de carreras con estética neón.",
-      "genre": ["Arcade", "Endless runner", "Racing"],
-      "gamePlatform": "Navegador web",
-      "playMode": "SinglePlayer",
-      "applicationCategory": "Game",
-      "operatingSystem": "Web",
-      "inLanguage": "es",
-      "author": { "@id": "https://poxstar.com/#studio" },
-      "publisher": { "@id": "https://poxstar.com/#studio" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
-    },
-    {
-      "@type": "VideoGame",
-      "name": "BREACH // 2044",
-      "url": "https://poxstar.com/breach-2044.html",
-      "image": "https://poxstar.com/img/arcade-breach.webp",
-      "description": "Puzzle de intrusión cyberpunk: recorre la matriz de código alternando fila y columna para subir démones antes de que caiga el ICE.",
-      "genre": ["Puzzle", "Cyberpunk", "Estrategia"],
-      "gamePlatform": "Navegador web",
-      "playMode": "SinglePlayer",
-      "applicationCategory": "Game",
-      "operatingSystem": "Web",
-      "inLanguage": "es",
-      "author": { "@id": "https://poxstar.com/#studio" },
-      "publisher": { "@id": "https://poxstar.com/#studio" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
-    },
-    {
-      "@type": "VideoGame",
-      "name": "NEON RUNNER",
-      "url": "https://poxstar.com/neon-runner.html",
-      "image": "https://poxstar.com/img/arcade-neon-runner.webp",
-      "description": "Runner cyberpunk de gravedad invertible sobre una ciudad neón infinita. Un solo botón.",
-      "genre": ["Arcade", "Endless runner", "Cyberpunk"],
-      "gamePlatform": "Navegador web",
-      "playMode": "SinglePlayer",
-      "applicationCategory": "Game",
-      "operatingSystem": "Web",
-      "inLanguage": "es",
-      "author": { "@id": "https://poxstar.com/#studio" },
-      "publisher": { "@id": "https://poxstar.com/#studio" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
-    },
-    {
-      "@type": "VideoGame",
-      "name": "DAEMON",
-      "url": "https://poxstar.com/daemon.html",
-      "image": "https://poxstar.com/img/arcade-daemon.webp",
-      "description": "Shooter de arena cyberpunk con gráficos vectoriales neón y oleadas de procesos hostiles.",
-      "genre": ["Shooter", "Arcade", "Cyberpunk"],
-      "gamePlatform": "Navegador web",
-      "playMode": "SinglePlayer",
-      "applicationCategory": "Game",
-      "operatingSystem": "Web",
-      "inLanguage": "es",
-      "author": { "@id": "https://poxstar.com/#studio" },
-      "publisher": { "@id": "https://poxstar.com/#studio" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
-    }
-  ]
-}
-</script>
-
-<style>
-/* ══════════════════════════════════════════════════════════════════
-   PoxStar — v2: claro, rápido y sin adornos que pesen.
-   Sin animaciones continuas ni escuchas de scroll: lo que se mueve
-   lo hace al pasar el ratón o al abrir algo.
-   ══════════════════════════════════════════════════════════════════ */
-:root{
-  --bg:#FAFAF7; --surface:#FFFFFF; --surface-2:#F1F0EB; --line:#E5E3DD; --line-2:#D6D3CB;
-  --ink:#111114; --ink-2:#55555E;
-  --accent:#FF4A1C;            /* la estrella: fondos y adornos */
-  --accent-texto:#C2330C;      /* el mismo naranja, legible como texto */
-  --yt:#E0001B; --yt-2:#B80016;
-  --sombra:0 1px 2px rgb(17 17 20 / .05), 0 12px 32px -16px rgb(17 17 20 / .22);
-  --font:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --ease:cubic-bezier(.2,.7,.2,1);
-  --gutter:clamp(16px,4vw,32px);
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme=light]){
-    --bg:#0E0E10; --surface:#17171A; --surface-2:#212125; --line:#2A2A2F; --line-2:#3A3A40;
-    --ink:#F4F3EF; --ink-2:#A4A3AB; --accent:#FF5A2E; --accent-texto:#FF7A52;
-    --sombra:0 1px 2px rgb(0 0 0 / .3), 0 16px 40px -20px rgb(0 0 0 / .7);
-    color-scheme:dark;
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://poxstar.com/#website",
+   "url": "https://poxstar.com/",
+   "name": "PoxStar",
+   "inLanguage": "es",
+   "publisher": {
+    "@id": "https://poxstar.com/#studio"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://poxstar.com/#studio",
+   "name": "PoxStar",
+   "alternateName": "PoxStar Studio",
+   "url": "https://poxstar.com/",
+   "email": "hola@poxstar.studio",
+   "foundingDate": "2026",
+   "description": "Estudio independiente de videojuegos de AugustoCLive.",
+   "logo": "https://poxstar.com/img/og/poxstar.jpg",
+   "founder": {
+    "@type": "Person",
+    "name": "AugustoCLive",
+    "url": "https://www.youtube.com/@AugustoCLive"
+   },
+   "sameAs": [
+    "https://www.youtube.com/@AugustoCLive",
+    "https://discord.gg/ANgzAWCRS"
+   ]
+  },
+  {
+   "@type": "VideoGame",
+   "name": "Pichanga",
+   "url": "https://poxstar.com/pichanga.html",
+   "mainEntityOfPage": "https://poxstar.com/juegos/pichanga/",
+   "image": "https://poxstar.com/img/og/pichanga.jpg",
+   "description": "Fútbol 2D para jugar con tus amigos: abres una sala, pasas el código y a la cancha. De uno contra uno a cuatro contra cuatro, con bots que completan los equipos y partida rápida contra gente al azar. Sin conexión, contra la máquina o a dos en el mismo teclado. Cámara de transmisión al estilo de los FIFA de los 90 y futbolistas en pixel art.",
+   "genre": [
+    "Deportes",
+    "Fútbol"
+   ],
+   "gamePlatform": "Navegador web",
+   "applicationCategory": "Game",
+   "operatingSystem": "Web",
+   "playMode": [
+    "MultiPlayer",
+    "SinglePlayer"
+   ],
+   "inLanguage": "es",
+   "datePublished": "2026-10-08",
+   "dateModified": "2026-10-09",
+   "author": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "publisher": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "VideoGame",
+   "name": "Battle Universe",
+   "url": "https://poxstar.com/battle-universe.html",
+   "mainEntityOfPage": "https://poxstar.com/juegos/battle-universe/",
+   "image": "https://poxstar.com/img/og/battle-universe.jpg",
+   "description": "Cada planeta tuyo fabrica naves sin parar, y los grandes más deprisa. Eliges uno o varios, tocas el planeta al que quieres llegar y la flota sale volando: si llega con más naves de las que lo defienden, es tuyo. Hasta cuatro imperios con inteligencia propia hacen lo mismo a la vez, y también se pelean entre ellos. La campaña son doce sectores, de un rival despistado a cuatro imperios sin piedad, con forjas que fabrican el doble, fortalezas con escudo, gigantes gaseosos, nebulosas que frenan las flotas y agujeros negros que se las tragan.",
+   "genre": [
+    "Estrategia",
+    "Espacio"
+   ],
+   "gamePlatform": "Navegador web",
+   "applicationCategory": "Game",
+   "operatingSystem": "Web",
+   "playMode": "SinglePlayer",
+   "inLanguage": "es",
+   "datePublished": "2026-10-18",
+   "dateModified": "2026-10-18",
+   "author": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "publisher": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "VideoGame",
+   "name": "Polemon: Edición Aventura",
+   "url": "https://poxstar.com/polemon.html",
+   "mainEntityOfPage": "https://poxstar.com/juegos/polemon/",
+   "image": "https://poxstar.com/img/og/polemon.jpg",
+   "description": "Un juego de rol al estilo de los clásicos de Game Boy. Eliges a tu primer Polemon en el laboratorio del Profesor Roble y sales a recorrer Kantia: nueve ciudades, quince rutas, cuevas, una torre y un volcán. Capturas criaturas entre 121 especies, las entrenas, las ves evolucionar y peleas por turnos contra más de cien entrenadores hasta reunir las ocho medallas y plantarte ante la Liga.",
+   "genre": [
+    "RPG",
+    "Aventura"
+   ],
+   "gamePlatform": "Navegador web",
+   "applicationCategory": "Game",
+   "operatingSystem": "Web",
+   "playMode": "SinglePlayer",
+   "inLanguage": "es",
+   "datePublished": "2026-10-04",
+   "dateModified": "2026-10-04",
+   "author": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "publisher": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "VideoGame",
+   "name": "Furious Cars 2",
+   "url": "https://poxstar.com/furious-cars-2.html",
+   "mainEntityOfPage": "https://poxstar.com/juegos/furious-cars-2/",
+   "image": "https://poxstar.com/img/og/furious-cars-2.jpg",
+   "description": "Ocho pilotos en la parrilla y ninguna intención de frenar. Eliges entre seis coches, cargas el nitro derrapando y peleas la punta contra siete rivales en dos circuitos chilenos: los cerros de Sierra Dorada y las faldas del volcán Osorno, con un relator que va cantando cada adelantamiento. Y cuando te canses de dar vueltas, el modo libre: sin muros ni reloj, te bajas del auto, paseas por la ciudad, te subes a cualquier coche aparcado y lo llevas hasta la cumbre del Osorno.",
+   "genre": [
+    "Carreras",
+    "3D"
+   ],
+   "gamePlatform": "Navegador web",
+   "applicationCategory": "Game",
+   "operatingSystem": "Web",
+   "playMode": "SinglePlayer",
+   "inLanguage": "es",
+   "datePublished": "2026-10-02",
+   "dateModified": "2026-10-02",
+   "author": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "publisher": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "VideoGame",
+   "name": "República de Lemuy",
+   "url": "https://dell.taila1b256.ts.net/",
+   "mainEntityOfPage": "https://poxstar.com/juegos/republica-de-lemuy/",
+   "image": "https://poxstar.com/img/og/republica-de-lemuy.jpg",
+   "description": "Un mundo multijugador entero sobre la isla de Lemuy, en Chiloé. Eliges clase, sales de Puqueldón y avanzas villa por villa peleando con las criaturas de la mitología chilota: el Trauco en el bosque, el Camahueto abriendo la tierra, el Caleuche dando vueltas en el canal. Plantas tu bandera, fundas tu territorio y lo defiendes — porque quitártelo cuesta pararse al lado y aguantar.",
+   "genre": [
+    "MMO",
+    "Acción",
+    "Aventura"
+   ],
+   "gamePlatform": "Navegador web",
+   "applicationCategory": "Game",
+   "operatingSystem": "Web",
+   "playMode": "MultiPlayer",
+   "inLanguage": "es",
+   "datePublished": "2026-09-11",
+   "dateModified": "2026-09-21",
+   "author": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "publisher": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "VideoGame",
+   "name": "Putup",
+   "url": "https://poxstar.com/putup.html",
+   "mainEntityOfPage": "https://poxstar.com/juegos/putup/",
+   "image": "https://poxstar.com/img/og/putup.jpg",
+   "description": "Tienes una casa, un ordenador y ningún suscriptor. Grabas una partida, la editas —momentos, título, miniatura— y la publicas; el canal crece, entra dinero ficticio y lo que compras aparece de verdad en la habitación: la silla, el letrero de neón, la vitrina de placas. Dentro del ordenador hay seis juegos, incluido Polenom, un juego de cartas con quince criaturas propias.",
+   "genre": [
+    "Simulación",
+    "Arcade",
+    "Cartas"
+   ],
+   "gamePlatform": "Navegador web",
+   "applicationCategory": "Game",
+   "operatingSystem": "Web",
+   "playMode": "SinglePlayer",
+   "inLanguage": "es",
+   "datePublished": "2026-09-22",
+   "dateModified": "2026-09-22",
+   "author": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "publisher": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "VideoGame",
+   "name": "Carrera Loca",
+   "url": "https://poxstar.com/carrera-loca.html",
+   "mainEntityOfPage": "https://poxstar.com/juegos/carrera-loca/",
+   "image": "https://poxstar.com/img/og/carrera-loca.jpg",
+   "description": "Endless de carreras en clave neón. Otra pista, otro ritmo, la misma regla: aguanta lo máximo posible antes de que la velocidad te coma.",
+   "genre": [
+    "Carreras",
+    "Arcade"
+   ],
+   "gamePlatform": "Navegador web",
+   "applicationCategory": "Game",
+   "operatingSystem": "Web",
+   "playMode": "SinglePlayer",
+   "inLanguage": "es",
+   "datePublished": "2026-05-10",
+   "dateModified": "2026-05-11",
+   "author": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "publisher": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "VideoGame",
+   "name": "BREACH // 2044",
+   "url": "https://poxstar.com/breach-2044.html",
+   "mainEntityOfPage": "https://poxstar.com/juegos/breach-2044/",
+   "image": "https://poxstar.com/img/og/breach-2044.jpg",
+   "description": "Recorre la matriz alternando fila y columna, llena el búfer y sube los démones antes de que el ICE te expulse. Puro nervio y cálculo.",
+   "genre": [
+    "Puzzle",
+    "Arcade"
+   ],
+   "gamePlatform": "Navegador web",
+   "applicationCategory": "Game",
+   "operatingSystem": "Web",
+   "playMode": "SinglePlayer",
+   "inLanguage": "es",
+   "datePublished": "2026-08-28",
+   "dateModified": "2026-08-28",
+   "author": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "publisher": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "VideoGame",
+   "name": "NEON RUNNER",
+   "url": "https://poxstar.com/neon-runner.html",
+   "mainEntityOfPage": "https://poxstar.com/juegos/neon-runner/",
+   "image": "https://poxstar.com/img/og/neon-runner.jpg",
+   "description": "Un botón, dos suelos. Invierte la gravedad para esquivar la ciudad que viene a por ti. Cuanto más lejos llegas, menos margen te queda.",
+   "genre": [
+    "Arcade",
+    "Runner"
+   ],
+   "gamePlatform": "Navegador web",
+   "applicationCategory": "Game",
+   "operatingSystem": "Web",
+   "playMode": "SinglePlayer",
+   "inLanguage": "es",
+   "datePublished": "2026-08-28",
+   "dateModified": "2026-08-28",
+   "author": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "publisher": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "VideoGame",
+   "name": "DAEMON",
+   "url": "https://poxstar.com/daemon.html",
+   "mainEntityOfPage": "https://poxstar.com/juegos/daemon/",
+   "image": "https://poxstar.com/img/og/daemon.jpg",
+   "description": "Oleadas de procesos hostiles contra una sola nave. Vectores neón, esquiva constante y un búfer de integridad que no perdona.",
+   "genre": [
+    "Shooter",
+    "Arcade"
+   ],
+   "gamePlatform": "Navegador web",
+   "applicationCategory": "Game",
+   "operatingSystem": "Web",
+   "playMode": "SinglePlayer",
+   "inLanguage": "es",
+   "datePublished": "2026-08-28",
+   "dateModified": "2026-08-28",
+   "author": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "publisher": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "VideoGame",
+   "name": "Furious Cars 1",
+   "url": "https://poxstar.com/furious-cars.html",
+   "mainEntityOfPage": "https://poxstar.com/juegos/furious-cars/",
+   "image": "https://poxstar.com/img/og/furious-cars.jpg",
+   "description": "Tráfico infinito, tres vidas, un coche azul. Cuanto más lejos llegas, más rápido va todo. Sin tutoriales, sin menús: pulsa y corre.",
+   "genre": [
+    "Carreras",
+    "Arcade"
+   ],
+   "gamePlatform": "Navegador web",
+   "applicationCategory": "Game",
+   "operatingSystem": "Web",
+   "playMode": "SinglePlayer",
+   "inLanguage": "es",
+   "datePublished": "2026-05-10",
+   "dateModified": "2026-06-05",
+   "author": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "publisher": {
+    "@id": "https://poxstar.com/#studio"
+   },
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
   }
+ ]
 }
-:root[data-theme=dark]{
-  --bg:#0E0E10; --surface:#17171A; --surface-2:#212125; --line:#2A2A2F; --line-2:#3A3A40;
-  --ink:#F4F3EF; --ink-2:#A4A3AB; --accent:#FF5A2E; --accent-texto:#FF7A52;
-  --sombra:0 1px 2px rgb(0 0 0 / .3), 0 16px 40px -20px rgb(0 0 0 / .7);
-  color-scheme:dark;
-}
-/* Halloween: calabaza en lugar de naranja estrella */
-:root.halloween{--accent:#FF7518;--accent-texto:#B4480B}
-@media (prefers-color-scheme:dark){:root.halloween:not([data-theme=light]){--accent:#FF7518;--accent-texto:#FF9A4D}}
-:root.halloween[data-theme=dark]{--accent:#FF7518;--accent-texto:#FF9A4D}
-
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
-html:has(dialog[open]){overflow:hidden}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font);
-  -webkit-font-smoothing:antialiased;overflow-x:clip}
-img,svg{display:block;max-width:100%}
-img{height:auto}
-a{color:inherit}
-h1,h2,h3{margin:0;font-weight:800;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
-p{margin:0;text-wrap:pretty}
-ul,ol,dl,dd,figure{margin:0;padding:0}
-ul,ol{list-style:none}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{max-width:1200px;margin-inline:auto;padding-inline:var(--gutter)}
-.saltar{position:absolute;left:12px;top:-80px;z-index:50;padding:10px 16px;border-radius:999px;
-  background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
-.saltar:focus{top:12px}
-
-/* — botones — */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;
-  border:1px solid transparent;border-radius:999px;font:700 15px/1 var(--font);text-decoration:none;
-  white-space:nowrap;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s,transform .2s var(--ease)}
-.btn svg{width:18px;height:18px;flex:none;fill:currentColor}
-.btn:active{transform:translateY(1px)}
-.btn-primario{background:var(--ink);color:var(--bg)}
-.btn-primario:hover{background:var(--accent);color:#111114}
-.btn-borde{background:var(--surface);border-color:var(--line-2);color:var(--ink)}
-.btn-borde:hover{border-color:var(--ink)}
-.btn-yt{background:var(--yt);color:#fff}
-.btn-yt:hover{background:var(--yt-2)}
-.btn-chico{min-height:38px;padding:0 15px;font-size:14px}
-.flecha{transition:transform .2s var(--ease)}
-.btn:hover .flecha{transform:translateX(3px)}
-.insignia{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
-  background:var(--accent);color:#111114;font:700 11.5px/1.35 var(--font);letter-spacing:.06em;text-transform:uppercase}
-.insignia.vivo{background:#15803D;color:#fff}
-.insignia.vivo::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.antetitulo{font:600 12.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-texto)}
-
-/* — cabecera — */
-.cabecera{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
-.cab-fila{display:flex;align-items:center;gap:20px;height:64px}
-.marca{display:inline-flex;align-items:center;gap:10px;font-size:21px;font-weight:800;letter-spacing:-.035em;
-  text-decoration:none;flex:none}
-/* la ficha negra con la estrella, como en la portada de antes */
-.sello{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#111114;
-  box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1);transform:rotate(-6deg);transition:transform .4s var(--ease)}
-.sello .estrella{width:56%;height:56%;fill:#fff;transition:transform .6s var(--ease)}
-.marca:hover .sello{transform:rotate(0)}
-.marca:hover .estrella{transform:rotate(72deg)}
-.marca .calabaza{width:32px;height:32px}
-.calabaza{display:none}
-.halloween .marca .sello{display:none}
-.halloween .calabaza{display:block}
-.calabaza .tallo{fill:#4D7C0F}.calabaza .lado{fill:#D1500A}.calabaza .centro{fill:#F06D10}
-.calabaza .surco{fill:none;stroke:#A33A06;stroke-width:2}.calabaza .cara{fill:#FFD23F}.calabaza .diente{fill:#F06D10}
-.nav{display:flex;gap:2px;margin-left:auto}
-.nav a{padding:8px 14px;border-radius:999px;color:var(--ink-2);font-size:15px;font-weight:600;text-decoration:none;
-  transition:color .2s,background-color .2s}
-.nav a:hover{color:var(--ink);background:var(--surface-2)}
-.cab-acciones{display:flex;align-items:center;gap:8px}
-.icono{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:999px;
-  background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .2s}
-.icono:hover{border-color:var(--ink)}
-.icono svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.i-sol{display:none}
-:root[data-theme=dark] .i-sol{display:block}
-:root[data-theme=dark] .i-luna{display:none}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme=light]) .i-sol{display:block}
-  :root:not([data-theme=light]) .i-luna{display:none}
-}
-.menu{display:none;position:relative}
-.menu summary{list-style:none}
-.menu summary::-webkit-details-marker{display:none}
-.menu-panel{position:absolute;right:0;top:calc(100% + 10px);display:grid;min-width:220px;padding:8px;
-  border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--sombra)}
-.menu-panel a{padding:12px 14px;border-radius:12px;font-weight:600;text-decoration:none}
-.menu-panel a:hover{background:var(--surface-2)}
-@media (max-width:760px){
-  .nav{display:none}
-  .cab-acciones{margin-left:auto}
-  .menu{display:block}
-  .cab-acciones .btn-yt{padding:0 11px}
-  .cab-acciones .btn-yt span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-}
-
-/* — portada: la franja naranja, la ficha con la estrella, «poxstar» en
-     grande, los rótulos en mono, los datos y la cinta de la página de antes,
-     con menos peso. Es naranja en los dos temas; su texto, siempre negro. — */
-.hero{--naranja:#FF4A1C;position:relative;overflow:hidden;color:#111114;
-  background:radial-gradient(ellipse 58% 48% at 50% 36%,rgb(255 255 255 / .2),transparent 72%),var(--naranja)}
-.halloween .hero{--naranja:#FF7518}
-.hero ::selection{background:#111114;color:#fff}
-.hero :focus-visible{outline-color:#111114}
-.hero-dentro{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:26px;text-align:center}
-.hero-meta{display:flex;justify-content:space-between;gap:6px 24px;width:100%;
-  font:500 11.5px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase}
-.hero-logo{display:flex;flex-direction:column;align-items:center;margin-top:clamp(36px,5vw,60px)}
-.sello-grande{width:clamp(72px,7vw,96px);height:clamp(72px,7vw,96px);border-radius:24%;
-  box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1),0 20px 36px -18px rgb(0 0 0 / .55)}
-.sello-grande:hover{transform:rotate(0) scale(1.04)}
-.sello-grande:hover .estrella{transform:rotate(144deg)}
-.sello-grande .estrella{width:48%;height:48%}
-.hero-logo .calabaza{width:clamp(80px,8vw,108px);height:clamp(80px,8vw,108px)}
-.halloween .hero-logo .sello{display:none}
-.wordmark{margin-top:clamp(8px,1.4vw,18px);font-size:clamp(76px,16vw,224px);font-weight:900;line-height:.86;
-  letter-spacing:-.055em;white-space:nowrap}
-.wordmark span{display:inline-block;animation:letra .7s var(--ease) backwards;animation-delay:calc(var(--i) * 45ms + 60ms)}
-@keyframes letra{from{opacity:0;transform:translateY(.22em)}}
-.hero-firma{margin-top:clamp(18px,2vw,26px);font:500 12.5px/1.5 var(--mono);letter-spacing:.24em;text-transform:uppercase}
-.hero-firma a{text-decoration-thickness:1.5px;text-underline-offset:5px}
-.hw-saludo{display:none}
-.halloween .hw-saludo{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;background:#111114;
-  color:#FFB25B;font:600 11.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.hero-sub{max-width:37em;margin-top:clamp(26px,3vw,38px);font-size:clamp(17px,1.6vw,20px);line-height:1.55}
-.hero-sub mark{padding:.05em .25em;border-radius:5px;background:rgb(255 255 255 / .4);color:inherit;font-weight:600;
-  -webkit-box-decoration-break:clone;box-decoration-break:clone}
-.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
-.btn-negro{background:#111114;color:#fff}
-.btn-negro:hover{background:#fff;color:#111114}
-.btn-linea{border-color:rgb(17 17 20 / .45);color:#111114}
-.btn-linea:hover{border-color:#111114;background:rgb(255 255 255 / .2)}
-/* el gran estreno, con el césped a rayas de la ficha de antes */
-.estreno{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;width:min(100%,800px);
-  margin-top:clamp(30px,4vw,46px);padding:10px 24px 10px 10px;border-radius:20px;color:#fff;text-align:left;text-decoration:none;
-  background:repeating-linear-gradient(90deg,#2F7E35 0 52px,#2A7430 52px 104px);
-  box-shadow:0 0 0 1px rgb(0 0 0 / .14),0 18px 34px -22px rgb(0 0 0 / .7);transition:transform .3s var(--ease)}
-.estreno:hover{transform:translateY(-3px)}
-.estreno img{width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#1F5E24}
-.estreno-cab{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
-.estreno-marca{padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,#FFE066,#FF9F1C);color:#111114;
-  font:700 10.5px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase}
-.estreno b{font-size:27px;font-weight:900;font-style:italic;line-height:1;letter-spacing:-.02em;text-transform:uppercase;
-  text-shadow:2px 2px 0 #D7261E}
-.estreno small{font:600 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase}
-.estreno-desc{display:block;margin-top:7px;color:rgb(255 255 255 / .9);font-size:14.5px;line-height:1.45}
-.estreno-flecha{font-size:22px;transition:transform .2s var(--ease)}
-.estreno:hover .estreno-flecha{transform:translateX(4px)}
-/* datos y cinta */
-.hero-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(44px,6vw,76px);
-  border-top:1px solid rgb(17 17 20 / .28)}
-.hero-rail div{display:flex;flex-direction:column;align-items:center;gap:14px;padding:clamp(20px,2.6vw,32px) 8px;text-align:center}
-.hero-rail div + div{border-left:1px solid rgb(17 17 20 / .28)}
-.hero-rail dt{font:500 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase}
-.hero-rail dd{font-size:clamp(24px,2.7vw,36px);font-weight:800;line-height:1;letter-spacing:-.03em}
-.cinta{overflow:hidden;padding:14px 0 16px;border-top:1px solid rgb(17 17 20 / .28);
-  font-size:clamp(26px,3.3vw,44px);font-weight:800;line-height:1.1;letter-spacing:-.035em;white-space:nowrap}
-.cinta-pista{display:flex;width:max-content;animation:cinta 50s linear infinite}
-.cinta:hover .cinta-pista{animation-play-state:paused}
-.cinta span{display:flex;align-items:center}
-.cinta i{width:.22em;height:.22em;margin:0 .85em;border-radius:50%;background:currentColor}
-.cinta .hw-t{display:none}
-.halloween .cinta .hw-t{display:block}
-@keyframes cinta{to{transform:translateX(-50%)}}
-@media (max-width:760px){
-  .hero-meta{flex-direction:column;align-items:flex-start;text-align:left}
-  .estreno{grid-template-columns:minmax(0,1fr) auto;padding:14px 18px}
-  .estreno img{display:none}
-  .hero-rail{grid-template-columns:1fr 1fr}
-  .hero-rail div:nth-child(3){border-left:0}
-  .hero-rail div:nth-child(n+3){border-top:1px solid rgb(17 17 20 / .28)}
-}
-/* adornos de Halloween: luna y murciélagos quietos */
-.hw{display:none}
-.halloween .hw{display:block;position:absolute;inset:0;pointer-events:none}
-.hw-luna{position:absolute;top:82px;right:max(calc(var(--gutter) + 20px),calc(50% - 520px));width:76px;height:76px;border-radius:50%;
-  background:radial-gradient(circle at 36% 34%,#FFF9E3,#F9DE8F 58%,#EFC25A);
-  box-shadow:0 0 0 14px rgb(255 240 200 / .18),0 0 0 30px rgb(255 240 200 / .09)}
-.hw svg{position:absolute;width:40px;fill:#111114}
-.hw .m1{top:118px;right:max(calc(var(--gutter) + 8px),calc(50% - 532px));width:38px;transform:rotate(-8deg)}
-.hw .m2{top:70px;right:max(calc(var(--gutter) + 120px),calc(50% - 408px));width:26px;transform:rotate(10deg)}
-.hw .m3{top:96px;left:max(calc(var(--gutter) + 40px),calc(50% - 470px));width:30px;transform:rotate(6deg)}
-@media (max-width:760px){
-  .hw-luna{top:22px;right:var(--gutter);width:46px;height:46px}
-  .hw .m1{top:44px;right:calc(var(--gutter) - 2px);width:26px}
-  .hw .m2{top:18px;right:calc(var(--gutter) + 62px);width:22px}
-  .hw .m3{display:none}
-}
-
-/* — secciones — */
-.seccion{padding:clamp(64px,9vw,112px) 0}
-.seccion-cab{max-width:660px;margin-bottom:40px}
-.seccion h2{margin-top:14px;font-size:clamp(34px,4.6vw,54px);letter-spacing:-.035em}
-.seccion-cab > p:last-child{margin-top:16px;color:var(--ink-2);font-size:18px}
-
-/* juegos destacados */
-.destacados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.juego{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:24px;
-  background:var(--surface);transition:box-shadow .3s,border-color .2s}
-.juego:hover{border-color:var(--line-2);box-shadow:var(--sombra)}
-.juego-img{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--surface-2)}
-.juego-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.juego:hover .juego-img img{transform:scale(1.03)}
-.juego-cuerpo{display:flex;flex:1;flex-direction:column;gap:12px;padding:22px 24px 24px}
-.juego-cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.juego h3{font-size:27px}
-.juego h3 a{text-decoration:none}
-.juego h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.juego p{color:var(--ink-2)}
-.etiquetas{display:flex;flex-wrap:wrap;gap:6px}
-.etiquetas li{padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);font-size:13px;font-weight:600}
-.juego-acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
-.nota{font-size:13.5px}
-.nota a{color:var(--ink)}
-html:not(.js) [data-ficha]{display:none}
-/* la novedad ocupa las dos columnas: imagen a la izquierda, texto a la derecha */
-.juego-ancho{grid-column:1/-1}
-@media (min-width:761px){
-  .juego-ancho{flex-direction:row}
-  .juego-ancho .juego-img{flex:0 0 56%}
-  .juego-ancho .juego-cuerpo{justify-content:center;padding:32px 34px}
-  .juego-ancho h3{font-size:34px}
-  .juego-ancho .juego-acciones{margin-top:8px}
-}
-@media (max-width:760px){.destacados{grid-template-columns:1fr}.juego h3{font-size:24px}}
-
-/* arcades */
-.arcades-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin:72px 0 20px}
-.arcades-cab h3{font-size:26px}
-.arcades-cab p{color:var(--ink-2)}
-.arcades{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.arcade a{display:block;height:100%;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--surface);
-  text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s,border-color .2s}
-.arcade a:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:var(--sombra)}
-.arcade img{width:100%;aspect-ratio:8/5;object-fit:cover;background:#0A0A14}
-.arcade span{display:block;padding:12px 14px 15px}
-.arcade b{display:block;font-size:16px;font-weight:700;line-height:1.3}
-.arcade small{display:block;margin-top:3px;color:var(--ink-2);font-size:13.5px;line-height:1.4}
-@media (max-width:1040px){.arcades{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:640px){
-  .arcades{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;
-    margin-inline:calc(var(--gutter) * -1);padding:0 var(--gutter) 6px;scroll-padding-inline:var(--gutter);
-    scroll-snap-type:x mandatory;scrollbar-width:none}
-  .arcades::-webkit-scrollbar{display:none}
-  .arcade{scroll-snap-align:start}
-}
-
-/* — canal de YouTube — */
-.canal{border-block:1px solid var(--line);background:var(--surface)}
-.canal-cab{display:flex;flex-wrap:wrap;align-items:center;gap:16px 18px;margin:18px 0 36px}
-.canal-avatar{width:68px;height:68px;border-radius:50%;background:var(--surface-2)}
-.canal-nombre{flex:1;min-width:190px}
-.canal .canal-nombre h2{margin:0;font-size:clamp(30px,3.6vw,42px)}
-.canal-nombre p{margin-top:4px;color:var(--ink-2)}
-.canal-nombre a{color:var(--ink);font-weight:700;text-decoration:none}
-.canal-nombre a:hover{text-decoration:underline}
-.canal-cuerpo{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px;align-items:start}
-.yt-play,.yt iframe{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:20px;
-  overflow:hidden;background:#000}
-.yt-play{cursor:pointer}
-.yt-play img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.yt-play:hover img{transform:scale(1.02)}
-.yt-play svg{position:absolute;left:50%;top:50%;width:68px;height:48px;transform:translate(-50%,-50%)}
-.yt-play .fondo{fill:#212121;fill-opacity:.8;transition:fill .2s,fill-opacity .2s}
-.yt-play:hover .fondo,.yt-play:focus-visible .fondo{fill:#FF0033;fill-opacity:1}
-.yt figcaption{display:grid;gap:5px;padding:16px 2px 0}
-.yt-etiqueta{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-texto)}
-.yt-etiqueta[hidden]{display:none}
-.yt-titulo{font-size:21px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
-.yt-datos{color:var(--ink-2);font-size:14px}
-.yt-lado h3{margin:0 0 10px 7px;font-size:15px;font-weight:700;letter-spacing:0}
-.yt-lista{display:grid;gap:4px}
-.yt-lista a{display:grid;grid-template-columns:136px minmax(0,1fr);align-items:center;gap:14px;padding:7px;
-  border-radius:14px;text-decoration:none;transition:background-color .2s}
-.yt-lista a:hover,.yt-lista a[aria-current]{background:var(--surface-2)}
-.yt-lista img{width:136px;aspect-ratio:16/9;object-fit:cover;border-radius:9px;background:var(--surface-2)}
-.yt-lista b{display:-webkit-box;overflow:hidden;font-size:15px;font-weight:600;line-height:1.35;
-  -webkit-line-clamp:2;-webkit-box-orient:vertical}
-.yt-lista small{display:block;margin-top:3px;color:var(--ink-2);font-size:13px}
-.yt-todos{display:inline-flex;gap:6px;margin:14px 0 0 7px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
-.yt-todos:hover{text-decoration:underline}
-@media (max-width:900px){.canal-cuerpo{grid-template-columns:1fr}}
-
-/* — estudio y comunidad — */
-.estudio-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
-.estudio-texto p{margin-top:18px;color:var(--ink-2);font-size:18px}
-.estudio-texto .antetitulo{margin:0;font-size:12.5px}
-.estudio-texto p a{color:var(--ink);font-weight:600}
-.estudio-datos{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:32px}
-.estudio-datos div{display:flex;flex-direction:column-reverse}
-.estudio-datos dd{font-size:26px;font-weight:800;letter-spacing:-.03em}
-.estudio-datos dt{color:var(--ink-2);font-size:13.5px}
-.comunidad{padding:28px;border:1px solid var(--line);border-radius:24px;background:var(--surface)}
-.comunidad h3{font-size:24px}
-.comunidad > p{margin-top:8px;color:var(--ink-2)}
-.redes{display:grid;gap:10px;margin-top:22px}
-.red{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;
-  text-decoration:none;transition:border-color .2s,transform .2s var(--ease)}
-.red:hover{border-color:var(--ink);transform:translateY(-2px)}
-.red svg{width:36px;height:36px;flex:none}
-.red span{flex:1;display:grid}
-.red b{font-weight:700}
-.red small{color:var(--ink-2);font-size:13.5px}
-.red .flecha{flex:none;color:var(--ink-2)}
-.correo{margin-top:18px;font-size:14.5px;color:var(--ink-2)}
-.correo a{color:var(--ink);font-weight:600}
-@media (max-width:900px){.estudio-grid{grid-template-columns:1fr}}
-
-/* — pie — */
-.pie{padding:56px 0 40px;border-top:1px solid var(--line)}
-.pie-fila{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:32px}
-.pie-fila > div > p{margin-top:12px;max-width:26em;color:var(--ink-2);font-size:15px}
-.pie h2{margin-bottom:12px;color:var(--ink-2);font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.pie ul{display:grid;gap:7px;font-size:15px}
-.pie ul a{text-decoration:none}
-.pie ul a:hover{text-decoration:underline}
-.pie-juegos ul{grid-template-columns:repeat(2,auto);justify-content:start;column-gap:28px}
-.pie-legal{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-2);font-size:13.5px}
-@media (max-width:760px){.pie-fila{grid-template-columns:1fr;gap:28px}.pie-juegos ul{grid-template-columns:1fr 1fr;column-gap:16px}}
-
-/* — fichas (capturas) — */
-.ficha{width:min(980px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:24px;
-  background:var(--surface);color:var(--ink);box-shadow:0 30px 80px -24px rgb(0 0 0 / .55);overscroll-behavior:contain}
-.ficha::backdrop{background:rgb(8 8 10 / .62)}
-.ficha[open]{animation:aparece .28s var(--ease)}
-@keyframes aparece{from{opacity:0;transform:translateY(14px) scale(.985)}}
-.ficha-cab{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:14px 16px 14px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
-.ficha-cab h2{font-size:22px}
-.ficha-cab form{margin:0}
-.ficha-cuerpo{padding:20px 24px 28px}
-.galeria{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;
-  scrollbar-width:none;border-radius:16px}
-.galeria::-webkit-scrollbar{display:none}
-.galeria figure{scroll-snap-align:start}
-.galeria img{width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:16px;background:#000}
-.galeria figcaption{padding:12px 2px 0;color:var(--ink-2);font-size:15px}
-.galeria figcaption b{color:var(--ink)}
-.galeria-nav{display:flex;align-items:center;gap:10px;margin-top:12px}
-.galeria-nav .num{margin-right:auto;color:var(--ink-2);font:600 13px/1 var(--mono)}
-.galeria-nav button:disabled{opacity:.35;cursor:default}
-.ficha-lead{margin-top:22px;font-size:17px}
-.ficha-datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
-.ficha-datos div{padding:12px 14px;border-radius:14px;background:var(--surface-2)}
-.ficha-datos dt{color:var(--ink-2);font-size:12.5px}
-.ficha-datos dd{font-weight:700;font-size:15px;line-height:1.35}
-.ficha-cuerpo > .btn{margin-top:24px}
-@media (max-width:700px){.ficha-datos{grid-template-columns:1fr 1fr}.ficha-cuerpo{padding:16px 16px 22px}.ficha-cab{padding-left:16px}}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important;animation:none!important}
-}
-</style>
+</script><!-- /gen:jsonld -->
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -656,16 +450,18 @@ html:not(.js) [data-ficha]{display:none}
 <header class="cabecera">
   <div class="wrap cab-fila">
     <a class="marca" href="#top" aria-label="PoxStar, inicio">
-      <span class="sello" aria-hidden="true"><svg class="estrella" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></span>
-      <svg class="calabaza" viewBox="0 0 100 100" aria-hidden="true"><path class="tallo" d="M47 22c-1-8 2-14 9-16l3 4c-5 2-6 6-5 12Z"/><ellipse class="lado" cx="31" cy="58" rx="25" ry="31"/><ellipse class="lado" cx="69" cy="58" rx="25" ry="31"/><ellipse class="centro" cx="50" cy="58" rx="22" ry="34"/><path class="surco" d="M50 26c-7 10-7 54 0 64M50 26c7 10 7 54 0 64M28 30c-10 10-12 44 0 58M72 30c10 10 12 44 0 58"/><path class="cara" d="M28 50l9-12 9 12ZM54 50l9-12 9 12ZM46 60l4-6 4 6ZM23 62Q50 92 77 62Q50 75 23 62Z"/><path class="diente" d="M37 67h6v6h-6ZM57 67h6v6h-6Z"/></svg>
+      <span class="sello" aria-hidden="true"><svg class="estrella" viewBox="0 0 24 24"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></span>
       <span aria-hidden="true">poxstar</span>
     </a>
     <nav class="nav" aria-label="Secciones">
       <a href="#juegos">Juegos</a>
+      <a href="#arcade">Arcade</a>
+      <a href="#novedades">Novedades</a>
       <a href="#canal">Canal</a>
       <a href="#estudio">Estudio</a>
     </nav>
     <div class="cab-acciones">
+      <a class="icono" href="mi-poxstar.html" aria-label="Mi PoxStar: tu perfil, favoritos y logros"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
       <button class="icono" id="tema" type="button" aria-label="Cambiar a tema oscuro">
         <svg class="i-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg>
         <svg class="i-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
@@ -674,196 +470,544 @@ html:not(.js) [data-ficha]{display:none}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
         <span>Suscribirse</span>
       </a>
-      <details class="menu">
-        <summary class="icono" aria-label="Menú">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </summary>
-        <nav class="menu-panel" aria-label="Secciones">
-          <a href="#juegos">Juegos</a>
-          <a href="#canal">Canal de YouTube</a>
-          <a href="#estudio">Estudio</a>
-          <a href="#comunidad">Comunidad</a>
-        </nav>
-      </details>
     </div>
   </div>
 </header>
 
 <main id="contenido">
 
-<!-- ═══ Portada ═══════════════════════════════════════════════ -->
-<section class="hero" id="top">
+<!-- ═══ Portada: la franja naranja de siempre, más baja, con los destacados ═══ -->
+<section class="hero" id="top" aria-label="PoxStar">
   <div class="hw" aria-hidden="true">
     <span class="hw-luna"></span>
-    <svg class="m1" viewBox="0 0 64 32"><path d="M32 7l-1.6 2.6L29 8l.5 3.2c-1 2-.6 5.6 2.5 8.8 3.1-3.2 3.5-6.8 2.5-8.8L35 8l-1.4 1.6ZM29.2 12.2C22 5.5 12 4.5 2 8.2c4 .9 6 3 6 6 3-2 6-1.2 7.2 1.8 3-2 6-1 7 2 2-2 5-2 7 0ZM34.8 12.2C42 5.5 52 4.5 62 8.2c-4 .9-6 3-6 6-3-2-6-1.2-7.2 1.8-3-2-6-1-7 2-2-2-5-2-7 0Z"/></svg>
-    <svg class="m2" viewBox="0 0 64 32"><path d="M32 7l-1.6 2.6L29 8l.5 3.2c-1 2-.6 5.6 2.5 8.8 3.1-3.2 3.5-6.8 2.5-8.8L35 8l-1.4 1.6ZM29.2 12.2C22 5.5 12 4.5 2 8.2c4 .9 6 3 6 6 3-2 6-1.2 7.2 1.8 3-2 6-1 7 2 2-2 5-2 7 0ZM34.8 12.2C42 5.5 52 4.5 62 8.2c-4 .9-6 3-6 6-3-2-6-1.2-7.2 1.8-3-2-6-1-7 2-2-2-5-2-7 0Z"/></svg>
-    <svg class="m3" viewBox="0 0 64 32"><path d="M32 7l-1.6 2.6L29 8l.5 3.2c-1 2-.6 5.6 2.5 8.8 3.1-3.2 3.5-6.8 2.5-8.8L35 8l-1.4 1.6ZM29.2 12.2C22 5.5 12 4.5 2 8.2c4 .9 6 3 6 6 3-2 6-1.2 7.2 1.8 3-2 6-1 7 2 2-2 5-2 7 0ZM34.8 12.2C42 5.5 52 4.5 62 8.2c-4 .9-6 3-6 6-3-2-6-1.2-7.2 1.8-3-2-6-1-7 2-2-2-5-2-7 0Z"/></svg>
+    <svg viewBox="0 0 64 32"><path d="M32 7l-1.6 2.6L29 8l.5 3.2c-1 2-.6 5.6 2.5 8.8 3.1-3.2 3.5-6.8 2.5-8.8L35 8l-1.4 1.6ZM29.2 12.2C22 5.5 12 4.5 2 8.2c4 .9 6 3 6 6 3-2 6-1.2 7.2 1.8 3-2 6-1 7 2 2-2 5-2 7 0ZM34.8 12.2C42 5.5 52 4.5 62 8.2c-4 .9-6 3-6 6-3-2-6-1.2-7.2 1.8-3-2-6-1-7 2-2-2-5-2-7 0Z"/></svg>
   </div>
   <div class="wrap hero-dentro">
-    <div class="hero-meta">
-      <span>Estudio independiente</span>
-      <span>// Estudio de AugustoCLive</span>
-      <span>11 juegos · jugables</span>
+    <div class="hero-marca">
+      <span class="sello sello-grande" aria-hidden="true"><svg class="estrella" viewBox="0 0 24 24"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></span>
+      <div>
+        <h1 class="wordmark" aria-label="PoxStar, juegos gratis en el navegador"><span style="--i:0" aria-hidden="true">p</span><span style="--i:1" aria-hidden="true">o</span><span style="--i:2" aria-hidden="true">x</span><span style="--i:3" aria-hidden="true">s</span><span style="--i:4" aria-hidden="true">t</span><span style="--i:5" aria-hidden="true">a</span><span style="--i:6" aria-hidden="true">r</span></h1>
+        <p class="hero-firma">// Juegos gratis en el navegador · hechos en Chile por <a href="#canal">AugustoCLive</a></p>
+      </div>
+      <div class="hero-datos" aria-label="PoxStar en cifras">
+        <span><b data-gen="total">11</b>juegos</span>
+        <span><b>0</b>descargas</span>
+        <span><b>0</b>cuentas</span>
+      </div>
     </div>
-
-    <div class="hero-logo">
-      <span class="sello sello-grande" aria-hidden="true"><svg class="estrella" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></span>
-      <svg class="calabaza" viewBox="0 0 100 100" aria-hidden="true"><path class="tallo" d="M47 22c-1-8 2-14 9-16l3 4c-5 2-6 6-5 12Z"/><ellipse class="lado" cx="31" cy="58" rx="25" ry="31"/><ellipse class="lado" cx="69" cy="58" rx="25" ry="31"/><ellipse class="centro" cx="50" cy="58" rx="22" ry="34"/><path class="surco" d="M50 26c-7 10-7 54 0 64M50 26c7 10 7 54 0 64M28 30c-10 10-12 44 0 58M72 30c10 10 12 44 0 58"/><path class="cara" d="M28 50l9-12 9 12ZM54 50l9-12 9 12ZM46 60l4-6 4 6ZM23 62Q50 92 77 62Q50 75 23 62Z"/><path class="diente" d="M37 67h6v6h-6ZM57 67h6v6h-6Z"/></svg>
-      <h1 class="wordmark" aria-label="PoxStar"><span style="--i:0" aria-hidden="true">p</span><span style="--i:1" aria-hidden="true">o</span><span style="--i:2" aria-hidden="true">x</span><span style="--i:3" aria-hidden="true">s</span><span style="--i:4" aria-hidden="true">t</span><span style="--i:5" aria-hidden="true">a</span><span style="--i:6" aria-hidden="true">r</span></h1>
-      <p class="hero-firma">// Since 2026 · por <a href="#canal">AugustoCLive</a></p>
-      <p class="hw-saludo">Edición Halloween · ¿truco o trato?</p>
+<!-- gen:destacados -->
+    <div class="carrusel" data-carrusel aria-roledescription="carrusel" aria-label="Juegos destacados">
+      <div class="carrusel-pista">
+      <div class="destacado activo" id="destacado-pichanga" data-id="pichanga" role="group" aria-roledescription="diapositiva" aria-label="1 de 6: Pichanga" style="--a1:#2F7E35;--a2:#F4F1E8;--a3:#FF6B2C">
+        <div class="destacado-media"><img src="img/pichanga-portada.webp" width="1440" height="810" alt="Gol en Pichanga: el balón entra en la portería mientras cuatro jugadores se agolpan en el área y aparece el letrero «¡GOOOL!»" fetchpriority="high" decoding="async"></div>
+        <div class="destacado-texto">
+          <div class="destacado-tags"><span class="insignia insignia-estreno">Gran estreno</span><span class="insignia insignia-multijugador">Multijugador</span></div>
+          <h2>Pichanga</h2>
+          <p>Fútbol 2D online con tus amigos: abres una sala, pasas el código y a la cancha.</p>
+          <p class="destacado-meta">Deportes · Fútbol · Online · Local · Un jugador</p>
+          <div class="destacado-acciones">
+            <a class="btn btn-primario" href="pichanga.html">Jugar ahora <span aria-hidden="true">→</span></a>
+            <button class="btn btn-claro" type="button" data-ficha="ficha-pichanga">Ver capturas</button>
+          </div>
+        </div>
+      </div>
+      <div class="destacado" id="destacado-battle-universe" data-id="battle-universe" role="group" aria-roledescription="diapositiva" aria-label="2 de 6: Battle Universe" aria-hidden="true" style="--a1:#1B2A6B;--a2:#7B5CFF;--a3:#FF7A5C">
+        <div class="destacado-media"><img data-src="img/bu-batalla.webp" width="1440" height="810" alt="Menú de Battle Universe: el logotipo con un planeta naranja y su anillo, y detrás una batalla entre cuatro imperios de colores sobre un fondo estrellado." decoding="async"></div>
+        <div class="destacado-texto">
+          <div class="destacado-tags"><span class="insignia insignia-nuevo">Nuevo</span></div>
+          <h2>Battle Universe</h2>
+          <p>Estrategia espacial en tiempo real: conquista la galaxia planeta a planeta.</p>
+          <p class="destacado-meta">Estrategia · Espacio · Un jugador</p>
+          <div class="destacado-acciones">
+            <a class="btn btn-primario" href="battle-universe.html" tabindex="-1">Jugar ahora <span aria-hidden="true">→</span></a>
+            <button class="btn btn-claro" type="button" data-ficha="ficha-battle-universe" tabindex="-1">Ver capturas</button>
+          </div>
+        </div>
+      </div>
+      <div class="destacado" id="destacado-polemon" data-id="polemon" role="group" aria-roledescription="diapositiva" aria-label="3 de 6: Polemon" aria-hidden="true" style="--a1:#1A2A6C;--a2:#F7D046;--a3:#E8483A">
+        <div class="destacado-media"><img data-src="img/polemon-portada.webp" width="1280" height="720" alt="Pantalla de título de Polemon Edición Aventura: el logotipo amarillo sobre un cielo estrellado, con el protagonista y una criatura sobre una colina." decoding="async"></div>
+        <div class="destacado-texto">
+          <div class="destacado-tags"></div>
+          <h2>Polemon</h2>
+          <p>RPG de criaturas como los de Game Boy: 121 especies, ocho gimnasios y la Liga.</p>
+          <p class="destacado-meta">RPG · Aventura · Un jugador</p>
+          <div class="destacado-acciones">
+            <a class="btn btn-primario" href="polemon.html" tabindex="-1">Jugar ahora <span aria-hidden="true">→</span></a>
+            <button class="btn btn-claro" type="button" data-ficha="ficha-polemon" tabindex="-1">Ver capturas</button>
+          </div>
+        </div>
+      </div>
+      <div class="destacado" id="destacado-furious-cars-2" data-id="furious-cars-2" role="group" aria-roledescription="diapositiva" aria-label="4 de 6: Furious Cars 2" aria-hidden="true" style="--a1:#C3201D;--a2:#141414;--a3:#F2B705">
+        <div class="destacado-media"><img data-src="img/fc2-peloton.webp" width="1440" height="810" alt="El pelotón de ocho coches tomando una curva de Sierra Dorada bajo un cartel gigante de Furious Cars 2, con el velocímetro en 237 km/h." decoding="async"></div>
+        <div class="destacado-texto">
+          <div class="destacado-tags"></div>
+          <h2>Furious Cars 2</h2>
+          <p>Carreras arcade en 3D por circuitos chilenos, con nitro, derrapes y modo libre.</p>
+          <p class="destacado-meta">Carreras · 3D · Un jugador</p>
+          <div class="destacado-acciones">
+            <a class="btn btn-primario" href="furious-cars-2.html" tabindex="-1">Jugar ahora <span aria-hidden="true">→</span></a>
+            <button class="btn btn-claro" type="button" data-ficha="ficha-furious-cars-2" tabindex="-1">Ver capturas</button>
+          </div>
+        </div>
+      </div>
+      <div class="destacado" id="destacado-republica-de-lemuy" data-id="republica-de-lemuy" role="group" aria-roledescription="diapositiva" aria-label="5 de 6: República de Lemuy" aria-hidden="true" style="--a1:#2F6B3A;--a2:#1E5F7A;--a3:#C9A66B">
+        <div class="destacado-media"><img data-src="img/lemuy-chulchuy.webp" width="1440" height="810" alt="La plaza de Puqueldón: la municipalidad con su reloj, casas de madera y cuatro guerreros sobre el cemento." decoding="async"></div>
+        <div class="destacado-texto">
+          <div class="destacado-tags"><span class="insignia insignia-multijugador">Multijugador</span></div>
+          <h2>República de Lemuy</h2>
+          <p>MMO de acción y conquista en la isla de Lemuy, Chiloé, con mitología chilota.</p>
+          <p class="destacado-meta">MMO · Acción · Aventura · Online</p>
+          <div class="destacado-acciones">
+            <a class="btn btn-primario" href="https://dell.taila1b256.ts.net/" target="_blank" rel="noopener" tabindex="-1">Jugar ahora <span aria-hidden="true">↗</span></a>
+            <button class="btn btn-claro" type="button" data-ficha="ficha-republica-de-lemuy" tabindex="-1">Ver capturas</button>
+          </div>
+        </div>
+      </div>
+      <div class="destacado" id="destacado-putup" data-id="putup" role="group" aria-roledescription="diapositiva" aria-label="6 de 6: Putup" aria-hidden="true" style="--a1:#16152B;--a2:#58E07A;--a3:#FFB84D">
+        <div class="destacado-media"><img data-src="img/putup-casa.webp" width="1440" height="810" alt="La casa vista desde arriba: el estudio con el ordenador encendido, el salón, el baño y la cocina, de noche." decoding="async"></div>
+        <div class="destacado-texto">
+          <div class="destacado-tags"></div>
+          <h2>Putup</h2>
+          <p>Simulador de creador: graba, edita y publica para hacer crecer tu canal.</p>
+          <p class="destacado-meta">Simulación · Arcade · Cartas · Un jugador</p>
+          <div class="destacado-acciones">
+            <a class="btn btn-primario" href="putup.html" tabindex="-1">Jugar ahora <span aria-hidden="true">→</span></a>
+            <button class="btn btn-claro" type="button" data-ficha="ficha-putup" tabindex="-1">Ver capturas</button>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="carrusel-controles">
+        <button type="button" class="carrusel-flecha" data-paso="-1" aria-label="Destacado anterior">←</button>
+        <div class="carrusel-puntos"><button type="button" class="punto" data-ir="0" aria-label="Ver Pichanga" aria-current="true"></button><button type="button" class="punto" data-ir="1" aria-label="Ver Battle Universe"></button><button type="button" class="punto" data-ir="2" aria-label="Ver Polemon"></button><button type="button" class="punto" data-ir="3" aria-label="Ver Furious Cars 2"></button><button type="button" class="punto" data-ir="4" aria-label="Ver República de Lemuy"></button><button type="button" class="punto" data-ir="5" aria-label="Ver Putup"></button></div>
+        <button type="button" class="carrusel-flecha" data-paso="1" aria-label="Destacado siguiente">→</button>
+        <button type="button" class="carrusel-pausa" data-pausa aria-label="Pausar el carrusel" aria-pressed="false"><span aria-hidden="true">❚❚</span></button>
+      </div>
     </div>
-
-    <p class="hero-sub">
-      Construimos <mark>juegos pequeños con ideas grandes</mark>. Mecánicas raras,
-      mundos honestos, soundtracks que se quedan. Once juegos gratis en el
-      navegador, sin descargas, sin loot boxes, sin prisa.
-    </p>
-    <div class="hero-cta">
-      <a class="btn btn-negro" href="#juegos">Ver los juegos <span class="flecha" aria-hidden="true">→</span></a>
-      <a class="btn btn-linea" href="#canal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
-        Ver el canal
-      </a>
-    </div>
-
-    <a class="estreno" id="pichanga" href="pichanga.html">
-      <img src="img/pichanga-mini.webp" width="400" height="225" decoding="async"
-           alt="Partido de Pichanga: futbolistas en pixel art sobre una cancha verde.">
-      <span>
-        <span class="estreno-cab"><span class="estreno-marca">Gran estreno</span><b>Pichanga</b><small>fútbol online</small></span>
-        <span class="estreno-desc">Fútbol 2D con tus amigos por código o contra gente al azar · de 1 contra 1 a 4 contra 4</span>
-      </span>
-      <span class="estreno-flecha" aria-hidden="true">→</span>
-    </a>
-  </div>
-
-  <div class="wrap">
-    <dl class="hero-rail">
-      <div><dt>Juegos</dt><dd>11</dd></div>
-      <div><dt>Precio</dt><dd>Gratis</dd></div>
-      <div><dt>Descargas</dt><dd>Cero</dd></div>
-      <div><dt>Plataforma</dt><dd>Navegador</dd></div>
-    </dl>
+<!-- /gen:destacados -->
   </div>
   <div class="cinta" aria-hidden="true">
-    <div class="cinta-pista"><span><b class="hw-t">feliz halloween</b><i class="hw-t"></i>pichanga · gran estreno<i></i>battle universe · nuevo<i></i>polemon<i></i>furious cars 2<i></i>república de lemuy<i></i>putup<i></i>jugar diferente<i></i>un estudio de augustoclive<i></i>since 2026<i></i></span><span><b class="hw-t">feliz halloween</b><i class="hw-t"></i>pichanga · gran estreno<i></i>battle universe · nuevo<i></i>polemon<i></i>furious cars 2<i></i>república de lemuy<i></i>putup<i></i>jugar diferente<i></i>un estudio de augustoclive<i></i>since 2026<i></i></span></div>
+    <div class="cinta-pista"><span>pichanga · gran estreno<i></i>battle universe<i></i>polemon<i></i>furious cars 2<i></i>república de lemuy<i></i>putup<i></i>arcades de bolsillo<i></i>hecho en chile<i></i>un estudio de augustoclive<i></i></span><span>pichanga · gran estreno<i></i>battle universe<i></i>polemon<i></i>furious cars 2<i></i>república de lemuy<i></i>putup<i></i>arcades de bolsillo<i></i>hecho en chile<i></i>un estudio de augustoclive<i></i></span></div>
   </div>
 </section>
 
-<!-- ═══ Juegos ════════════════════════════════════════════════ -->
+<!-- ═══ Accesos rápidos ═══════════════════════════════════════ -->
+<nav class="accesos" aria-label="Accesos rápidos">
+  <div class="wrap">
+    <div class="chips" role="group" aria-label="Ir al catálogo filtrado">
+      <a class="chip" href="#juegos" data-acceso="todos">Todos</a>
+      <a class="chip" href="#juegos" data-acceso="nuevos">Nuevos</a>
+      <a class="chip" href="#juegos" data-acceso="multijugador">Multijugador</a>
+      <a class="chip" href="#arcade">Arcade</a>
+      <a class="chip" href="#juegos" data-acceso="favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg>Favoritos</a>
+    </div>
+    <button class="btn btn-sorpresa btn-chico" type="button" data-sorpresa><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Dame una sorpresa</button>
+  </div>
+</nav>
+
+<!-- ═══ Continuar jugando (solo si este navegador ya jugó) ═════ -->
+<section class="continuar" id="continuar" aria-labelledby="continuar-titulo" hidden>
+  <div class="wrap">
+    <div class="seccion-cab" style="margin-bottom:14px">
+      <div><p class="antetitulo">Mi PoxStar</p><h2 id="continuar-titulo" style="font-size:26px">Continuar jugando</h2></div>
+      <a class="enlace-boton" href="mi-poxstar.html">Ver mi perfil →</a>
+    </div>
+    <div class="fila-h" id="lista-continuar"></div>
+  </div>
+</section>
+
+<!-- ═══ Catálogo ══════════════════════════════════════════════ -->
 <section class="seccion" id="juegos" aria-labelledby="juegos-titulo">
   <div class="wrap">
     <div class="seccion-cab">
-      <p class="antetitulo">Catálogo</p>
-      <h2 id="juegos-titulo">Los juegos</h2>
-      <p>Todos gratis y en el navegador. Elige uno y en unos segundos estás jugando.</p>
+      <div>
+        <p class="antetitulo">Catálogo · <span data-gen="total">11</span> juegos</p>
+        <h2 id="juegos-titulo">Todos los juegos</h2>
+        <p>Gratis, en el navegador y sin cuentas. Los destacados van primero.</p>
+      </div>
     </div>
 
-    <div class="destacados">
-      <article class="juego juego-ancho" id="battle-universe">
-        <a class="juego-img" href="battle-universe.html" tabindex="-1" aria-hidden="true">
-          <img src="img/card-bu.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
-        </a>
-        <div class="juego-cuerpo">
-          <div class="juego-cab"><h3><a href="battle-universe.html">Battle Universe</a></h3><span class="insignia">Nuevo</span></div>
-          <p>Estrategia espacial en tiempo real: cada planeta tuyo fabrica naves y tú decides adónde mandarlas. Conquista la galaxia contra hasta cuatro imperios, con una campaña de doce sectores, nebulosas, fortalezas y agujeros negros que se tragan flotas enteras.</p>
-          <ul class="etiquetas"><li>Estrategia</li><li>Espacio</li><li>Tiempo real</li></ul>
-          <div class="juego-acciones">
-            <a class="btn btn-primario btn-chico" href="battle-universe.html">Jugar <span class="flecha" aria-hidden="true">→</span></a>
-            <button class="btn btn-borde btn-chico" type="button" data-ficha="ficha-bu">Ver capturas</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="juego" id="polemon">
-        <a class="juego-img" href="polemon.html" tabindex="-1" aria-hidden="true">
-          <img src="img/polemon-portada.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
-        </a>
-        <div class="juego-cuerpo">
-          <div class="juego-cab"><h3><a href="polemon.html">Polemon</a></h3><span class="insignia">Nuevo</span></div>
-          <p>Un RPG de criaturas como los de Game Boy: 121 especies por capturar, combates por turnos, evoluciones, ocho gimnasios y la Liga. Fan-juego con gráficos y música propios.</p>
-          <ul class="etiquetas"><li>RPG</li><li>Aventura</li><li>Pixel art</li></ul>
-          <div class="juego-acciones">
-            <a class="btn btn-primario btn-chico" href="polemon.html">Jugar <span class="flecha" aria-hidden="true">→</span></a>
-            <button class="btn btn-borde btn-chico" type="button" data-ficha="ficha-polemon">Ver capturas</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="juego" id="furious">
-        <a class="juego-img" href="furious-cars-2.html" tabindex="-1" aria-hidden="true">
-          <img src="img/card-fc2.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
-        </a>
-        <div class="juego-cuerpo">
-          <div class="juego-cab"><h3><a href="furious-cars-2.html">Furious Cars 2</a></h3><span class="insignia">Nuevo</span></div>
-          <p>La secuela, ahora en 3D: seis coches, siete rivales y dos circuitos chilenos con nitro, derrapes y relator. En el modo libre te bajas del auto y recorres la ciudad a pie.</p>
-          <ul class="etiquetas"><li>Carreras</li><li>3D</li><li>Mundo abierto</li></ul>
-          <div class="juego-acciones">
-            <a class="btn btn-primario btn-chico" href="furious-cars-2.html">Jugar <span class="flecha" aria-hidden="true">→</span></a>
-            <button class="btn btn-borde btn-chico" type="button" data-ficha="ficha-furious">Ver capturas</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="juego" id="lemuy">
-        <a class="juego-img" href="https://dell.taila1b256.ts.net/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <img src="img/card-lemuy.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
-        </a>
-        <div class="juego-cuerpo">
-          <div class="juego-cab"><h3><a href="https://dell.taila1b256.ts.net/" target="_blank" rel="noopener">República de Lemuy</a></h3><span class="insignia vivo">En vivo</span></div>
-          <p>MMO de acción sobre la isla de Lemuy, en Chiloé: diez villas por conquistar, veinticuatro criaturas de la mitología chilota y una bandera que plantar donde aguantes.</p>
-          <ul class="etiquetas"><li>MMO</li><li>Conquista</li><li>Multijugador</li></ul>
-          <p class="nota">Corre en el servidor de casa del estudio, publicado con <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>: si está apagado, la puerta no abre.</p>
-          <div class="juego-acciones">
-            <a class="btn btn-primario btn-chico" href="https://dell.taila1b256.ts.net/" target="_blank" rel="noopener">Entrar <span aria-hidden="true">↗</span></a>
-            <button class="btn btn-borde btn-chico" type="button" data-ficha="ficha-lemuy">Ver capturas</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="juego" id="putup">
-        <a class="juego-img" href="putup.html" tabindex="-1" aria-hidden="true">
-          <img src="img/card-putup.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
-        </a>
-        <div class="juego-cuerpo">
-          <div class="juego-cab"><h3><a href="putup.html">Putup</a></h3><span class="insignia">Nuevo</span></div>
-          <p>Simulador de creador: grabas partidas en tu casa, las editas y las publicas para que crezca el canal. Seis juegos dentro del ordenador, entre ellos Polenom, de cartas.</p>
-          <ul class="etiquetas"><li>Simulación</li><li>Arcade</li><li>Cartas</li></ul>
-          <div class="juego-acciones">
-            <a class="btn btn-primario btn-chico" href="putup.html">Jugar <span class="flecha" aria-hidden="true">→</span></a>
-            <button class="btn btn-borde btn-chico" type="button" data-ficha="ficha-putup">Ver capturas</button>
-          </div>
-        </div>
-      </article>
+    <div class="herramientas">
+      <div class="buscador" role="search">
+        <label class="oculto" for="buscar">Buscar juegos</label>
+        <input class="entrada" id="buscar" type="search" placeholder="Busca: fútbol, autos, espacio, Chiloé…" autocomplete="off" spellcheck="false">
+        <label class="oculto" for="ordenar">Ordenar</label>
+        <select class="entrada" id="ordenar">
+          <option value="destacados">Destacados</option>
+          <option value="recientes">Más recientes</option>
+          <option value="nombre">Nombre</option>
+          <option value="jugados">Jugados recientemente</option>
+        </select>
+        <button class="btn btn-sorpresa" type="button" data-sorpresa>Sorpresa</button>
+      </div>
+      <div class="chips" role="group" aria-label="Filtros">
+        <button class="chip" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button class="chip" type="button" data-filtro="nuevos" aria-pressed="false">Nuevos</button>
+        <button class="chip" type="button" data-filtro="multijugador" aria-pressed="false">Multijugador</button>
+        <button class="chip" type="button" data-filtro="un-jugador" aria-pressed="false">Un jugador</button>
+        <button class="chip" type="button" data-filtro="estrategia" aria-pressed="false">Estrategia</button>
+        <button class="chip" type="button" data-filtro="carreras" aria-pressed="false">Carreras</button>
+        <button class="chip" type="button" data-filtro="deportes" aria-pressed="false">Deportes</button>
+        <button class="chip" type="button" data-filtro="rpg" aria-pressed="false">RPG</button>
+        <button class="chip" type="button" data-filtro="simulacion" aria-pressed="false">Simulación</button>
+        <button class="chip" type="button" data-filtro="arcade" aria-pressed="false">Arcade</button>
+        <button class="chip" type="button" data-filtro="celular" aria-pressed="false">Para celular</button>
+        <button class="chip" type="button" data-filtro="favoritos" aria-pressed="false">Favoritos</button>
+      </div>
+      <p class="resumen-filtros" aria-live="polite"><span id="contador"><b data-gen="total">11</b> juegos</span><button class="enlace-boton" type="button" id="restablecer" hidden>Quitar filtros</button></p>
     </div>
 
-    <div class="arcades-cab">
-      <h3>Arcades de bolsillo</h3>
-      <p>Partidas de tres minutos para batir tu récord.</p>
+    <div class="rejilla" id="rejilla"><!-- gen:catalogo -->
+      <article class="tarjeta tarjeta-grande" id="pichanga" data-juego="pichanga" data-alta="2026-10-08" data-generos="deportes futbol" data-modos="online local un-jugador" data-tags="estreno multijugador destacado" data-tactil="1" data-arcade="0" data-buscar="pichanga  futbol 2d online con tus amigos: abres una sala, pasas el codigo y a la cancha. futbol 2d para jugar con tus amigos: abres una sala, pasas el codigo y a la cancha. de uno contra uno a cuatro contra cuatro, con bots que completan los equipos y partida rapida contra gente al azar. sin conexion, contra la maquina o a dos en el mismo teclado. camara de transmision al estilo de los fifa de los 90 y futbolistas en pixel art. deportes · futbol online · local · un jugador futbol futbol pelota balon balon gol cancha partido amigos online sala equipo pichanga deporte chile estreno multijugador destacado" style="--a1:#2F7E35;--a2:#F4F1E8;--a3:#FF6B2C">
+        <a class="tarjeta-img" href="pichanga.html" tabindex="-1" aria-hidden="true"><img src="img/pichanga-portada.webp" width="1440" height="810" alt="" loading="lazy" decoding="async"></a>
+        <div class="tarjeta-tags"><span class="insignia insignia-estreno">Gran estreno</span><span class="insignia insignia-multijugador">Multijugador</span></div>
+        <button class="fav" type="button" data-fav="pichanga" aria-pressed="false" aria-label="Guardar Pichanga en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></button>
+        <div class="tarjeta-cuerpo">
+          <h3><a href="pichanga.html">Pichanga</a></h3>
+          <p>Fútbol 2D online con tus amigos: abres una sala, pasas el código y a la cancha.</p>
+          <p class="tarjeta-meta">Deportes · Fútbol · Online · Local · Un jugador</p>
+          <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li><li title="Compatible con mando"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v3a3 3 0 0 1-5.4 1.8L14 15h-4l-1.6 1.8A3 3 0 0 1 3 15v-3a4 4 0 0 1 4-4Z"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg><span>Mando</span></li><li title="Recomendado en horizontal en el celular"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M17 3l2 2-2 2"/></svg><span>Horizontal</span></li></ul>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-chico" href="pichanga.html" data-jugar="pichanga">Jugar</a>
+            <a class="btn btn-borde btn-chico" href="juegos/pichanga/">Ficha<span class="oculto"> de Pichanga</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-vista="pichanga" aria-label="Vista previa de Pichanga" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" id="battle-universe" data-juego="battle-universe" data-alta="2026-10-18" data-generos="estrategia espacio" data-modos="un-jugador" data-tags="nuevo destacado" data-tactil="1" data-arcade="0" data-buscar="battle universe  estrategia espacial en tiempo real: conquista la galaxia planeta a planeta. cada planeta tuyo fabrica naves sin parar, y los grandes mas deprisa. eliges uno o varios, tocas el planeta al que quieres llegar y la flota sale volando: si llega con mas naves de las que lo defienden, es tuyo. hasta cuatro imperios con inteligencia propia hacen lo mismo a la vez, y tambien se pelean entre ellos. la campana son doce sectores, de un rival despistado a cuatro imperios sin piedad, con forjas que fabrican el doble, fortalezas con escudo, gigantes gaseosos, nebulosas que frenan las flotas y agujeros negros que se las tragan. estrategia · espacio un jugador espacio planetas estrategia galaxia naves flotas conquista universo tiempo real campana agujero negro batalla nuevo destacado" style="--a1:#1B2A6B;--a2:#7B5CFF;--a3:#FF7A5C">
+        <a class="tarjeta-img" href="battle-universe.html" tabindex="-1" aria-hidden="true"><img src="img/card-bu.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
+        <div class="tarjeta-tags"><span class="insignia insignia-nuevo">Nuevo</span></div>
+        <button class="fav" type="button" data-fav="battle-universe" aria-pressed="false" aria-label="Guardar Battle Universe en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></button>
+        <div class="tarjeta-cuerpo">
+          <h3><a href="battle-universe.html">Battle Universe</a></h3>
+          <p>Estrategia espacial en tiempo real: conquista la galaxia planeta a planeta.</p>
+          <p class="tarjeta-meta">Estrategia · Espacio · Un jugador</p>
+          <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li><li title="Guarda tu progreso en este navegador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg><span>Guarda</span></li></ul>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-chico" href="battle-universe.html" data-jugar="battle-universe">Jugar</a>
+            <a class="btn btn-borde btn-chico" href="juegos/battle-universe/">Ficha<span class="oculto"> de Battle Universe</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-vista="battle-universe" aria-label="Vista previa de Battle Universe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" id="polemon" data-juego="polemon" data-alta="2026-10-04" data-generos="rpg aventura" data-modos="un-jugador" data-tags="destacado" data-tactil="1" data-arcade="0" data-buscar="polemon edicion aventura rpg de criaturas como los de game boy: 121 especies, ocho gimnasios y la liga. un juego de rol al estilo de los clasicos de game boy. eliges a tu primer polemon en el laboratorio del profesor roble y sales a recorrer kantia: nueve ciudades, quince rutas, cuevas, una torre y un volcan. capturas criaturas entre 121 especies, las entrenas, las ves evolucionar y peleas por turnos contra mas de cien entrenadores hasta reunir las ocho medallas y plantarte ante la liga. rpg · aventura un jugador rpg criaturas capturar aventura gimnasios pixel art game boy evolucion evolucion combate turnos pokemon retro destacado" style="--a1:#1A2A6C;--a2:#F7D046;--a3:#E8483A">
+        <a class="tarjeta-img" href="polemon.html" tabindex="-1" aria-hidden="true"><img src="img/polemon-portada.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></a>
+        <div class="tarjeta-tags"></div>
+        <button class="fav" type="button" data-fav="polemon" aria-pressed="false" aria-label="Guardar Polemon en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></button>
+        <div class="tarjeta-cuerpo">
+          <h3><a href="polemon.html">Polemon</a></h3>
+          <p>RPG de criaturas como los de Game Boy: 121 especies, ocho gimnasios y la Liga.</p>
+          <p class="tarjeta-meta">RPG · Aventura · Un jugador</p>
+          <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li><li title="Guarda tu progreso en este navegador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg><span>Guarda</span></li></ul>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-chico" href="polemon.html" data-jugar="polemon">Jugar</a>
+            <a class="btn btn-borde btn-chico" href="juegos/polemon/">Ficha<span class="oculto"> de Polemon</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-vista="polemon" aria-label="Vista previa de Polemon" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" id="furious" data-juego="furious-cars-2" data-alta="2026-10-02" data-generos="carreras 3d" data-modos="un-jugador" data-tags="destacado" data-tactil="1" data-arcade="0" data-buscar="furious cars 2  carreras arcade en 3d por circuitos chilenos, con nitro, derrapes y modo libre. ocho pilotos en la parrilla y ninguna intencion de frenar. eliges entre seis coches, cargas el nitro derrapando y peleas la punta contra siete rivales en dos circuitos chilenos: los cerros de sierra dorada y las faldas del volcan osorno, con un relator que va cantando cada adelantamiento. y cuando te canses de dar vueltas, el modo libre: sin muros ni reloj, te bajas del auto, paseas por la ciudad, te subes a cualquier coche aparcado y lo llevas hasta la cumbre del osorno. carreras · 3d un jugador autos coches carreras conducir nitro derrape volcan volcan osorno chile circuito 3d mundo abierto manejar destacado" style="--a1:#C3201D;--a2:#141414;--a3:#F2B705">
+        <a class="tarjeta-img" href="furious-cars-2.html" tabindex="-1" aria-hidden="true"><img src="img/card-fc2.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
+        <div class="tarjeta-tags"></div>
+        <button class="fav" type="button" data-fav="furious-cars-2" aria-pressed="false" aria-label="Guardar Furious Cars 2 en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></button>
+        <div class="tarjeta-cuerpo">
+          <h3><a href="furious-cars-2.html">Furious Cars 2</a></h3>
+          <p>Carreras arcade en 3D por circuitos chilenos, con nitro, derrapes y modo libre.</p>
+          <p class="tarjeta-meta">Carreras · 3D · Un jugador</p>
+          <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li><li title="Compatible con mando"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v3a3 3 0 0 1-5.4 1.8L14 15h-4l-1.6 1.8A3 3 0 0 1 3 15v-3a4 4 0 0 1 4-4Z"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg><span>Mando</span></li><li title="Recomendado en horizontal en el celular"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M17 3l2 2-2 2"/></svg><span>Horizontal</span></li></ul>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-chico" href="furious-cars-2.html" data-jugar="furious-cars-2">Jugar</a>
+            <a class="btn btn-borde btn-chico" href="juegos/furious-cars-2/">Ficha<span class="oculto"> de Furious Cars 2</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-vista="furious-cars-2" aria-label="Vista previa de Furious Cars 2" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" id="lemuy" data-juego="republica-de-lemuy" data-alta="2026-09-11" data-generos="mmo accion aventura" data-modos="online" data-tags="multijugador destacado" data-tactil="1" data-arcade="0" data-buscar="republica de lemuy  mmo de accion y conquista en la isla de lemuy, chiloe, con mitologia chilota. un mundo multijugador entero sobre la isla de lemuy, en chiloe. eliges clase, sales de puqueldon y avanzas villa por villa peleando con las criaturas de la mitologia chilota: el trauco en el bosque, el camahueto abriendo la tierra, el caleuche dando vueltas en el canal. plantas tu bandera, fundas tu territorio y lo defiendes — porque quitartelo cuesta pararse al lado y aguantar. mmo · accion · aventura online chile chiloe chiloe lemuy mitologia mitologia chilota trauco caleuche mmo online isla conquista clanes multijugador destacado" style="--a1:#2F6B3A;--a2:#1E5F7A;--a3:#C9A66B">
+        <a class="tarjeta-img" href="https://dell.taila1b256.ts.net/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/card-lemuy.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
+        <div class="tarjeta-tags"><span class="insignia insignia-multijugador">Multijugador</span></div>
+        <button class="fav" type="button" data-fav="republica-de-lemuy" aria-pressed="false" aria-label="Guardar República de Lemuy en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></button>
+        <div class="tarjeta-cuerpo">
+          <h3><a href="https://dell.taila1b256.ts.net/" target="_blank" rel="noopener">República de Lemuy</a></h3>
+          <p>MMO de acción y conquista en la isla de Lemuy, Chiloé, con mitología chilota.</p>
+          <p class="tarjeta-meta">MMO · Acción · Aventura · Online</p>
+          <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li></ul>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-chico" href="https://dell.taila1b256.ts.net/" target="_blank" rel="noopener" data-jugar="republica-de-lemuy">Jugar <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-borde btn-chico" href="juegos/republica-de-lemuy/">Ficha<span class="oculto"> de República de Lemuy</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-vista="republica-de-lemuy" aria-label="Vista previa de República de Lemuy" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" id="putup" data-juego="putup" data-alta="2026-09-22" data-generos="simulacion arcade cartas" data-modos="un-jugador" data-tags="destacado" data-tactil="1" data-arcade="0" data-buscar="putup  simulador de creador: graba, edita y publica para hacer crecer tu canal. tienes una casa, un ordenador y ningun suscriptor. grabas una partida, la editas —momentos, titulo, miniatura— y la publicas; el canal crece, entra dinero ficticio y lo que compras aparece de verdad en la habitacion: la silla, el letrero de neon, la vitrina de placas. dentro del ordenador hay seis juegos, incluido polenom, un juego de cartas con quince criaturas propias. simulacion · arcade · cartas un jugador youtuber creador videos videos simulador simulacion simulacion canal streamer casa cartas polenom editar destacado" style="--a1:#16152B;--a2:#58E07A;--a3:#FFB84D">
+        <a class="tarjeta-img" href="putup.html" tabindex="-1" aria-hidden="true"><img src="img/card-putup.webp" width="960" height="540" alt="" loading="lazy" decoding="async"></a>
+        <div class="tarjeta-tags"></div>
+        <button class="fav" type="button" data-fav="putup" aria-pressed="false" aria-label="Guardar Putup en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></button>
+        <div class="tarjeta-cuerpo">
+          <h3><a href="putup.html">Putup</a></h3>
+          <p>Simulador de creador: graba, edita y publica para hacer crecer tu canal.</p>
+          <p class="tarjeta-meta">Simulación · Arcade · Cartas · Un jugador</p>
+          <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li><li title="Guarda tu progreso en este navegador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg><span>Guarda</span></li></ul>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-chico" href="putup.html" data-jugar="putup">Jugar</a>
+            <a class="btn btn-borde btn-chico" href="juegos/putup/">Ficha<span class="oculto"> de Putup</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-vista="putup" aria-label="Vista previa de Putup" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" id="breach-2044" data-juego="breach-2044" data-alta="2026-08-28" data-generos="puzzle arcade" data-modos="un-jugador" data-tags="arcade" data-tactil="1" data-arcade="1" data-buscar="breach // 2044  puzzle de intrusion cyberpunk contra el reloj. recorre la matriz alternando fila y columna, llena el bufer y sube los demones antes de que el ice te expulse. puro nervio y calculo. puzzle · arcade un jugador puzzle hacker cyberpunk matriz logica logica reloj arcade" style="--a1:#05070D;--a2:#00F0FF;--a3:#FF2E97">
+        <a class="tarjeta-img" href="breach-2044.html" tabindex="-1" aria-hidden="true"><img src="img/arcade-breach.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></a>
+        <div class="tarjeta-tags"><span class="insignia insignia-arcade">Arcade</span></div>
+        <button class="fav" type="button" data-fav="breach-2044" aria-pressed="false" aria-label="Guardar BREACH // 2044 en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></button>
+        <div class="tarjeta-cuerpo">
+          <h3><a href="breach-2044.html">BREACH // 2044</a></h3>
+          <p>Puzzle de intrusión cyberpunk contra el reloj.</p>
+          <p class="tarjeta-meta">Puzzle · Arcade · Un jugador</p>
+          <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li></ul>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-chico" href="breach-2044.html" data-jugar="breach-2044">Jugar</a>
+            <a class="btn btn-borde btn-chico" href="juegos/breach-2044/">Ficha<span class="oculto"> de BREACH // 2044</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-vista="breach-2044" aria-label="Vista previa de BREACH // 2044" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" id="neon-runner" data-juego="neon-runner" data-alta="2026-08-28" data-generos="arcade runner" data-modos="un-jugador" data-tags="arcade" data-tactil="1" data-arcade="1" data-buscar="neon runner  un boton para invertir la gravedad. un boton, dos suelos. invierte la gravedad para esquivar la ciudad que viene a por ti. cuanto mas lejos llegas, menos margen te queda. arcade · runner un jugador runner correr gravedad un boton un boton neon neon cyberpunk arcade" style="--a1:#0A0F1E;--a2:#FF4FB0;--a3:#33D6FF">
+        <a class="tarjeta-img" href="neon-runner.html" tabindex="-1" aria-hidden="true"><img src="img/arcade-neon-runner.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></a>
+        <div class="tarjeta-tags"><span class="insignia insignia-arcade">Arcade</span></div>
+        <button class="fav" type="button" data-fav="neon-runner" aria-pressed="false" aria-label="Guardar NEON RUNNER en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></button>
+        <div class="tarjeta-cuerpo">
+          <h3><a href="neon-runner.html">NEON RUNNER</a></h3>
+          <p>Un botón para invertir la gravedad.</p>
+          <p class="tarjeta-meta">Arcade · Runner · Un jugador</p>
+          <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li></ul>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-chico" href="neon-runner.html" data-jugar="neon-runner">Jugar</a>
+            <a class="btn btn-borde btn-chico" href="juegos/neon-runner/">Ficha<span class="oculto"> de NEON RUNNER</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-vista="neon-runner" aria-label="Vista previa de NEON RUNNER" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" id="daemon" data-juego="daemon" data-alta="2026-08-28" data-generos="shooter arcade" data-modos="un-jugador" data-tags="arcade" data-tactil="1" data-arcade="1" data-buscar="daemon  una nave contra oleadas de procesos. oleadas de procesos hostiles contra una sola nave. vectores neon, esquiva constante y un bufer de integridad que no perdona. shooter · arcade un jugador disparos shooter nave oleadas espacio neon neon vectores arcade" style="--a1:#06060F;--a2:#5BE37A;--a3:#FF4FB0">
+        <a class="tarjeta-img" href="daemon.html" tabindex="-1" aria-hidden="true"><img src="img/arcade-daemon.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></a>
+        <div class="tarjeta-tags"><span class="insignia insignia-arcade">Arcade</span></div>
+        <button class="fav" type="button" data-fav="daemon" aria-pressed="false" aria-label="Guardar DAEMON en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></button>
+        <div class="tarjeta-cuerpo">
+          <h3><a href="daemon.html">DAEMON</a></h3>
+          <p>Una nave contra oleadas de procesos.</p>
+          <p class="tarjeta-meta">Shooter · Arcade · Un jugador</p>
+          <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li></ul>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-chico" href="daemon.html" data-jugar="daemon">Jugar</a>
+            <a class="btn btn-borde btn-chico" href="juegos/daemon/">Ficha<span class="oculto"> de DAEMON</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-vista="daemon" aria-label="Vista previa de DAEMON" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" id="carrera-loca" data-juego="carrera-loca" data-alta="2026-05-10" data-generos="carreras arcade" data-modos="un-jugador" data-tags="arcade" data-tactil="1" data-arcade="1" data-buscar="carrera loca  carreras sin final en clave neon. endless de carreras en clave neon. otra pista, otro ritmo, la misma regla: aguanta lo maximo posible antes de que la velocidad te coma. carreras · arcade un jugador autos coches carreras conducir neon neon endless infinito arcade" style="--a1:#0A0A14;--a2:#FF4FB0;--a3:#33D6FF">
+        <a class="tarjeta-img" href="carrera-loca.html" tabindex="-1" aria-hidden="true"><img src="img/arcade-carrera-loca.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></a>
+        <div class="tarjeta-tags"><span class="insignia insignia-arcade">Arcade</span></div>
+        <button class="fav" type="button" data-fav="carrera-loca" aria-pressed="false" aria-label="Guardar Carrera Loca en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></button>
+        <div class="tarjeta-cuerpo">
+          <h3><a href="carrera-loca.html">Carrera Loca</a></h3>
+          <p>Carreras sin final en clave neón.</p>
+          <p class="tarjeta-meta">Carreras · Arcade · Un jugador</p>
+          <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li></ul>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-chico" href="carrera-loca.html" data-jugar="carrera-loca">Jugar</a>
+            <a class="btn btn-borde btn-chico" href="juegos/carrera-loca/">Ficha<span class="oculto"> de Carrera Loca</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-vista="carrera-loca" aria-label="Vista previa de Carrera Loca" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" id="jugar" data-juego="furious-cars" data-alta="2026-05-10" data-generos="carreras arcade" data-modos="un-jugador" data-tags="arcade" data-tactil="1" data-arcade="1" data-buscar="furious cars 1  trafico infinito, tres vidas y un coche azul. trafico infinito, tres vidas, un coche azul. cuanto mas lejos llegas, mas rapido va todo. sin tutoriales, sin menus: pulsa y corre. carreras · arcade un jugador autos coches carreras conducir trafico trafico endless clasico clasico arcade" style="--a1:#0E2A1A;--a2:#2F6BFF;--a3:#FFD447">
+        <a class="tarjeta-img" href="furious-cars.html" tabindex="-1" aria-hidden="true"><img src="img/arcade-furious-cars.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></a>
+        <div class="tarjeta-tags"><span class="insignia insignia-arcade">Arcade</span></div>
+        <button class="fav" type="button" data-fav="furious-cars" aria-pressed="false" aria-label="Guardar Furious Cars 1 en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></button>
+        <div class="tarjeta-cuerpo">
+          <h3><a href="furious-cars.html">Furious Cars 1</a></h3>
+          <p>Tráfico infinito, tres vidas y un coche azul.</p>
+          <p class="tarjeta-meta">Carreras · Arcade · Un jugador</p>
+          <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li></ul>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-chico" href="furious-cars.html" data-jugar="furious-cars">Jugar</a>
+            <a class="btn btn-borde btn-chico" href="juegos/furious-cars/">Ficha<span class="oculto"> de Furious Cars 1</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-vista="furious-cars" aria-label="Vista previa de Furious Cars 1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </article>
+    <!-- /gen:catalogo --></div>
+    <div class="sin-resultados" id="sin-resultados" hidden>
+      <h3>No encontramos ese juego</h3>
+      <p>Prueba con otra palabra o quita los filtros. Quizás te guste:</p>
+      <div class="sugerencias" id="sugerencias"></div>
     </div>
-    <ul class="arcades">
-      <li class="arcade"><a href="carrera-loca.html">
-        <img src="img/arcade-carrera-loca.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
-        <span><b>Carrera Loca</b><small>Carreras sin final en clave neón.</small></span>
-      </a></li>
-      <li class="arcade"><a href="breach-2044.html">
-        <img src="img/arcade-breach.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
-        <span><b>BREACH // 2044</b><small>Puzzle de intrusión contra el reloj.</small></span>
-      </a></li>
-      <li class="arcade"><a href="neon-runner.html">
-        <img src="img/arcade-neon-runner.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
-        <span><b>NEON RUNNER</b><small>Un botón para invertir la gravedad.</small></span>
-      </a></li>
-      <li class="arcade"><a href="daemon.html">
-        <img src="img/arcade-daemon.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
-        <span><b>DAEMON</b><small>Una nave contra oleadas de procesos.</small></span>
-      </a></li>
-      <li class="arcade" id="jugar"><a href="furious-cars.html">
-        <img src="img/arcade-furious-cars.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
-        <span><b>Furious Cars 1</b><small>Tráfico infinito, tres vidas y un coche azul.</small></span>
-      </a></li>
-    </ul>
+  </div>
+</section>
+
+<!-- ═══ PoxStar Arcade ════════════════════════════════════════ -->
+<section class="arcade" id="arcade" aria-labelledby="arcade-titulo">
+  <div class="wrap">
+    <div class="seccion-cab">
+      <div>
+        <p class="antetitulo">Arcades de bolsillo</p>
+        <h2 class="arcade-titulo" id="arcade-titulo"><span class="pix">POXSTAR</span> ARCADE</h2>
+        <p>Una partida más. Tus récords se guardan en este navegador y puedes compartirlos con una tarjeta.</p>
+      </div>
+    </div>
+    <div class="maquinas"><!-- gen:arcade -->
+      <article class="maquina" data-arcade-id="carrera-loca" style="--a2:#FF4FB0;--a3:#33D6FF">
+        <a class="maquina-pantalla" href="carrera-loca.html" tabindex="-1" aria-hidden="true"><img src="img/arcade-carrera-loca.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></a>
+        <div class="maquina-cuerpo">
+          <h3><a href="carrera-loca.html" data-jugar="carrera-loca">Carrera Loca</a></h3>
+          <p>Carreras sin final en clave neón.</p>
+          <dl class="maquina-datos">
+            <div><dt>Tu récord</dt><dd data-record="carrera-loca">—</dd></div>
+            <div><dt>Partidas</dt><dd data-partidas="carrera-loca">—</dd></div>
+          </dl>
+          <div class="maquina-acciones">
+            <a class="btn btn-arcade btn-chico" href="carrera-loca.html" data-jugar="carrera-loca">Insertar ficha <span aria-hidden="true">▶</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-compartir-record="carrera-loca" aria-label="Compartir tu récord de Carrera Loca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="maquina" data-arcade-id="breach-2044" style="--a2:#00F0FF;--a3:#FF2E97">
+        <a class="maquina-pantalla" href="breach-2044.html" tabindex="-1" aria-hidden="true"><img src="img/arcade-breach.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></a>
+        <div class="maquina-cuerpo">
+          <h3><a href="breach-2044.html" data-jugar="breach-2044">BREACH // 2044</a></h3>
+          <p>Puzzle de intrusión cyberpunk contra el reloj.</p>
+          <dl class="maquina-datos">
+            <div><dt>Tu récord</dt><dd data-record="breach-2044">—</dd></div>
+            <div><dt>Partidas</dt><dd data-partidas="breach-2044">—</dd></div>
+          </dl>
+          <div class="maquina-acciones">
+            <a class="btn btn-arcade btn-chico" href="breach-2044.html" data-jugar="breach-2044">Insertar ficha <span aria-hidden="true">▶</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-compartir-record="breach-2044" aria-label="Compartir tu récord de BREACH // 2044" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="maquina" data-arcade-id="neon-runner" style="--a2:#FF4FB0;--a3:#33D6FF">
+        <a class="maquina-pantalla" href="neon-runner.html" tabindex="-1" aria-hidden="true"><img src="img/arcade-neon-runner.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></a>
+        <div class="maquina-cuerpo">
+          <h3><a href="neon-runner.html" data-jugar="neon-runner">NEON RUNNER</a></h3>
+          <p>Un botón para invertir la gravedad.</p>
+          <dl class="maquina-datos">
+            <div><dt>Tu récord</dt><dd data-record="neon-runner">—</dd></div>
+            <div><dt>Partidas</dt><dd data-partidas="neon-runner">—</dd></div>
+          </dl>
+          <div class="maquina-acciones">
+            <a class="btn btn-arcade btn-chico" href="neon-runner.html" data-jugar="neon-runner">Insertar ficha <span aria-hidden="true">▶</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-compartir-record="neon-runner" aria-label="Compartir tu récord de NEON RUNNER" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="maquina" data-arcade-id="daemon" style="--a2:#5BE37A;--a3:#FF4FB0">
+        <a class="maquina-pantalla" href="daemon.html" tabindex="-1" aria-hidden="true"><img src="img/arcade-daemon.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></a>
+        <div class="maquina-cuerpo">
+          <h3><a href="daemon.html" data-jugar="daemon">DAEMON</a></h3>
+          <p>Una nave contra oleadas de procesos.</p>
+          <dl class="maquina-datos">
+            <div><dt>Tu récord</dt><dd data-record="daemon">—</dd></div>
+            <div><dt>Partidas</dt><dd data-partidas="daemon">—</dd></div>
+          </dl>
+          <div class="maquina-acciones">
+            <a class="btn btn-arcade btn-chico" href="daemon.html" data-jugar="daemon">Insertar ficha <span aria-hidden="true">▶</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-compartir-record="daemon" aria-label="Compartir tu récord de DAEMON" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="maquina" data-arcade-id="furious-cars" style="--a2:#2F6BFF;--a3:#FFD447">
+        <a class="maquina-pantalla" href="furious-cars.html" tabindex="-1" aria-hidden="true"><img src="img/arcade-furious-cars.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></a>
+        <div class="maquina-cuerpo">
+          <h3><a href="furious-cars.html" data-jugar="furious-cars">Furious Cars 1</a></h3>
+          <p>Tráfico infinito, tres vidas y un coche azul.</p>
+          <dl class="maquina-datos">
+            <div><dt>Tu récord</dt><dd data-record="furious-cars">—</dd></div>
+            <div><dt>Partidas</dt><dd data-partidas="furious-cars">—</dd></div>
+          </dl>
+          <div class="maquina-acciones">
+            <a class="btn btn-arcade btn-chico" href="furious-cars.html" data-jugar="furious-cars">Insertar ficha <span aria-hidden="true">▶</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-compartir-record="furious-cars" aria-label="Compartir tu récord de Furious Cars 1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+          </div>
+        </div>
+      </article>
+    <!-- /gen:arcade --></div>
+  </div>
+</section>
+
+<!-- ═══ Novedades ═════════════════════════════════════════════ -->
+<section class="seccion" id="novedades" aria-labelledby="novedades-titulo">
+  <div class="wrap">
+    <div class="seccion-cab">
+      <div><p class="antetitulo">Bitácora del estudio</p><h2 id="novedades-titulo">Novedades de PoxStar</h2></div>
+    </div>
+    <div class="novedades"><!-- gen:novedades -->
+      <article class="novedad">
+        <div class="novedad-img"><img src="img/bu-campana.webp" width="1440" height="810" alt="" loading="lazy" decoding="async"></div>
+        <div class="novedad-cuerpo">
+          <p class="novedad-meta"><span class="insignia insignia-suave">Actualización</span> <time datetime="2026-10-18">18 de octubre de 2026</time></p>
+          <h3><a href="battle-universe.html">Battle Universe estrena el Desafío del día</a></h3>
+          <p>Un mapa nuevo cada día, el mismo para todos, con tu mejor tiempo guardado. Además, los mapas de la campaña ya son iguales en el celular y en el computador.</p>
+        </div>
+      </article>
+      <article class="novedad">
+        <div class="novedad-img"><img src="img/bu-batalla.webp" width="1440" height="810" alt="" loading="lazy" decoding="async"></div>
+        <div class="novedad-cuerpo">
+          <p class="novedad-meta"><span class="insignia insignia-suave">Estreno</span> <time datetime="2026-10-18">18 de octubre de 2026</time></p>
+          <h3><a href="battle-universe.html">Nuevo juego: Battle Universe</a></h3>
+          <p>Estrategia espacial en tiempo real con campaña de doce sectores, batallas rápidas contra hasta cuatro imperios, nebulosas y agujeros negros.</p>
+        </div>
+      </article>
+      <article class="novedad">
+        
+        <div class="novedad-cuerpo">
+          <p class="novedad-meta"><span class="insignia insignia-suave">Estudio</span> <time datetime="2026-10-12">12 de octubre de 2026</time></p>
+          <h3><a href="#canal">Portada renovada y canal de YouTube integrado</a></h3>
+          <p>Una portada más ligera con la identidad de siempre y los últimos vídeos de AugustoCLive, que se actualizan solos.</p>
+        </div>
+      </article>
+      <article class="novedad">
+        <div class="novedad-img"><img src="img/pichanga-portada.webp" width="1440" height="810" alt="" loading="lazy" decoding="async"></div>
+        <div class="novedad-cuerpo">
+          <p class="novedad-meta"><span class="insignia insignia-suave">Actualización</span> <time datetime="2026-10-09">9 de octubre de 2026</time></p>
+          <h3><a href="pichanga.html">Pichanga con aire de FIFA de los 90</a></h3>
+          <p>Cámara de transmisión, arcos con red, banderines, radar de jugadores y futbolistas en pixel art de 16 bits.</p>
+        </div>
+      </article>
+      <article class="novedad">
+        <div class="novedad-img"><img src="img/pichanga-portada.webp" width="1440" height="810" alt="" loading="lazy" decoding="async"></div>
+        <div class="novedad-cuerpo">
+          <p class="novedad-meta"><span class="insignia insignia-suave">Estreno</span> <time datetime="2026-10-08">8 de octubre de 2026</time></p>
+          <h3><a href="pichanga.html">Estreno: Pichanga, fútbol online 2D</a></h3>
+          <p>Salas privadas con código, partida rápida y de uno contra uno a cuatro contra cuatro, con bots que completan los equipos.</p>
+        </div>
+      </article>
+      <article class="novedad">
+        <div class="novedad-img"><img src="img/polemon-portada.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></div>
+        <div class="novedad-cuerpo">
+          <p class="novedad-meta"><span class="insignia insignia-suave">Estreno</span> <time datetime="2026-10-04">4 de octubre de 2026</time></p>
+          <h3><a href="polemon.html">Estreno: Polemon</a></h3>
+          <p>Un RPG de criaturas al estilo de los clásicos de Game Boy, con 121 especies, ocho gimnasios y la Liga.</p>
+        </div>
+      </article>
+    <!-- /gen:novedades --></div>
+  </div>
+</section>
+
+<!-- ═══ La isla real ══════════════════════════════════════════ -->
+<section class="seccion" style="padding-top:0" aria-labelledby="lemuy-titulo">
+  <div class="wrap">
+    <div class="lemuy-real">
+      <div class="lemuy-real-img"><img src="img/lemuy-isla.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Mapa del juego República de Lemuy con las diez villas de la isla."></div>
+      <div class="lemuy-real-texto">
+        <p class="antetitulo">Hecho en Chile</p>
+        <h2 id="lemuy-titulo">¿Sabías que Lemuy existe?</h2>
+        <p>República de Lemuy ocurre en una isla de verdad del archipiélago de Chiloé, y sus criaturas vienen de la mitología chilota. El juego es ficción; la isla, no.</p>
+        <div class="acciones">
+          <a class="btn btn-naranja" href="https://isladelemuy.cl" target="_blank" rel="noopener">Descubrir Isla Lemuy <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-claro" href="juegos/republica-de-lemuy/">Ficha del juego</a>
+        </div>
+        <p class="aclaracion">isladelemuy.cl es un sitio independiente de PoxStar, con información real de la isla.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -940,7 +1084,7 @@ html:not(.js) [data-ficha]{display:none}
       <h2 id="estudio-titulo">Una idea obsesiva.</h2>
       <p>
         PoxStar es el estudio independiente de
-        <a href="https://www.youtube.com/@AugustoCLive" target="_blank" rel="noopener">AugustoCLive</a>:
+        <a href="https://www.youtube.com/@AugustoCLive" target="_blank" rel="noopener">AugustoCLive</a>, en Chile:
         un solo creador escribiendo cada línea de código, dibujando cada píxel
         y componiendo cada sonido. Autofinanciado, a su propio ritmo, sin editor.
       </p>
@@ -951,7 +1095,7 @@ html:not(.js) [data-ficha]{display:none}
       </p>
       <dl class="estudio-datos">
         <div><dt>fundado</dt><dd>2026</dd></div>
-        <div><dt>juegos</dt><dd>11</dd></div>
+        <div><dt>juegos</dt><dd data-gen="total">11</dd></div>
         <div><dt>loot boxes</dt><dd>0</dd></div>
       </dl>
     </div>
@@ -963,12 +1107,12 @@ html:not(.js) [data-ficha]{display:none}
         <a class="red" href="https://discord.gg/ANgzAWCRS" target="_blank" rel="noopener">
           <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#5865F2"/><path fill="#fff" d="M25.6 11.2a17 17 0 0 0-4.2-1.3l-.5 1a15.7 15.7 0 0 0-4.7 0l-.5-1a17 17 0 0 0-4.2 1.3 17.6 17.6 0 0 0-3 11.8 17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 10.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6 17.5 17.5 0 0 0-3.1-11.8ZM15 20.7c-1 0-1.9-.9-1.9-2s.8-2 1.9-2 1.9.9 1.9 2-.8 2-1.9 2Zm6 0c-1 0-1.9-.9-1.9-2s.8-2 1.9-2 1.9.9 1.9 2-.8 2-1.9 2Z"/></svg>
           <span><b>Discord</b><small>Servidor oficial · únete</small></span>
-          <span class="flecha" aria-hidden="true">↗</span>
+          <span aria-hidden="true">↗</span>
         </a>
         <a class="red" href="https://www.youtube.com/@AugustoCLive" target="_blank" rel="noopener">
           <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#E0001B"/><path fill="#fff" d="m15 13 9 5-9 5z"/></svg>
           <span><b>YouTube</b><small>@AugustoCLive · vídeos y directos</small></span>
-          <span class="flecha" aria-hidden="true">↗</span>
+          <span aria-hidden="true">↗</span>
         </a>
       </div>
       <p class="correo">¿Prensa o colaboraciones? <a href="mailto:hola@poxstar.studio">hola@poxstar.studio</a></p>
@@ -982,25 +1126,25 @@ html:not(.js) [data-ficha]{display:none}
   <div class="wrap pie-fila">
     <div>
       <a class="marca" href="#top" aria-label="PoxStar, volver arriba">
-        <span class="sello" aria-hidden="true"><svg class="estrella" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></span>
+        <span class="sello" aria-hidden="true"><svg class="estrella" viewBox="0 0 24 24"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></span>
         <span aria-hidden="true">poxstar</span>
       </a>
-      <p>Juegos pequeños con ideas grandes, hechos por AugustoCLive.</p>
+      <p>Juegos pequeños con ideas grandes, hechos en Chile por AugustoCLive. Sin anuncios, sin compras, sin cuentas.</p>
     </div>
     <nav class="pie-juegos" aria-labelledby="pie-juegos">
-      <h2 id="pie-juegos">Juegos</h2>
+      <h2 id="pie-juegos">Fichas de los juegos</h2>
       <ul>
-        <li><a href="pichanga.html">Pichanga</a></li>
-        <li><a href="battle-universe.html">Battle Universe</a></li>
-        <li><a href="polemon.html">Polemon</a></li>
-        <li><a href="furious-cars-2.html">Furious Cars 2</a></li>
-        <li><a href="https://dell.taila1b256.ts.net/" target="_blank" rel="noopener">República de Lemuy ↗</a></li>
-        <li><a href="putup.html">Putup</a></li>
-        <li><a href="carrera-loca.html">Carrera Loca</a></li>
-        <li><a href="breach-2044.html">BREACH // 2044</a></li>
-        <li><a href="neon-runner.html">NEON RUNNER</a></li>
-        <li><a href="daemon.html">DAEMON</a></li>
-        <li><a href="furious-cars.html">Furious Cars 1</a></li>
+        <li><a href="juegos/pichanga/">Pichanga</a></li>
+        <li><a href="juegos/battle-universe/">Battle Universe</a></li>
+        <li><a href="juegos/polemon/">Polemon</a></li>
+        <li><a href="juegos/furious-cars-2/">Furious Cars 2</a></li>
+        <li><a href="juegos/republica-de-lemuy/">República de Lemuy</a></li>
+        <li><a href="juegos/putup/">Putup</a></li>
+        <li><a href="juegos/carrera-loca/">Carrera Loca</a></li>
+        <li><a href="juegos/breach-2044/">BREACH // 2044</a></li>
+        <li><a href="juegos/neon-runner/">NEON RUNNER</a></li>
+        <li><a href="juegos/daemon/">DAEMON</a></li>
+        <li><a href="juegos/furious-cars/">Furious Cars 1</a></li>
       </ul>
     </nav>
     <nav aria-labelledby="pie-redes">
@@ -1008,6 +1152,7 @@ html:not(.js) [data-ficha]{display:none}
       <ul>
         <li><a href="https://www.youtube.com/@AugustoCLive" target="_blank" rel="noopener">YouTube</a></li>
         <li><a href="https://discord.gg/ANgzAWCRS" target="_blank" rel="noopener">Discord</a></li>
+        <li><a href="mi-poxstar.html">Mi PoxStar</a></li>
         <li><a href="mailto:hola@poxstar.studio">Correo</a></li>
       </ul>
     </nav>
@@ -1017,11 +1162,58 @@ html:not(.js) [data-ficha]{display:none}
   </div>
 </footer>
 
-<!-- ═══ Fichas con capturas (se abren con «Ver capturas») ══════ -->
-<!-- fichas:inicio -->
-<dialog class="ficha" id="ficha-bu" aria-labelledby="ficha-bu-t">
+<!-- barra inferior en el celular -->
+<nav class="nav-movil" aria-label="Navegación principal">
+  <a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Inicio</a>
+  <a href="#juegos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Juegos</a>
+  <a href="#arcade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h12a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3Z"/><path d="M8 12v4M6 14h4M15.5 13h.01M17.5 15h.01"/></svg>Arcade</a>
+  <a href="#juegos" data-acceso="favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg>Favoritos</a>
+  <a href="mi-poxstar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil</a>
+</nav>
+
+<!-- ═══ Fichas con capturas («Ver capturas») ══════════════════ -->
+<!-- gen:fichas -->
+<template id="plantilla-fichas">
+<dialog class="ficha" id="ficha-pichanga" aria-labelledby="ficha-pichanga-t">
   <div class="ficha-cab">
-    <h2 id="ficha-bu-t">Battle Universe</h2>
+    <h2 id="ficha-pichanga-t">Pichanga</h2>
+    <form method="dialog"><button class="icono" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+  </div>
+  <div class="ficha-cuerpo">
+    <div class="galeria" tabindex="0" role="region" aria-label="Capturas de Pichanga">
+      <figure>
+        <img src="img/pichanga-jugada.webp" width="1440" height="810" alt="Gol en Pichanga: el balón entra en la portería mientras cuatro jugadores se agolpan en el área y aparece el letrero «¡GOOOL!»" loading="lazy" decoding="async">
+        <figcaption><b>¡GOOOL!.</b> Un gol de verdad, con el balón en la red y el rótulo en letra pixelada.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/pichanga-partido.webp" width="1440" height="810" alt="Partido de Pichanga contra la máquina, dos contra dos en vista cenital: jugadores rojos y azules en pixel art corren hacia el balón junto al círculo central" loading="lazy" decoding="async">
+        <figcaption><b>Contra la máquina.</b> Dos contra dos sin conexión, con la cámara de transmisión siguiendo el balón.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/pichanga-menu.webp" width="1440" height="810" alt="Menú principal de Pichanga sobre la cancha: partida rápida online, sala privada y opciones sin conexión de formato, rivales y tiempo" loading="lazy" decoding="async">
+        <figcaption><b>Menú.</b> Partida rápida, sala privada con código o, sin conexión, contra la máquina y a dos en un teclado.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/pichanga-portada.webp" width="1440" height="810" alt="Partido de Pichanga: futbolistas en pixel art sobre una cancha verde, con el marcador arriba y vallas publicitarias alrededor." loading="lazy" decoding="async">
+        <figcaption><b>En la cancha.</b> Cámara de transmisión que sigue al balón, arcos con red y radar de jugadores.</figcaption>
+      </figure>
+    </div>
+    <div class="galeria-nav">
+      <span class="num" aria-hidden="true">1 / 4</span>
+      <button class="icono ant" type="button" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="icono sig" type="button" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="ficha-lead">Fútbol 2D para jugar con tus amigos: abres una sala, pasas el código y a la cancha. De uno contra uno a cuatro contra cuatro, con bots que completan los equipos y partida rápida contra gente al azar. Sin conexión, contra la máquina o a dos en el mismo teclado. Cámara de transmisión al estilo de los FIFA de los 90 y futbolistas en pixel art.</p>
+    <div class="ficha-acciones">
+      <a class="btn btn-primario" href="pichanga.html" data-jugar="pichanga">Jugar a Pichanga <span aria-hidden="true">→</span></a>
+      <a class="btn btn-borde" href="juegos/pichanga/">Ficha completa</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="ficha" id="ficha-battle-universe" aria-labelledby="ficha-battle-universe-t">
+  <div class="ficha-cab">
+    <h2 id="ficha-battle-universe-t">Battle Universe</h2>
     <form method="dialog"><button class="icono" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
   </div>
   <div class="ficha-cuerpo">
@@ -1060,7 +1252,7 @@ html:not(.js) [data-ficha]{display:none}
       </figure>
       <figure>
         <img src="img/bu-victoria.webp" width="1440" height="810" alt="Pantalla de victoria con tres estrellas, el tiempo, los planetas conquistados, las naves enviadas y las naves enemigas destruidas." loading="lazy" decoding="async">
-        <figcaption><b>¡Victoria!</b> Al terminar, tu tiempo, los planetas conquistados y las naves que destruiste.</figcaption>
+        <figcaption><b>¡Victoria!.</b> Al terminar, tu tiempo, los planetas conquistados y las naves que destruiste.</figcaption>
       </figure>
     </div>
     <div class="galeria-nav">
@@ -1069,13 +1261,10 @@ html:not(.js) [data-ficha]{display:none}
       <button class="icono sig" type="button" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <p class="ficha-lead">Cada planeta tuyo fabrica naves sin parar, y los grandes más deprisa. Eliges uno o varios, tocas el planeta al que quieres llegar y la flota sale volando: si llega con más naves de las que lo defienden, es tuyo. Hasta cuatro imperios con inteligencia propia hacen lo mismo a la vez, y también se pelean entre ellos. La campaña son doce sectores, de un rival despistado a cuatro imperios sin piedad, con forjas que fabrican el doble, fortalezas con escudo, gigantes gaseosos, nebulosas que frenan las flotas y agujeros negros que se las tragan.</p>
-    <dl class="ficha-datos">
-      <div><dt>Género</dt><dd>Estrategia espacial en tiempo real</dd></div>
-      <div><dt>Campaña</dt><dd>12 sectores y 36 estrellas</dd></div>
-      <div><dt>Rivales</dt><dd>Hasta 4 imperios con IA propia</dd></div>
-      <div><dt>Controles</dt><dd>Ratón, teclado o pantalla táctil</dd></div>
-    </dl>
-    <a class="btn btn-primario" href="battle-universe.html">Jugar a Battle Universe <span class="flecha" aria-hidden="true">→</span></a>
+    <div class="ficha-acciones">
+      <a class="btn btn-primario" href="battle-universe.html" data-jugar="battle-universe">Jugar a Battle Universe <span aria-hidden="true">→</span></a>
+      <a class="btn btn-borde" href="juegos/battle-universe/">Ficha completa</a>
+    </div>
   </div>
 </dialog>
 
@@ -1133,19 +1322,16 @@ html:not(.js) [data-ficha]{display:none}
       <button class="icono sig" type="button" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <p class="ficha-lead">Un juego de rol al estilo de los clásicos de Game Boy. Eliges a tu primer Polemon en el laboratorio del Profesor Roble y sales a recorrer Kantia: nueve ciudades, quince rutas, cuevas, una torre y un volcán. Capturas criaturas entre 121 especies, las entrenas, las ves evolucionar y peleas por turnos contra más de cien entrenadores hasta reunir las ocho medallas y plantarte ante la Liga.</p>
-    <dl class="ficha-datos">
-      <div><dt>Género</dt><dd>RPG de criaturas por turnos</dd></div>
-      <div><dt>Región</dt><dd>Kantia: 9 ciudades y 15 rutas</dd></div>
-      <div><dt>Criaturas</dt><dd>121 especies y 18 tipos</dd></div>
-      <div><dt>Partida</dt><dd>Se guarda en tu navegador</dd></div>
-    </dl>
-    <a class="btn btn-primario" href="polemon.html">Jugar a Polemon <span class="flecha" aria-hidden="true">→</span></a>
+    <div class="ficha-acciones">
+      <a class="btn btn-primario" href="polemon.html" data-jugar="polemon">Jugar a Polemon <span aria-hidden="true">→</span></a>
+      <a class="btn btn-borde" href="juegos/polemon/">Ficha completa</a>
+    </div>
   </div>
 </dialog>
 
-<dialog class="ficha" id="ficha-furious" aria-labelledby="ficha-furious-t">
+<dialog class="ficha" id="ficha-furious-cars-2" aria-labelledby="ficha-furious-cars-2-t">
   <div class="ficha-cab">
-    <h2 id="ficha-furious-t">Furious Cars 2</h2>
+    <h2 id="ficha-furious-cars-2-t">Furious Cars 2</h2>
     <form method="dialog"><button class="icono" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
   </div>
   <div class="ficha-cuerpo">
@@ -1193,19 +1379,16 @@ html:not(.js) [data-ficha]{display:none}
       <button class="icono sig" type="button" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <p class="ficha-lead">Ocho pilotos en la parrilla y ninguna intención de frenar. Eliges entre seis coches, cargas el nitro derrapando y peleas la punta contra siete rivales en dos circuitos chilenos: los cerros de Sierra Dorada y las faldas del volcán Osorno, con un relator que va cantando cada adelantamiento. Y cuando te canses de dar vueltas, el modo libre: sin muros ni reloj, te bajas del auto, paseas por la ciudad, te subes a cualquier coche aparcado y lo llevas hasta la cumbre del Osorno.</p>
-    <dl class="ficha-datos">
-      <div><dt>Género</dt><dd>Carreras arcade en 3D</dd></div>
-      <div><dt>Circuitos</dt><dd>Sierra Dorada y volcán Osorno</dd></div>
-      <div><dt>Modos</dt><dd>Carrera de 1 a 5 vueltas y libre</dd></div>
-      <div><dt>Controles</dt><dd>Teclado, mando o pantalla táctil</dd></div>
-    </dl>
-    <a class="btn btn-primario" href="furious-cars-2.html">Jugar a Furious Cars 2 <span class="flecha" aria-hidden="true">→</span></a>
+    <div class="ficha-acciones">
+      <a class="btn btn-primario" href="furious-cars-2.html" data-jugar="furious-cars-2">Jugar a Furious Cars 2 <span aria-hidden="true">→</span></a>
+      <a class="btn btn-borde" href="juegos/furious-cars-2/">Ficha completa</a>
+    </div>
   </div>
 </dialog>
 
-<dialog class="ficha" id="ficha-lemuy" aria-labelledby="ficha-lemuy-t">
+<dialog class="ficha" id="ficha-republica-de-lemuy" aria-labelledby="ficha-republica-de-lemuy-t">
   <div class="ficha-cab">
-    <h2 id="ficha-lemuy-t">República de Lemuy</h2>
+    <h2 id="ficha-republica-de-lemuy-t">República de Lemuy</h2>
     <form method="dialog"><button class="icono" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
   </div>
   <div class="ficha-cuerpo">
@@ -1253,13 +1436,10 @@ html:not(.js) [data-ficha]{display:none}
       <button class="icono sig" type="button" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <p class="ficha-lead">Un mundo multijugador entero sobre la isla de Lemuy, en Chiloé. Eliges clase, sales de Puqueldón y avanzas villa por villa peleando con las criaturas de la mitología chilota: el Trauco en el bosque, el Camahueto abriendo la tierra, el Caleuche dando vueltas en el canal. Plantas tu bandera, fundas tu territorio y lo defiendes — porque quitártelo cuesta pararse al lado y aguantar.</p>
-    <dl class="ficha-datos">
-      <div><dt>Género</dt><dd>MMO de acción y conquista</dd></div>
-      <div><dt>Plataforma</dt><dd>Navegador, en PC y móvil</dd></div>
-      <div><dt>Mundo</dt><dd>Isla Lemuy, Chiloé (Chile)</dd></div>
-      <div><dt>Servidor</dt><dd>Propio, vía Tailscale</dd></div>
-    </dl>
-    <a class="btn btn-primario" href="https://dell.taila1b256.ts.net/" target="_blank" rel="noopener">Entrar a Lemuy <span class="flecha" aria-hidden="true">↗</span></a>
+    <div class="ficha-acciones">
+      <a class="btn btn-primario" href="https://dell.taila1b256.ts.net/" target="_blank" rel="noopener" data-jugar="republica-de-lemuy">Jugar a República de Lemuy <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-borde" href="juegos/republica-de-lemuy/">Ficha completa</a>
+    </div>
   </div>
 </dialog>
 
@@ -1309,105 +1489,178 @@ html:not(.js) [data-ficha]{display:none}
       <button class="icono sig" type="button" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <p class="ficha-lead">Tienes una casa, un ordenador y ningún suscriptor. Grabas una partida, la editas —momentos, título, miniatura— y la publicas; el canal crece, entra dinero ficticio y lo que compras aparece de verdad en la habitación: la silla, el letrero de neón, la vitrina de placas. Dentro del ordenador hay seis juegos, incluido Polenom, un juego de cartas con quince criaturas propias.</p>
-    <dl class="ficha-datos">
-      <div><dt>Género</dt><dd>Simulación y arcade</dd></div>
-      <div><dt>Plataforma</dt><dd>Navegador, en PC y móvil</dd></div>
-      <div><dt>Casa</dt><dd>Seis estancias y jardín</dd></div>
-      <div><dt>Partida</dt><dd>Se guarda sola en tu navegador</dd></div>
-    </dl>
-    <a class="btn btn-primario" href="putup.html">Jugar a Putup <span class="flecha" aria-hidden="true">→</span></a>
+    <div class="ficha-acciones">
+      <a class="btn btn-primario" href="putup.html" data-jugar="putup">Jugar a Putup <span aria-hidden="true">→</span></a>
+      <a class="btn btn-borde" href="juegos/putup/">Ficha completa</a>
+    </div>
   </div>
 </dialog>
-<!-- fichas:fin -->
 
-<script>
-(function () {
-  'use strict';
-  var raiz = document.documentElement;
-  var quieto = matchMedia('(prefers-reduced-motion: reduce)');
-  var oscuroSO = matchMedia('(prefers-color-scheme: dark)');
+<dialog class="ficha" id="ficha-carrera-loca" aria-labelledby="ficha-carrera-loca-t">
+  <div class="ficha-cab">
+    <h2 id="ficha-carrera-loca-t">Carrera Loca</h2>
+    <form method="dialog"><button class="icono" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+  </div>
+  <div class="ficha-cuerpo">
+    <div class="galeria" tabindex="0" role="region" aria-label="Capturas de Carrera Loca">
+      <figure>
+        <img src="img/arcade-carrera-loca-1.webp" width="1440" height="810" alt="Carrera Loca en plena partida: el auto azul derrapa junto a un auto rojo en una carretera de cuatro carriles vista desde arriba, a 228 km/h" loading="lazy" decoding="async">
+        <figcaption><b>Adelantando.</b> Carrera Loca en plena partida: el auto azul derrapa junto a un auto rojo en una carretera de cuatro carriles vista desde arriba, a 228 km/h</figcaption>
+      </figure>
+      <figure>
+        <img src="img/arcade-carrera-loca-2.webp" width="1440" height="810" alt="Carrera Loca: el auto azul zigzaguea entre el tráfico dejando una estela de humo, con el marcador de distancia en la esquina" loading="lazy" decoding="async">
+        <figcaption><b>Esquivando tráfico.</b> Carrera Loca: el auto azul zigzaguea entre el tráfico dejando una estela de humo, con el marcador de distancia en la esquina</figcaption>
+      </figure>
+    </div>
+    <div class="galeria-nav">
+      <span class="num" aria-hidden="true">1 / 2</span>
+      <button class="icono ant" type="button" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="icono sig" type="button" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="ficha-lead">Endless de carreras en clave neón. Otra pista, otro ritmo, la misma regla: aguanta lo máximo posible antes de que la velocidad te coma.</p>
+    <div class="ficha-acciones">
+      <a class="btn btn-primario" href="carrera-loca.html" data-jugar="carrera-loca">Jugar a Carrera Loca <span aria-hidden="true">→</span></a>
+      <a class="btn btn-borde" href="juegos/carrera-loca/">Ficha completa</a>
+    </div>
+  </div>
+</dialog>
 
-  /* ── Tema claro / oscuro ─────────────────────────────────────── */
-  var tema = document.getElementById('tema');
-  function esOscuro() { return raiz.dataset.theme ? raiz.dataset.theme === 'dark' : oscuroSO.matches; }
-  function pintaBoton() {
-    tema.setAttribute('aria-label', esOscuro() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
-  }
-  tema.addEventListener('click', function () {
-    var t = esOscuro() ? 'light' : 'dark';
-    raiz.dataset.theme = t;
-    try { localStorage.setItem('pox-theme', t); } catch (e) {}
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
-      m.setAttribute('content', t === 'dark' ? '#0E0E10' : '#FAFAF7');
-    });
-    pintaBoton();
-  });
-  if (oscuroSO.addEventListener) oscuroSO.addEventListener('change', pintaBoton);
-  pintaBoton();
+<dialog class="ficha" id="ficha-breach-2044" aria-labelledby="ficha-breach-2044-t">
+  <div class="ficha-cab">
+    <h2 id="ficha-breach-2044-t">BREACH // 2044</h2>
+    <form method="dialog"><button class="icono" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+  </div>
+  <div class="ficha-cuerpo">
+    <div class="galeria" tabindex="0" role="region" aria-label="Capturas de BREACH // 2044">
+      <figure>
+        <img src="img/arcade-breach-1.webp" width="1440" height="810" alt="Breach // 2044: matriz de códigos hexadecimales con la casilla seleccionada iluminada en cian, el búfer con dos códigos y la lista de demonios a completar" loading="lazy" decoding="async">
+        <figcaption><b>Matriz de código.</b> Breach // 2044: matriz de códigos hexadecimales con la casilla seleccionada iluminada en cian, el búfer con dos códigos y la lista de demonios a completar</figcaption>
+      </figure>
+      <figure>
+        <img src="img/arcade-breach-2.webp" width="1440" height="810" alt="Breach // 2044 a media intrusión: cuatro códigos en el búfer y los demonios ICEPICK y TURRET_HIJACK parcialmente completados" loading="lazy" decoding="async">
+        <figcaption><b>Intrusión en curso.</b> Breach // 2044 a media intrusión: cuatro códigos en el búfer y los demonios ICEPICK y TURRET_HIJACK parcialmente completados</figcaption>
+      </figure>
+    </div>
+    <div class="galeria-nav">
+      <span class="num" aria-hidden="true">1 / 2</span>
+      <button class="icono ant" type="button" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="icono sig" type="button" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="ficha-lead">Recorre la matriz alternando fila y columna, llena el búfer y sube los démones antes de que el ICE te expulse. Puro nervio y cálculo.</p>
+    <div class="ficha-acciones">
+      <a class="btn btn-primario" href="breach-2044.html" data-jugar="breach-2044">Jugar a BREACH // 2044 <span aria-hidden="true">→</span></a>
+      <a class="btn btn-borde" href="juegos/breach-2044/">Ficha completa</a>
+    </div>
+  </div>
+</dialog>
 
-  /* ── Menú del móvil: se cierra al elegir, al tocar fuera o con Esc ── */
-  var menu = document.querySelector('.menu');
-  menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.open = false; });
-  document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
-  });
+<dialog class="ficha" id="ficha-neon-runner" aria-labelledby="ficha-neon-runner-t">
+  <div class="ficha-cab">
+    <h2 id="ficha-neon-runner-t">NEON RUNNER</h2>
+    <form method="dialog"><button class="icono" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+  </div>
+  <div class="ficha-cuerpo">
+    <div class="galeria" tabindex="0" role="region" aria-label="Capturas de NEON RUNNER">
+      <figure>
+        <img src="img/arcade-neon-runner-1.webp" width="1440" height="810" alt="Neon Runner: el cubo cian corre por el suelo de neón de una ciudad violeta hacia un obstáculo, con los bloques magenta colgando del techo" loading="lazy" decoding="async">
+        <figcaption><b>Carrera por el suelo.</b> Neon Runner: el cubo cian corre por el suelo de neón de una ciudad violeta hacia un obstáculo, con los bloques magenta colgando del techo</figcaption>
+      </figure>
+      <figure>
+        <img src="img/arcade-neon-runner-2.webp" width="1440" height="810" alt="Neon Runner con la gravedad invertida: el cubo, ahora magenta, flota hacia el techo entre la silueta de rascacielos de neón" loading="lazy" decoding="async">
+        <figcaption><b>Gravedad invertida.</b> Neon Runner con la gravedad invertida: el cubo, ahora magenta, flota hacia el techo entre la silueta de rascacielos de neón</figcaption>
+      </figure>
+    </div>
+    <div class="galeria-nav">
+      <span class="num" aria-hidden="true">1 / 2</span>
+      <button class="icono ant" type="button" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="icono sig" type="button" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="ficha-lead">Un botón, dos suelos. Invierte la gravedad para esquivar la ciudad que viene a por ti. Cuanto más lejos llegas, menos margen te queda.</p>
+    <div class="ficha-acciones">
+      <a class="btn btn-primario" href="neon-runner.html" data-jugar="neon-runner">Jugar a NEON RUNNER <span aria-hidden="true">→</span></a>
+      <a class="btn btn-borde" href="juegos/neon-runner/">Ficha completa</a>
+    </div>
+  </div>
+</dialog>
 
-  /* ── Fichas con capturas ─────────────────────────────────────── */
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-ficha]');
-    var d = b && document.getElementById(b.dataset.ficha);
-    if (d && d.showModal) d.showModal();
-  });
-  document.querySelectorAll('dialog.ficha').forEach(function (d) {
-    var g = d.querySelector('.galeria'), num = d.querySelector('.num');
-    var ant = d.querySelector('.ant'), sig = d.querySelector('.sig'), total = g.children.length, pendiente = 0;
-    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });   // clic en el fondo
-    function ir(paso) { g.scrollBy({ left: paso * g.clientWidth, behavior: quieto.matches ? 'auto' : 'smooth' }); }
-    ant.addEventListener('click', function () { ir(-1); });
-    sig.addEventListener('click', function () { ir(1); });
-    function cuenta() {
-      pendiente = 0;
-      var i = g.clientWidth ? Math.round(g.scrollLeft / g.clientWidth) : 0;   // cerrada mide 0
-      num.textContent = (i + 1) + ' / ' + total;
-      ant.disabled = i <= 0;
-      sig.disabled = i >= total - 1;
-    }
-    g.addEventListener('scroll', function () { if (!pendiente) pendiente = requestAnimationFrame(cuenta); }, { passive: true });
-    cuenta();
-  });
+<dialog class="ficha" id="ficha-daemon" aria-labelledby="ficha-daemon-t">
+  <div class="ficha-cab">
+    <h2 id="ficha-daemon-t">DAEMON</h2>
+    <form method="dialog"><button class="icono" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+  </div>
+  <div class="ficha-cuerpo">
+    <div class="galeria" tabindex="0" role="region" aria-label="Capturas de DAEMON">
+      <figure>
+        <img src="img/arcade-daemon-1.webp" width="1440" height="810" alt="Daemon, oleada 2: la nave verde dispara ráfagas de láser contra varios enemigos triangulares cian sobre una cuadrícula oscura" loading="lazy" decoding="async">
+        <figcaption><b>Oleada 2.</b> Daemon, oleada 2: la nave verde dispara ráfagas de láser contra varios enemigos triangulares cian sobre una cuadrícula oscura</figcaption>
+      </figure>
+      <figure>
+        <img src="img/arcade-daemon-2.webp" width="1440" height="810" alt="Daemon: un enemigo estalla en partículas cian con un «+10» mientras la nave verde sigue disparando hacia abajo" loading="lazy" decoding="async">
+        <figcaption><b>Enemigo destruido.</b> Daemon: un enemigo estalla en partículas cian con un «+10» mientras la nave verde sigue disparando hacia abajo</figcaption>
+      </figure>
+    </div>
+    <div class="galeria-nav">
+      <span class="num" aria-hidden="true">1 / 2</span>
+      <button class="icono ant" type="button" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="icono sig" type="button" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="ficha-lead">Oleadas de procesos hostiles contra una sola nave. Vectores neón, esquiva constante y un búfer de integridad que no perdona.</p>
+    <div class="ficha-acciones">
+      <a class="btn btn-primario" href="daemon.html" data-jugar="daemon">Jugar a DAEMON <span aria-hidden="true">→</span></a>
+      <a class="btn btn-borde" href="juegos/daemon/">Ficha completa</a>
+    </div>
+  </div>
+</dialog>
 
-  /* ── Vídeos: la miniatura se cambia por el reproductor al pulsar ─ */
-  var yt = document.querySelector('.yt');
-  if (!yt) return;
-  var lista = document.querySelector('.yt-lista');
-  function reproduce() {
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + yt.dataset.id + '?autoplay=1&rel=0&playsinline=1';
-    f.title = yt.querySelector('.yt-titulo').textContent;
-    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    f.allowFullscreen = true;
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    yt.querySelector('.yt-play, iframe').replaceWith(f);
-    f.focus();
-  }
-  yt.addEventListener('click', function (e) { if (e.target.closest('.yt-play')) reproduce(); });
-  if (lista) lista.addEventListener('click', function (e) {
-    var a = e.target.closest('a[data-id]');
-    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    var datos = yt.querySelector('.yt-datos');
-    yt.dataset.id = a.dataset.id;
-    yt.querySelector('.yt-titulo').textContent = a.querySelector('b').textContent;
-    datos.replaceChildren.apply(datos, Array.prototype.slice.call(a.querySelector('small').cloneNode(true).childNodes));
-    yt.querySelector('.yt-etiqueta').hidden = a !== lista.querySelector('a[data-id]');
-    lista.querySelectorAll('a[aria-current]').forEach(function (x) { x.removeAttribute('aria-current'); });
-    a.setAttribute('aria-current', 'true');
-    reproduce();
-    var r = yt.getBoundingClientRect();
-    if (r.top < 64 || r.bottom > innerHeight) yt.scrollIntoView({ behavior: quieto.matches ? 'auto' : 'smooth', block: 'center' });
-  });
-})();
-</script>
+<dialog class="ficha" id="ficha-furious-cars" aria-labelledby="ficha-furious-cars-t">
+  <div class="ficha-cab">
+    <h2 id="ficha-furious-cars-t">Furious Cars 1</h2>
+    <form method="dialog"><button class="icono" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+  </div>
+  <div class="ficha-cuerpo">
+    <div class="galeria" tabindex="0" role="region" aria-label="Capturas de Furious Cars 1">
+      <figure>
+        <img src="img/arcade-furious-cars-1.webp" width="1440" height="810" alt="Furious Cars en modo carrera: el auto azul avanza a 375 km/h entre autos naranja, verde y rosado en una autopista vista desde arriba" loading="lazy" decoding="async">
+        <figcaption><b>Modo carrera.</b> Furious Cars en modo carrera: el auto azul avanza a 375 km/h entre autos naranja, verde y rosado en una autopista vista desde arriba</figcaption>
+      </figure>
+      <figure>
+        <img src="img/arcade-furious-cars-2.webp" width="1440" height="810" alt="Furious Cars en modo libre: el auto azul derrapa por las calles de una ciudad con edificios y un cartel de casa en venta por 1200 dólares" loading="lazy" decoding="async">
+        <figcaption><b>Modo libre.</b> Furious Cars en modo libre: el auto azul derrapa por las calles de una ciudad con edificios y un cartel de casa en venta por 1200 dólares</figcaption>
+      </figure>
+    </div>
+    <div class="galeria-nav">
+      <span class="num" aria-hidden="true">1 / 2</span>
+      <button class="icono ant" type="button" aria-label="Captura anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="icono sig" type="button" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="ficha-lead">Tráfico infinito, tres vidas, un coche azul. Cuanto más lejos llegas, más rápido va todo. Sin tutoriales, sin menús: pulsa y corre.</p>
+    <div class="ficha-acciones">
+      <a class="btn btn-primario" href="furious-cars.html" data-jugar="furious-cars">Jugar a Furious Cars 1 <span aria-hidden="true">→</span></a>
+      <a class="btn btn-borde" href="juegos/furious-cars/">Ficha completa</a>
+    </div>
+  </div>
+</dialog>
+</template>
+<!-- /gen:fichas -->
+
+<!-- ═══ Sorpresa y tarjetas para compartir ════════════════════ -->
+<dialog class="ficha dialogo" id="dlg-sorpresa" aria-labelledby="sorpresa-t">
+  <div class="ficha-cab"><h2 id="sorpresa-t">Tu sorpresa</h2><form method="dialog"><button class="icono" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form></div>
+  <div class="ficha-cuerpo" id="sorpresa-cuerpo"></div>
+</dialog>
+<dialog class="ficha dialogo" id="dlg-compartir" aria-labelledby="compartir-t">
+  <div class="ficha-cab"><h2 id="compartir-t">Compartir récord</h2><form method="dialog"><button class="icono" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form></div>
+  <div class="ficha-cuerpo">
+    <canvas class="lienzo-compartir" id="lienzo-compartir" width="1080" height="1080" role="img" aria-label="Tarjeta con tu récord"></canvas>
+    <div class="ficha-acciones">
+      <button class="btn btn-primario" type="button" id="compartir-ya">Compartir</button>
+      <a class="btn btn-borde" id="compartir-bajar" download="poxstar-record.png" href="#">Descargar imagen</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- gen:datos --><script type="application/json" id="datos-juegos">[{"id":"pichanga","titulo":"Pichanga","url":"pichanga.html","externo":false,"arcade":false,"alta":"2026-10-08","generos":["deportes","futbol"],"modos":["online","local","un-jugador"],"etiquetas":["estreno","multijugador","destacado"],"tactil":true,"guardado":"preferencias","portada":"img/pichanga-portada.webp","capturas":["img/pichanga-jugada.webp","img/pichanga-partido.webp","img/pichanga-menu.webp","img/pichanga-portada.webp"],"resumen":"Fútbol 2D online con tus amigos: abres una sala, pasas el código y a la cancha.","acento":{"a":"#2F7E35","b":"#F4F1E8","c":"#FF6B2C"}},{"id":"battle-universe","titulo":"Battle Universe","url":"battle-universe.html","externo":false,"arcade":false,"alta":"2026-10-18","generos":["estrategia","espacio"],"modos":["un-jugador"],"etiquetas":["nuevo","destacado"],"tactil":true,"guardado":"progreso","portada":"img/card-bu.webp","capturas":["img/bu-titulo.webp","img/bu-origen.webp","img/bu-batalla.webp","img/bu-abismo.webp","img/bu-nebulosa.webp","img/bu-gigantes.webp"],"resumen":"Estrategia espacial en tiempo real: conquista la galaxia planeta a planeta.","acento":{"a":"#1B2A6B","b":"#7B5CFF","c":"#FF7A5C"}},{"id":"polemon","titulo":"Polemon","url":"polemon.html","externo":false,"arcade":false,"alta":"2026-10-04","generos":["rpg","aventura"],"modos":["un-jugador"],"etiquetas":["destacado"],"tactil":true,"guardado":"progreso","portada":"img/polemon-portada.webp","capturas":["img/polemon-titulo.webp","img/polemon-pueblo.webp","img/polemon-inicial.webp","img/polemon-combate.webp","img/polemon-captura.webp","img/polemon-gimnasio.webp"],"resumen":"RPG de criaturas como los de Game Boy: 121 especies, ocho gimnasios y la Liga.","acento":{"a":"#1A2A6C","b":"#F7D046","c":"#E8483A"}},{"id":"furious-cars-2","titulo":"Furious Cars 2","url":"furious-cars-2.html","externo":false,"arcade":false,"alta":"2026-10-02","generos":["carreras","3d"],"modos":["un-jugador"],"etiquetas":["destacado"],"tactil":true,"guardado":"record","portada":"img/card-fc2.webp","capturas":["img/fc2-peloton.webp","img/fc2-garaje.webp","img/fc2-parrilla.webp","img/fc2-gradas.webp","img/fc2-nitro.webp","img/fc2-cabina.webp"],"resumen":"Carreras arcade en 3D por circuitos chilenos, con nitro, derrapes y modo libre.","acento":{"a":"#C3201D","b":"#141414","c":"#F2B705"}},{"id":"republica-de-lemuy","titulo":"República de Lemuy","url":"https://dell.taila1b256.ts.net/","externo":true,"arcade":false,"alta":"2026-09-11","generos":["mmo","accion","aventura"],"modos":["online"],"etiquetas":["multijugador","destacado"],"tactil":true,"guardado":"servidor","portada":"img/card-lemuy.webp","capturas":["img/lemuy-puqueldon.webp","img/lemuy-combate.webp","img/lemuy-isla.webp","img/lemuy-legendarios.webp","img/lemuy-clases.webp","img/lemuy-chulchuy.webp"],"resumen":"MMO de acción y conquista en la isla de Lemuy, Chiloé, con mitología chilota.","acento":{"a":"#2F6B3A","b":"#1E5F7A","c":"#C9A66B"}},{"id":"putup","titulo":"Putup","url":"putup.html","externo":false,"arcade":false,"alta":"2026-09-22","generos":["simulacion","arcade","cartas"],"modos":["un-jugador"],"etiquetas":["destacado"],"tactil":true,"guardado":"progreso","portada":"img/card-putup.webp","capturas":["img/putup-casa.webp","img/putup-biblioteca.webp","img/putup-salto.webp","img/putup-polenom.webp","img/putup-editor.webp","img/putup-ritmo.webp"],"resumen":"Simulador de creador: graba, edita y publica para hacer crecer tu canal.","acento":{"a":"#16152B","b":"#58E07A","c":"#FFB84D"}},{"id":"carrera-loca","titulo":"Carrera Loca","url":"carrera-loca.html","externo":false,"arcade":true,"alta":"2026-05-10","generos":["carreras","arcade"],"modos":["un-jugador"],"etiquetas":["arcade"],"tactil":true,"guardado":"record","portada":"img/arcade-carrera-loca.webp","capturas":["img/arcade-carrera-loca-1.webp","img/arcade-carrera-loca-2.webp"],"resumen":"Carreras sin final en clave neón.","acento":{"a":"#0A0A14","b":"#FF4FB0","c":"#33D6FF"}},{"id":"breach-2044","titulo":"BREACH // 2044","url":"breach-2044.html","externo":false,"arcade":true,"alta":"2026-08-28","generos":["puzzle","arcade"],"modos":["un-jugador"],"etiquetas":["arcade"],"tactil":true,"guardado":"record","portada":"img/arcade-breach.webp","capturas":["img/arcade-breach-1.webp","img/arcade-breach-2.webp"],"resumen":"Puzzle de intrusión cyberpunk contra el reloj.","acento":{"a":"#05070D","b":"#00F0FF","c":"#FF2E97"}},{"id":"neon-runner","titulo":"NEON RUNNER","url":"neon-runner.html","externo":false,"arcade":true,"alta":"2026-08-28","generos":["arcade","runner"],"modos":["un-jugador"],"etiquetas":["arcade"],"tactil":true,"guardado":"record","portada":"img/arcade-neon-runner.webp","capturas":["img/arcade-neon-runner-1.webp","img/arcade-neon-runner-2.webp"],"resumen":"Un botón para invertir la gravedad.","acento":{"a":"#0A0F1E","b":"#FF4FB0","c":"#33D6FF"}},{"id":"daemon","titulo":"DAEMON","url":"daemon.html","externo":false,"arcade":true,"alta":"2026-08-28","generos":["shooter","arcade"],"modos":["un-jugador"],"etiquetas":["arcade"],"tactil":true,"guardado":"record","portada":"img/arcade-daemon.webp","capturas":["img/arcade-daemon-1.webp","img/arcade-daemon-2.webp"],"resumen":"Una nave contra oleadas de procesos.","acento":{"a":"#06060F","b":"#5BE37A","c":"#FF4FB0"}},{"id":"furious-cars","titulo":"Furious Cars 1","url":"furious-cars.html","externo":false,"arcade":true,"alta":"2026-05-10","generos":["carreras","arcade"],"modos":["un-jugador"],"etiquetas":["arcade"],"tactil":true,"guardado":"record","portada":"img/arcade-furious-cars.webp","capturas":["img/arcade-furious-cars-1.webp","img/arcade-furious-cars-2.webp"],"resumen":"Tráfico infinito, tres vidas y un coche azul.","acento":{"a":"#0E2A1A","b":"#2F6BFF","c":"#FFD447"}}]</script><!-- /gen:datos -->
+<script src="js/poxstar-core.js"></script>
+<script src="js/portal.js" defer></script>
 </body>
 </html>

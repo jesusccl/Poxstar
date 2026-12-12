@@ -153,6 +153,13 @@ details.help[open] summary::before{content:'– '}
 .lb-head h2 b{font-family:var(--f-m);letter-spacing:.14em;color:var(--gold)}
 .lb-share{display:flex;gap:8px;flex-wrap:wrap}
 .lb-share .btn{min-height:40px;font-size:14px}
+#dlgQr{margin:auto;width:min(320px,calc(100vw - 32px));background:var(--panel);color:var(--ink);
+  border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center;box-shadow:0 30px 80px -30px #000}
+#dlgQr::backdrop{background:rgba(0,0,0,.6)}
+#dlgQr h3{font-family:var(--f-m);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+#qrCv{display:block;margin:0 auto;width:min(240px,100%);height:auto;aspect-ratio:1;border-radius:10px;image-rendering:pixelated}
+.qr-txt{margin:12px 0 16px;font-family:var(--f-m);font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+#dlgQr .btn{min-height:40px;min-width:120px}
 .hint{margin:8px 0 16px;color:var(--muted);font-size:14px}
 .teams{display:grid;grid-template-columns:1fr .82fr 1fr;gap:10px}
 @media (max-width:640px){.teams{grid-template-columns:1fr}}
@@ -344,6 +351,13 @@ noscript{position:fixed;inset:0;display:grid;place-items:center;z-index:99;backg
 </form>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<dialog id="dlgQr" aria-labelledby="qrTitle">
+  <h3 id="qrTitle">Escanea para entrar</h3>
+  <canvas id="qrCv" width="264" height="264" role="img" aria-label="Código QR del enlace de la sala"></canvas>
+  <p class="qr-txt" id="qrTxt"></p>
+  <button class="btn" id="btnQrClose" type="button">Cerrar</button>
+</dialog>
+
 <div id="touch" hidden>
   <div id="joyZone"><div id="joy"><i></i></div></div>
   <button class="tb" id="tRun" type="button" aria-label="Correr">CORRER</button>
@@ -409,16 +423,19 @@ noscript{position:fixed;inset:0;display:grid;place-items:center;z-index:99;backg
     </div>
 
     <details class="help">
-      <summary>Controles</summary>
+      <summary id="helpSum">Controles</summary>
       <dl class="keys">
-        <dt>WASD / flechas</dt><dd>moverse</dd>
-        <dt>Espacio / X</dt><dd>chutar — mantenlo pulsado al llegar al balón para un cañonazo</dd>
-        <dt>Shift / C</dt><dd>correr (gasta energía)</dd>
-        <dt>Enter / T</dt><dd>chat (online)</dd>
-        <dt>Esc · M</dt><dd>pausa · sonido</dd>
-        <dt>2 jugadores</dt><dd>J1: WASD + Espacio + Shift izq. · J2: flechas + Enter (o L) + Shift der. (o K)</dd>
+        <dt data-in="kb">WASD / flechas</dt><dd data-in="kb">moverse</dd>
+        <dt data-in="kb">Espacio / X</dt><dd data-in="kb">chutar — mantenlo pulsado al llegar al balón para un cañonazo</dd>
+        <dt data-in="kb">Shift / C</dt><dd data-in="kb">correr (gasta energía)</dd>
+        <dt data-in="kb">Enter / T</dt><dd data-in="kb">chat (online)</dd>
+        <dt data-in="kb">Esc · M</dt><dd data-in="kb">pausa · sonido</dd>
+        <dt data-in="kb">2 jugadores</dt><dd data-in="kb">J1: WASD + Espacio + Shift izq. · J2: flechas + Enter (o L) + Shift der. (o K)</dd>
+        <dt data-in="touch" hidden>Joystick</dt><dd data-in="touch" hidden>arrastra el dedo en la mitad izquierda de la pantalla para moverte</dd>
+        <dt data-in="touch" hidden>CHUTAR</dt><dd data-in="touch" hidden>botón grande a la derecha — mantenlo pulsado al llegar al balón para un cañonazo</dd>
+        <dt data-in="touch" hidden>CORRER</dt><dd data-in="touch" hidden>botón pequeño, al lado (gasta energía)</dd>
+        <dt data-in="touch" hidden>Arriba</dt><dd data-in="touch" hidden>pausa a la izquierda · chat (online) y sonido a la derecha</dd>
         <dt>Mando</dt><dd>stick o cruceta · A chutar · B o gatillo correr</dd>
-        <dt>Móvil</dt><dd>joystick a la izquierda, botones a la derecha</dd>
       </dl>
     </details>
     <div class="foot"><span>PoxStar · 2026</span><span>Gratis · sin registro</span></div>
@@ -434,7 +451,10 @@ noscript{position:fixed;inset:0;display:grid;place-items:center;z-index:99;backg
         <h2 id="lbTitle">Sala <b id="lbCode">—</b></h2>
       </div>
       <div class="lb-share" id="lbShare">
+        <button class="btn" id="btnCopyCode" type="button">Copiar código</button>
         <button class="btn" id="btnCopy" type="button">Copiar enlace</button>
+        <button class="btn" id="btnWa" type="button">WhatsApp</button>
+        <button class="btn" id="btnQr" type="button" aria-haspopup="dialog">QR</button>
         <button class="btn" id="btnShare" type="button" hidden>Compartir</button>
       </div>
     </div>
@@ -2329,6 +2349,7 @@ function show(id) {
   const touchOn = IS_TOUCH && G.live && !id && hasLocal;
   $('#touch').hidden = !touchOn;
   document.body.classList.toggle('touch', IS_TOUCH && G.live && !id);
+  if (id === 'scrMenu') syncHelp();
   $('#feed').hidden = !(G.live && !id && Net.role);
   $('#btnChat').hidden = !(G.live && Net.role);
   if (id !== null) { keys.clear(); TS.kick = TS.sprint = false; TS.x = TS.y = 0; }
@@ -2337,6 +2358,11 @@ function show(id) {
   V.key = '';
 }
 
+// la ayuda del menú enseña los controles del aparato que se está usando
+function syncHelp() {
+  for (const el of $$('.keys [data-in]')) el.hidden = el.dataset.in !== (IS_TOUCH ? 'touch' : 'kb');
+  $('#helpSum').textContent = IS_TOUCH ? 'Controles táctiles' : 'Controles de teclado';
+}
 function toast(msg, ms) {
   const t = $('#toast');
   t.textContent = msg; t.classList.add('on');
@@ -3212,6 +3238,136 @@ for (const sel in settingMap) {
     Host.pushLobby();
   });
 }
+/* ── QR local (modo byte, corrección M o L, versiones 1–9) ───── */
+// generador propio y pequeño: el enlace de invitación no sale a ningún servicio externo
+const QR = (() => {
+  const ECC = { M: [0, 10, 16, 26, 18, 24, 16, 18, 22, 22], L: [0, 7, 10, 15, 20, 26, 18, 20, 24, 30] };
+  const BLK = { M: [0, 1, 1, 1, 2, 2, 4, 4, 4, 5], L: [0, 1, 1, 1, 1, 1, 2, 2, 2, 2] };
+  const FMT = { M: 0, L: 1 };
+  const rawMods = v => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const n = (v / 7 | 0) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; };
+  const dataCw = (v, l) => (rawMods(v) >> 3) - ECC[l][v] * BLK[l][v];
+  const gmul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z & 255; };
+  function rsDiv(deg) {
+    const r = new Array(deg).fill(0); r[deg - 1] = 1; let root = 1;
+    for (let i = 0; i < deg; i++) {
+      for (let j = 0; j < deg; j++) { r[j] = gmul(r[j], root); if (j + 1 < deg) r[j] ^= r[j + 1]; }
+      root = gmul(root, 2);
+    }
+    return r;
+  }
+  function rsRem(data, div) {
+    const r = new Array(div.length).fill(0);
+    for (const b of data) { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= gmul(c, f); }); }
+    return r;
+  }
+  function make(text) {
+    const bytes = [...new TextEncoder().encode(text)];
+    let v = 0, lvl = 'M';
+    for (const l of ['M', 'L']) { for (let i = 1; i <= 9 && !v; i++) if (bytes.length + 2 <= dataCw(i, l)) { v = i; lvl = l; } if (v) break; }
+    if (!v) return null;
+    // bits: modo byte (0100), longitud (8 bits) y datos
+    const bits = [];
+    const put = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    put(4, 4); put(bytes.length, 8); for (const b of bytes) put(b, 8);
+    const cap = dataCw(v, lvl) * 8;
+    put(0, Math.min(4, cap - bits.length));
+    put(0, (8 - bits.length % 8) % 8);
+    const data = [];
+    for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+    for (let p = 0xEC; data.length < cap / 8; p ^= 0xEC ^ 0x11) data.push(p);
+    // bloques con Reed-Solomon, intercalados
+    const nb = BLK[lvl][v], ecl = ECC[lvl][v], raw = rawMods(v) >> 3;
+    const nShort = nb - raw % nb, shortLen = (raw / nb) | 0, div = rsDiv(ecl), blocks = [];
+    for (let i = 0, k = 0; i < nb; i++) {
+      const d = data.slice(k, k + shortLen - ecl + (i < nShort ? 0 : 1)); k += d.length;
+      const e = rsRem(d, div); if (i < nShort) d.push(0);
+      blocks.push(d.concat(e));
+    }
+    const cw = [];
+    for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== shortLen - ecl || j >= nShort) cw.push(b[i]); });
+    // matriz
+    const n = v * 4 + 17;
+    const m = [...Array(n)].map(() => new Array(n).fill(false)), fn = [...Array(n)].map(() => new Array(n).fill(false));
+    const set = (x, y, d) => { m[y][x] = d; fn[y][x] = true; };
+    for (let i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    for (const [cx, cy] of [[3, 3], [n - 4, 3], [3, n - 4]]) {
+      for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+        const x = cx + dx, y = cy + dy, dd = Math.max(Math.abs(dx), Math.abs(dy));
+        if (x >= 0 && x < n && y >= 0 && y < n) set(x, y, dd !== 2 && dd !== 4);
+      }
+    }
+    if (v > 1) {
+      const na = (v / 7 | 0) + 2, step = Math.ceil((v * 4 + 4) / (na * 2 - 2)) * 2, pos = [6];
+      for (let p = n - 7; pos.length < na; p -= step) pos.splice(1, 0, p);
+      for (let i = 0; i < na; i++) for (let j = 0; j < na; j++) {
+        if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) continue;
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(pos[i] + dx, pos[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+      }
+    }
+    const drawFmt = mask => {
+      const d = FMT[lvl] << 3 | mask; let r = d;
+      for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      const b = (d << 10 | r) ^ 0x5412, bit = i => ((b >>> i) & 1) === 1;
+      for (let i = 0; i <= 5; i++) set(8, i, bit(i));
+      set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+      for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+      for (let i = 0; i < 8; i++) set(n - 1 - i, 8, bit(i));
+      for (let i = 8; i < 15; i++) set(8, n - 15 + i, bit(i));
+      set(8, n - 8, true);
+    };
+    drawFmt(0);
+    if (v >= 7) {
+      let r = v; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+      const b = v << 12 | r;
+      for (let i = 0; i < 18; i++) { const d = ((b >>> i) & 1) === 1, a = n - 11 + i % 3, c = (i / 3) | 0; set(a, c, d); set(c, a, d); }
+    }
+    for (let i = 0, right = n - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < n; vert++) for (let j = 0; j < 2; j++) {
+        const x = right - j, y = ((right + 1) & 2) === 0 ? n - 1 - vert : vert;
+        if (!fn[y][x] && i < cw.length * 8) { m[y][x] = ((cw[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; }
+      }
+    }
+    const MASKS = [
+      (x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, x => x % 3 === 0, (x, y) => (x + y) % 3 === 0,
+      (x, y) => ((x / 3 | 0) + (y / 2 | 0)) % 2 === 0, (x, y) => x * y % 2 + x * y % 3 === 0,
+      (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0
+    ];
+    const apply = k => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!fn[y][x] && MASKS[k](x, y)) m[y][x] = !m[y][x]; };
+    // penalización simplificada (rachas, bloques 2×2 y equilibrio): basta para elegir una máscara legible
+    const penalty = () => {
+      let p = 0, dark = 0;
+      for (let a = 0; a < n; a++) {
+        let rr = 1, rc = 1;
+        for (let b = 1; b < n; b++) {
+          if (m[a][b] === m[a][b - 1]) { if (++rr === 5) p += 3; else if (rr > 5) p++; } else rr = 1;
+          if (m[b][a] === m[b - 1][a]) { if (++rc === 5) p += 3; else if (rc > 5) p++; } else rc = 1;
+        }
+      }
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+        if (m[y][x]) dark++;
+        if (x && y && m[y][x] === m[y - 1][x] && m[y][x] === m[y][x - 1] && m[y][x] === m[y - 1][x - 1]) p += 3;
+      }
+      return p + 10 * (Math.ceil(Math.abs(dark * 20 - n * n * 10) / (n * n)) - 1);
+    };
+    let best = 0, bestP = Infinity;
+    for (let k = 0; k < 8; k++) { apply(k); drawFmt(k); const p = penalty(); if (p < bestP) { bestP = p; best = k; } apply(k); }
+    apply(best); drawFmt(best);
+    return m;
+  }
+  function draw(cv, text) {
+    const m = make(text);
+    if (!m) return false;
+    const n = m.length, q = 4, sc = Math.max(1, Math.floor(cv.width / (n + q * 2))), off = Math.floor((cv.width - sc * n) / 2);
+    const c = cv.getContext('2d');
+    c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height);
+    c.fillStyle = '#000';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (m[y][x]) c.fillRect(off + x * sc, off + y * sc, sc, sc);
+    return true;
+  }
+  return { make, draw };
+})();
+
 function roomLink() { return location.origin + location.pathname + '#sala=' + (Net.room && Net.room.code); }
 $('#btnCopy').addEventListener('click', async () => {
   const url = roomLink();
@@ -3221,6 +3377,39 @@ $('#btnCopy').addEventListener('click', async () => {
 $('#btnShare').addEventListener('click', () => {
   navigator.share({ title: 'Pichanga', text: `Juguemos una pichanga: sala ${Net.room.code}`, url: roomLink() }).catch(() => {});
 });
+// copia con plan B (execCommand) por si el navegador no deja usar el portapapeles moderno
+async function copyText(txt) {
+  try { await navigator.clipboard.writeText(txt); return true; } catch (e) { /* sigue con el plan B */ }
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  ta.remove();
+  return ok;
+}
+$('#btnCopyCode').addEventListener('click', async () => {
+  const code = Net.room && Net.room.code;
+  if (!code) return;
+  if (await copyText(code)) toast(`Código ${code} copiado.`);
+  else toast(`El código es ${code}`, 7000);
+});
+$('#btnWa').addEventListener('click', () => {
+  const code = Net.room && Net.room.code;
+  if (!code) return;
+  const txt = `¡Juguemos una pichanga! Sala ${code}: ${roomLink()}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+});
+$('#btnQr').addEventListener('click', () => {
+  if (!(Net.room && Net.room.code)) return;
+  const url = roomLink(), dlg = $('#dlgQr');
+  if (!QR.draw($('#qrCv'), url)) { toast('El enlace es demasiado largo para el QR. Usa «Copiar enlace».', 5000); return; }
+  $('#qrTxt').textContent = url;
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  $('#btnQrClose').focus();
+});
+$('#btnQrClose').addEventListener('click', () => { const d = $('#dlgQr'); if (d.close) d.close(); else d.removeAttribute('open'); });
+$('#dlgQr').addEventListener('click', e => { if (e.target === e.currentTarget && e.currentTarget.close) e.currentTarget.close(); });
 $('#btnStart').addEventListener('click', () => Host.start());
 $('#btnLeave').addEventListener('click', quitToMenu);
 // el contador de la sala pública corre también entre mensajes
@@ -3266,6 +3455,7 @@ setInterval(() => { if (G.screen === 'scrLobby' && Net.role === 'client' && Net.
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     else document.documentElement.requestFullscreen().catch(() => {});
   });
+  syncHelp();
   const code = cleanCode(HASH.get('sala'));
   if (code.length === 5) {
     $('#inCode').value = code;
@@ -3285,12 +3475,13 @@ requestAnimationFrame(t => { G.last = t; frame(t); });
 
 if (DEBUG) {
   window.__pich = {
-    G, Net, Host, Client, V, toScreen, makeMatch, stepMatch, startOffline, quitToMenu, render, currentView,
+    G, Net, Host, Client, V, QR, toScreen, makeMatch, stepMatch, startOffline, quitToMenu, render, currentView,
     autopilot(on) { G.autopilot = !!on; },
     sim(sec) { const n = Math.round(sec * 60); for (let i = 0; i < n; i++) { if (G.live && G.match) simTick(); else stepAttract(); } }
   };
 }
 })();
 </script>
+<script src="js/poxstar-core.js" data-juego="pichanga" defer></script>
 </body>
 </html>
