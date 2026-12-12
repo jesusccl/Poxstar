@@ -1,0 +1,152 @@
+[
+  {
+    "archivo": "img/pichanga-menu.webp",
+    "juego": "pichanga",
+    "alt": "Menú principal de Pichanga sobre la cancha: partida rápida online, sala privada y opciones sin conexión de formato, rivales y tiempo",
+    "titulo": "Pichanga · menú"
+  },
+  {
+    "archivo": "img/pichanga-partido.webp",
+    "juego": "pichanga",
+    "alt": "Partido de Pichanga contra la máquina, dos contra dos en vista cenital: jugadores rojos y azules en pixel art corren hacia el balón junto al círculo central",
+    "titulo": "Pichanga · partido contra la máquina"
+  },
+  {
+    "archivo": "img/pichanga-jugada.webp",
+    "juego": "pichanga",
+    "alt": "Gol en Pichanga: el balón entra en la portería mientras cuatro jugadores se agolpan en el área y aparece el letrero «¡GOOOL!»",
+    "titulo": "Pichanga · ¡gol!"
+  },
+  {
+    "archivo": "img/arcade-carrera-loca-1.webp",
+    "juego": "carrera-loca",
+    "alt": "Carrera Loca en plena partida: el auto azul derrapa junto a un auto rojo en una carretera de cuatro carriles vista desde arriba, a 228 km/h",
+    "titulo": "Carrera Loca · adelantando"
+  },
+  {
+    "archivo": "img/arcade-carrera-loca-2.webp",
+    "juego": "carrera-loca",
+    "alt": "Carrera Loca: el auto azul zigzaguea entre el tráfico dejando una estela de humo, con el marcador de distancia en la esquina",
+    "titulo": "Carrera Loca · esquivando tráfico"
+  },
+  {
+    "archivo": "img/arcade-breach-1.webp",
+    "juego": "breach-2044",
+    "alt": "Breach // 2044: matriz de códigos hexadecimales con la casilla seleccionada iluminada en cian, el búfer con dos códigos y la lista de demonios a completar",
+    "titulo": "Breach // 2044 · matriz de código"
+  },
+  {
+    "archivo": "img/arcade-breach-2.webp",
+    "juego": "breach-2044",
+    "alt": "Breach // 2044 a media intrusión: cuatro códigos en el búfer y los demonios ICEPICK y TURRET_HIJACK parcialmente completados",
+    "titulo": "Breach // 2044 · intrusión en curso"
+  },
+  {
+    "archivo": "img/arcade-neon-runner-1.webp",
+    "juego": "neon-runner",
+    "alt": "Neon Runner: el cubo cian corre por el suelo de neón de una ciudad violeta hacia un obstáculo, con los bloques magenta colgando del techo",
+    "titulo": "Neon Runner · carrera por el suelo"
+  },
+  {
+    "archivo": "img/arcade-neon-runner-2.webp",
+    "juego": "neon-runner",
+    "alt": "Neon Runner con la gravedad invertida: el cubo, ahora magenta, flota hacia el techo entre la silueta de rascacielos de neón",
+    "titulo": "Neon Runner · gravedad invertida"
+  },
+  {
+    "archivo": "img/arcade-daemon-1.webp",
+    "juego": "daemon",
+    "alt": "Daemon, oleada 2: la nave verde dispara ráfagas de láser contra varios enemigos triangulares cian sobre una cuadrícula oscura",
+    "titulo": "Daemon · oleada 2"
+  },
+  {
+    "archivo": "img/arcade-daemon-2.webp",
+    "juego": "daemon",
+    "alt": "Daemon: un enemigo estalla en partículas cian con un «+10» mientras la nave verde sigue disparando hacia abajo",
+    "titulo": "Daemon · enemigo destruido"
+  },
+  {
+    "archivo": "img/arcade-furious-cars-1.webp",
+    "juego": "furious-cars",
+    "alt": "Furious Cars en modo carrera: el auto azul avanza a 375 km/h entre autos naranja, verde y rosado en una autopista vista desde arriba",
+    "titulo": "Furious Cars · modo carrera"
+  },
+  {
+    "archivo": "img/arcade-furious-cars-2.webp",
+    "juego": "furious-cars",
+    "alt": "Furious Cars en modo libre: el auto azul derrapa por las calles de una ciudad con edificios y un cartel de casa en venta por 1200 dólares",
+    "titulo": "Furious Cars · modo libre"
+  },
+  {
+    "archivo": "img/og/pichanga.jpg",
+    "juego": "pichanga",
+    "alt": "Imagen para compartir de Pichanga: partido en la cancha con el nombre del juego y poxstar.com",
+    "titulo": "Pichanga · imagen social"
+  },
+  {
+    "archivo": "img/og/battle-universe.jpg",
+    "juego": "battle-universe",
+    "alt": "Imagen para compartir de Battle Universe: batalla entre planetas en el espacio con el nombre del juego y poxstar.com",
+    "titulo": "Battle Universe · imagen social"
+  },
+  {
+    "archivo": "img/og/polemon.jpg",
+    "juego": "polemon",
+    "alt": "Imagen para compartir de Polemon: pantalla de título con el entrenador y su criatura, con el nombre del juego y poxstar.com",
+    "titulo": "Polemon · imagen social"
+  },
+  {
+    "archivo": "img/og/furious-cars-2.jpg",
+    "juego": "furious-cars-2",
+    "alt": "Imagen para compartir de Furious Cars 2: pelotón de autos en un circuito 3D con el nombre del juego y poxstar.com",
+    "titulo": "Furious Cars 2 · imagen social"
+  },
+  {
+    "archivo": "img/og/republica-de-lemuy.jpg",
+    "juego": "republica-de-lemuy",
+    "alt": "Imagen para compartir de República de Lemuy: el pueblo de Chulchuy en pixel art con el nombre del juego y poxstar.com",
+    "titulo": "República de Lemuy · imagen social"
+  },
+  {
+    "archivo": "img/og/putup.jpg",
+    "juego": "putup",
+    "alt": "Imagen para compartir de Putup: la casa del streamer en vista isométrica con el nombre del juego y poxstar.com",
+    "titulo": "Putup · imagen social"
+  },
+  {
+    "archivo": "img/og/carrera-loca.jpg",
+    "juego": "carrera-loca",
+    "alt": "Imagen para compartir de Carrera Loca: menú y dos momentos de carrera con el nombre del juego y poxstar.com",
+    "titulo": "Carrera Loca · imagen social"
+  },
+  {
+    "archivo": "img/og/breach-2044.jpg",
+    "juego": "breach-2044",
+    "alt": "Imagen para compartir de Breach // 2044: la matriz de código en plena intrusión con el nombre del juego y poxstar.com",
+    "titulo": "Breach // 2044 · imagen social"
+  },
+  {
+    "archivo": "img/og/neon-runner.jpg",
+    "juego": "neon-runner",
+    "alt": "Imagen para compartir de Neon Runner: el cubo corriendo por la ciudad de neón con el nombre del juego y poxstar.com",
+    "titulo": "Neon Runner · imagen social"
+  },
+  {
+    "archivo": "img/og/daemon.jpg",
+    "juego": "daemon",
+    "alt": "Imagen para compartir de Daemon: la nave disparando a enemigos triangulares con el nombre del juego y poxstar.com",
+    "titulo": "Daemon · imagen social"
+  },
+  {
+    "archivo": "img/og/furious-cars.jpg",
+    "juego": "furious-cars",
+    "alt": "Imagen para compartir de Furious Cars: dos momentos del modo carrera y uno del modo libre con el nombre del juego y poxstar.com",
+    "titulo": "Furious Cars · imagen social"
+  },
+  {
+    "archivo": "img/og/poxstar.jpg",
+    "juego": "poxstar",
+    "alt": "Imagen para compartir de Poxstar: el logo «poxstar» con el lema «Juegos gratis en el navegador» junto a capturas de Pichanga, Furious Cars 2, Polemon y Putup",
+    "titulo": "Poxstar · imagen social"
+  }
+]
