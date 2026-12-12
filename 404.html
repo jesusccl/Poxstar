@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Página no encontrada — PoxStar</title>
+<meta name="description" content="Esta página no existe. Vuelve a PoxStar y elige un juego.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E10" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:site_name" content="PoxStar">
+<meta property="og:title" content="Página no encontrada — PoxStar">
+<meta property="og:description" content="Esta página no existe. Vuelve a PoxStar y elige un juego.">
+<meta property="og:image" content="https://poxstar.com/img/og/poxstar.jpg">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap" media="print" onload="this.media='all';this.onload=null">
+<link rel="stylesheet" href="/css/poxstar.css">
+<script>(function () {
+  var h = document.documentElement, t = null;
+  h.className += ' js';
+  try { t = localStorage.getItem('pox-theme'); } catch (e) {}
+  if (t === 'dark' || t === 'light') h.dataset.theme = t;
+  var d = new Date(), m = d.getMonth(), q = /[?&]halloween=([01])/.exec(location.search);
+  if (q ? q[1] === '1' : (m === 9 || (m === 10 && d.getDate() <= 2))) h.className += ' halloween';
+  document.addEventListener('DOMContentLoaded', function () {
+    var b = document.getElementById('tema');
+    if (!b) return;
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var oscuro = function () { return h.dataset.theme ? h.dataset.theme === 'dark' : mq.matches; };
+    var pinta = function () { b.setAttribute('aria-label', oscuro() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'); };
+    b.addEventListener('click', function () {
+      var nuevo = oscuro() ? 'light' : 'dark';
+      h.dataset.theme = nuevo;
+      try { localStorage.setItem('pox-theme', nuevo); } catch (e) {}
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (x) { x.setAttribute('content', nuevo === 'dark' ? '#0E0E10' : '#FAFAF7'); });
+      pinta();
+    });
+    if (mq.addEventListener) mq.addEventListener('change', pinta);
+    pinta();
+  });
+})();</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="wrap cab-fila">
+    <a class="marca" href="/" aria-label="PoxStar, inicio"><span class="sello" aria-hidden="true"><svg class="estrella" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></span><span aria-hidden="true">poxstar</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="/#juegos">Juegos</a><a href="/#arcade">Arcade</a><a href="/#novedades">Novedades</a><a href="/#estudio">Estudio</a>
+    </nav>
+    <div class="cab-acciones">
+      <a class="icono" href="/mi-poxstar.html" aria-label="Mi PoxStar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+      <button class="icono" id="tema" type="button" aria-label="Cambiar a tema oscuro"><svg class="i-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg><svg class="i-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="contenido" class="wrap p404">
+  <div>
+    <h1>404</h1>
+    <p>Esta página se fue a jugar y no volvió. Prueba con uno de estos:</p>
+    <div class="sugerencias"><a class="chip" href="/pichanga.html">Pichanga</a><a class="chip" href="/battle-universe.html">Battle Universe</a><a class="chip" href="/polemon.html">Polemon</a><a class="chip" href="/furious-cars-2.html">Furious Cars 2</a><a class="chip" href="https://dell.taila1b256.ts.net/" target="_blank" rel="noopener">República de Lemuy</a><a class="chip" href="/putup.html">Putup</a></div>
+    <p><a class="btn btn-primario" href="/" style="margin-top:22px">Volver a PoxStar</a></p>
+  </div>
+</main>
+<footer class="pie">
+  <div class="wrap pie-fila">
+    <div><a class="marca" href="/" aria-label="PoxStar, inicio"><span class="sello" aria-hidden="true"><svg class="estrella" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></span><span aria-hidden="true">poxstar</span></a>
+      <p>Juegos pequeños con ideas grandes, hechos en Chile por AugustoCLive.</p></div>
+    <nav class="pie-juegos" aria-label="Juegos"><h2>Juegos</h2><ul><li><a href="/juegos/pichanga/">Pichanga</a></li><li><a href="/juegos/battle-universe/">Battle Universe</a></li><li><a href="/juegos/polemon/">Polemon</a></li><li><a href="/juegos/furious-cars-2/">Furious Cars 2</a></li><li><a href="/juegos/republica-de-lemuy/">República de Lemuy</a></li><li><a href="/juegos/putup/">Putup</a></li><li><a href="/juegos/carrera-loca/">Carrera Loca</a></li><li><a href="/juegos/breach-2044/">BREACH // 2044</a></li><li><a href="/juegos/neon-runner/">NEON RUNNER</a></li><li><a href="/juegos/daemon/">DAEMON</a></li><li><a href="/juegos/furious-cars/">Furious Cars 1</a></li></ul></nav>
+    <nav aria-label="Síguenos"><h2>Síguenos</h2><ul><li><a href="https://www.youtube.com/@AugustoCLive" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://discord.gg/ANgzAWCRS" target="_blank" rel="noopener">Discord</a></li><li><a href="/mi-poxstar.html">Mi PoxStar</a></li></ul></nav>
+  </div>
+  <div class="wrap"><p class="pie-legal">© 2026 PoxStar Studio · by AugustoCLive · Sin anuncios, sin compras, sin cuentas.</p></div>
+</footer>
+</body>
+</html>

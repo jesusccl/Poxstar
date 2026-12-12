@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Putup — Simulador de creador: graba, edita y publica para hacer crecer tu canal | PoxStar</title>
+<meta name="description" content="Putup: Simulador de creador: graba, edita y publica para hacer crecer tu canal. Gratis en el navegador, sin descargas. Un juego de PoxStar, el estudio de AugustoCLive.">
+<link rel="canonical" href="https://poxstar.com/juegos/putup/">
+<meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E10" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PoxStar">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://poxstar.com/juegos/putup/">
+<meta property="og:title" content="Putup — juega gratis en PoxStar">
+<meta property="og:description" content="Simulador de creador: graba, edita y publica para hacer crecer tu canal.">
+<meta property="og:image" content="https://poxstar.com/img/og/putup.jpg">
+<meta property="og:image:alt" content="Putup">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Putup — juega gratis en PoxStar">
+<meta name="twitter:description" content="Simulador de creador: graba, edita y publica para hacer crecer tu canal.">
+<meta name="twitter:image" content="https://poxstar.com/img/og/putup.jpg">
+<link rel="icon" type="image/svg+xml" href="../../img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap" media="print" onload="this.media='all';this.onload=null">
+<link rel="stylesheet" href="../../css/poxstar.css">
+<script>(function () {
+  var h = document.documentElement, t = null;
+  h.className += ' js';
+  try { t = localStorage.getItem('pox-theme'); } catch (e) {}
+  if (t === 'dark' || t === 'light') h.dataset.theme = t;
+  var d = new Date(), m = d.getMonth(), q = /[?&]halloween=([01])/.exec(location.search);
+  if (q ? q[1] === '1' : (m === 9 || (m === 10 && d.getDate() <= 2))) h.className += ' halloween';
+  document.addEventListener('DOMContentLoaded', function () {
+    var b = document.getElementById('tema');
+    if (!b) return;
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var oscuro = function () { return h.dataset.theme ? h.dataset.theme === 'dark' : mq.matches; };
+    var pinta = function () { b.setAttribute('aria-label', oscuro() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'); };
+    b.addEventListener('click', function () {
+      var nuevo = oscuro() ? 'light' : 'dark';
+      h.dataset.theme = nuevo;
+      try { localStorage.setItem('pox-theme', nuevo); } catch (e) {}
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (x) { x.setAttribute('content', nuevo === 'dark' ? '#0E0E10' : '#FAFAF7'); });
+      pinta();
+    });
+    if (mq.addEventListener) mq.addEventListener('change', pinta);
+    pinta();
+  });
+})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://poxstar.com/#studio","name":"PoxStar","alternateName":"PoxStar Studio","url":"https://poxstar.com/","email":"hola@poxstar.studio","foundingDate":"2026","description":"Estudio independiente de videojuegos de AugustoCLive.","logo":"https://poxstar.com/img/og/poxstar.jpg","founder":{"@type":"Person","name":"AugustoCLive","url":"https://www.youtube.com/@AugustoCLive"},"sameAs":["https://www.youtube.com/@AugustoCLive","https://discord.gg/ANgzAWCRS"]},{"@type":"VideoGame","name":"Putup","url":"https://poxstar.com/putup.html","mainEntityOfPage":"https://poxstar.com/juegos/putup/","image":"https://poxstar.com/img/og/putup.jpg","description":"Tienes una casa, un ordenador y ningún suscriptor. Grabas una partida, la editas —momentos, título, miniatura— y la publicas; el canal crece, entra dinero ficticio y lo que compras aparece de verdad en la habitación: la silla, el letrero de neón, la vitrina de placas. Dentro del ordenador hay seis juegos, incluido Polenom, un juego de cartas con quince criaturas propias.","genre":["Simulación","Arcade","Cartas"],"gamePlatform":"Navegador web","applicationCategory":"Game","operatingSystem":"Web","playMode":"SinglePlayer","inLanguage":"es","datePublished":"2026-09-22","dateModified":"2026-09-22","author":{"@id":"https://poxstar.com/#studio"},"publisher":{"@id":"https://poxstar.com/#studio"},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PoxStar","item":"https://poxstar.com/"},{"@type":"ListItem","position":2,"name":"Juegos","item":"https://poxstar.com/#juegos"},{"@type":"ListItem","position":3,"name":"Putup","item":"https://poxstar.com/juegos/putup/"}]}]}</script>
+</head>
+<body class="pagina-juego">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="wrap cab-fila">
+    <a class="marca" href="../../" aria-label="PoxStar, inicio"><span class="sello" aria-hidden="true"><svg class="estrella" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></span><span aria-hidden="true">poxstar</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="../../#juegos">Juegos</a><a href="../../#arcade">Arcade</a><a href="../../#novedades">Novedades</a><a href="../../#estudio">Estudio</a>
+    </nav>
+    <div class="cab-acciones">
+      <a class="icono" href="../../mi-poxstar.html" aria-label="Mi PoxStar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+      <button class="icono" id="tema" type="button" aria-label="Cambiar a tema oscuro"><svg class="i-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></svg><svg class="i-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="contenido" class="wrap" style="--a1:#16152B;--a2:#58E07A;--a3:#FFB84D">
+  <nav class="migas" aria-label="Estás en"><ol><li><a href="../../">PoxStar</a></li><li><a href="../../#juegos">Juegos</a></li><li><span aria-current="page">Putup</span></li></ol></nav>
+
+  <section class="juego-hero">
+    <div class="juego-hero-img"><img src="../../img/putup-casa.webp" width="1440" height="810" alt="La casa vista desde arriba: el estudio con el ordenador encendido, el salón, el baño y la cocina, de noche." fetchpriority="high" decoding="async"></div>
+    <div class="juego-hero-texto">
+      <div class="destacado-tags"><span class="insignia insignia-destacado">Destacado</span></div>
+      <h1>Putup</h1>
+      <p class="juego-resumen">Simulador de creador: graba, edita y publica para hacer crecer tu canal.</p>
+      <p class="tarjeta-meta">Simulación · Arcade · Cartas · Un jugador</p>
+      <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li><li title="Guarda tu progreso en este navegador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg><span>Guarda</span></li></ul>
+      <div class="destacado-acciones">
+        <a class="btn btn-primario" href="../../putup.html" data-jugar="putup">Jugar ahora <span aria-hidden="true">→</span></a>
+        <button class="btn btn-borde" type="button" data-fav="putup" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg><span data-fav-texto>Favorito</span></button>
+        <button class="btn btn-borde" type="button" data-compartir>Compartir</button>
+      </div>
+      
+    </div>
+  </section>
+
+  <div class="juego-columnas">
+    <div class="juego-principal">
+      <section aria-labelledby="t-sobre"><h2 id="t-sobre">Sobre el juego</h2><p>Tienes una casa, un ordenador y ningún suscriptor. Grabas una partida, la editas —momentos, título, miniatura— y la publicas; el canal crece, entra dinero ficticio y lo que compras aparece de verdad en la habitación: la silla, el letrero de neón, la vitrina de placas. Dentro del ordenador hay seis juegos, incluido Polenom, un juego de cartas con quince criaturas propias.</p></section>
+      <section aria-labelledby="t-como"><h2 id="t-como">Cómo se juega</h2><p>Graba partidas en el ordenador de tu casa, edítalas y publícalas; con lo que gana el canal mejoras tu habitación.</p></section>
+      <section aria-labelledby="t-capturas"><h2 id="t-capturas">Capturas</h2>
+        <div class="galeria-pagina">
+          <figure><img src="../../img/putup-casa.webp" width="1440" height="810" alt="La casa vista desde arriba: el estudio con el ordenador encendido, el salón, el baño y la cocina, de noche." loading="lazy" decoding="async"><figcaption><b>Tu casa, tu estudio.</b> Estudio, salón, cocina, recibidor, baño y jardín. Las paredes que te taparían se recortan solas.</figcaption></figure>
+          <figure><img src="../../img/putup-biblioteca.webp" width="1440" height="810" alt="La biblioteca del ordenador con las portadas de los seis juegos y el interruptor de grabar la partida." loading="lazy" decoding="async"><figcaption><b>Seis formas de crear.</b> Enciende el ordenador, elige juego y graba la partida. Lo que juegas es el material del vídeo.</figcaption></figure>
+          <figure><img src="../../img/putup-salto.webp" width="1440" height="810" alt="Salto neón: una carretera de rejilla violeta hacia un sol de atardecer, con cajas naranjas que esquivar." loading="lazy" decoding="async"><figcaption><b>Salto neón.</b> Carreras en tres carriles bajo un sol sintético. Encadena estrellas y el multiplicador sube hasta ×4.</figcaption></figure>
+          <figure><img src="../../img/putup-polenom.webp" width="1440" height="810" alt="Combate de Polenom: dos criaturas enfrentadas, el banco, la mano de cartas y los ataques con su coste de energía." loading="lazy" decoding="async"><figcaption><b>Polenom.</b> Quince criaturas propias y cinco tipos que se ganan entre sí. Bajas, unes energía y atacas: gana quien logra tres premios.</figcaption></figure>
+          <figure><img src="../../img/putup-editor.webp" width="1440" height="810" alt="El editor de vídeo: los momentos grabados, el título, tres miniaturas a elegir y el alcance estimado." loading="lazy" decoding="async"><figcaption><b>Dale tu toque.</b> Eliges los momentos, el título y la miniatura. El editor te va diciendo el alcance estimado antes de publicar.</figcaption></figure>
+          <figure><img src="../../img/putup-ritmo.webp" width="1440" height="810" alt="Ritmo pixel: cuatro carriles de flechas de colores con el aviso de salida en pantalla." loading="lazy" decoding="async"><figcaption><b>Ritmo pixel.</b> Pulsa cada flecha justo al llegar a la línea. Diez seguidas y el combo se dobla.</figcaption></figure>
+          <figure><img src="../../img/putup-orbita.webp" width="1440" height="810" alt="Órbita viral: una nave disparando a asteroides sobre un campo de estrellas, con tres vidas y el escudo listo." loading="lazy" decoding="async"><figcaption><b>Órbita viral.</b> Tres vidas, asteroides y un escudo de dos segundos que tarda ocho en recargar.</figcaption></figure>
+          <figure><img src="../../img/putup-memoria.webp" width="1440" height="810" alt="Memoria viral: un tablero de doce cartas con sus símbolos descubiertos durante unos segundos." loading="lazy" decoding="async"><figcaption><b>Memoria viral.</b> El tablero te enseña las parejas un momento y se tapa. Tres tableros, sesenta segundos y dos pistas.</figcaption></figure>
+        </div>
+      </section>
+      <section aria-labelledby="t-nov"><h2 id="t-nov">Novedades</h2><ul class="lista-nov"><li><time datetime="2026-09-22">22 de septiembre de 2026</time> — <b>Estreno: Putup.</b> Simulador de creador en una casa 3D, con seis juegos dentro del ordenador.</li></ul></section>
+      <section aria-labelledby="t-logros" data-logros-juego="putup" hidden><h2 id="t-logros">Logros</h2><ul class="logros-lista"></ul></section>
+    </div>
+    <aside class="juego-lado">
+      <section class="panel" aria-labelledby="t-controles"><h2 id="t-controles">Controles</h2>
+        <dl class="controles"><div><dt>Caminar</dt><dd>WASD</dd></div><div><dt>Ir / usar</dt><dd>Clic</dd></div><div><dt>Girar la cámara</dt><dd>Arrastrar</dd></div><div><dt>Usar objeto</dt><dd>E</dd></div><div><dt>Paredes</dt><dd>C</dd></div><div><dt>Sonido</dt><dd>M</dd></div><div><dt>Pausa</dt><dd>Esc</dd></div></dl></section>
+      <section class="panel" aria-labelledby="t-datos"><h2 id="t-datos">Ficha técnica</h2>
+        <dl class="controles">
+          <div><dt>Género</dt><dd>Simulación · Arcade · Cartas</dd></div>
+          <div><dt>Modalidad</dt><dd>Un jugador</dd></div>
+          <div><dt>Guardado</dt><dd>Guarda tu progreso en este navegador. La partida se guarda sola en tu navegador.</dd></div>
+          <div><dt>Compatibilidad</dt><dd>README del juego: se juega a dedo en móvil</dd></div>
+          <div><dt>En PoxStar desde</dt><dd><time datetime="2026-09-22">22 de septiembre de 2026</time></dd></div>
+          <div><dt>Última actualización</dt><dd><time datetime="2026-09-22">22 de septiembre de 2026</time></dd></div>
+          <div><dt>Precio</dt><dd>Gratis, sin compras</dd></div>
+        </dl></section>
+    </aside>
+  </div>
+
+  <section class="seccion-chica" aria-labelledby="t-rel"><h2 id="t-rel">Si te gusta Putup</h2>
+    <div class="rejilla">
+      <article class="tarjeta" data-juego="carrera-loca" data-alta="2026-05-10" data-generos="carreras arcade" data-modos="un-jugador" data-tags="arcade" data-tactil="1" data-arcade="1" data-buscar="carrera loca  carreras sin final en clave neon. endless de carreras en clave neon. otra pista, otro ritmo, la misma regla: aguanta lo maximo posible antes de que la velocidad te coma. carreras · arcade un jugador autos coches carreras conducir neon neon endless infinito arcade" style="--a1:#0A0A14;--a2:#FF4FB0;--a3:#33D6FF">
+        <a class="tarjeta-img" href="../../carrera-loca.html" tabindex="-1" aria-hidden="true"><img src="../../img/arcade-carrera-loca.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></a>
+        <div class="tarjeta-tags"><span class="insignia insignia-arcade">Arcade</span></div>
+        <button class="fav" type="button" data-fav="carrera-loca" aria-pressed="false" aria-label="Guardar Carrera Loca en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></button>
+        <div class="tarjeta-cuerpo">
+          <h3><a href="../../carrera-loca.html">Carrera Loca</a></h3>
+          <p>Carreras sin final en clave neón.</p>
+          <p class="tarjeta-meta">Carreras · Arcade · Un jugador</p>
+          <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li></ul>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-chico" href="../../carrera-loca.html" data-jugar="carrera-loca">Jugar</a>
+            <a class="btn btn-borde btn-chico" href="../../juegos/carrera-loca/">Ficha<span class="oculto"> de Carrera Loca</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-vista="carrera-loca" aria-label="Vista previa de Carrera Loca" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" data-juego="breach-2044" data-alta="2026-08-28" data-generos="puzzle arcade" data-modos="un-jugador" data-tags="arcade" data-tactil="0" data-arcade="1" data-buscar="breach // 2044  puzzle de intrusion cyberpunk contra el reloj. recorre la matriz alternando fila y columna, llena el bufer y sube los demones antes de que el ice te expulse. puro nervio y calculo. puzzle · arcade un jugador puzzle hacker cyberpunk matriz logica logica reloj arcade" style="--a1:#05070D;--a2:#00F0FF;--a3:#FF2E97">
+        <a class="tarjeta-img" href="../../breach-2044.html" tabindex="-1" aria-hidden="true"><img src="../../img/arcade-breach.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></a>
+        <div class="tarjeta-tags"><span class="insignia insignia-arcade">Arcade</span></div>
+        <button class="fav" type="button" data-fav="breach-2044" aria-pressed="false" aria-label="Guardar BREACH // 2044 en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></button>
+        <div class="tarjeta-cuerpo">
+          <h3><a href="../../breach-2044.html">BREACH // 2044</a></h3>
+          <p>Puzzle de intrusión cyberpunk contra el reloj.</p>
+          <p class="tarjeta-meta">Puzzle · Arcade · Un jugador</p>
+          <ul class="compat" aria-label="Compatibilidad"><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li></ul>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-chico" href="../../breach-2044.html" data-jugar="breach-2044">Jugar</a>
+            <a class="btn btn-borde btn-chico" href="../../juegos/breach-2044/">Ficha<span class="oculto"> de BREACH // 2044</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-vista="breach-2044" aria-label="Vista previa de BREACH // 2044" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" data-juego="neon-runner" data-alta="2026-08-28" data-generos="arcade runner" data-modos="un-jugador" data-tags="arcade" data-tactil="1" data-arcade="1" data-buscar="neon runner  un boton para invertir la gravedad. un boton, dos suelos. invierte la gravedad para esquivar la ciudad que viene a por ti. cuanto mas lejos llegas, menos margen te queda. arcade · runner un jugador runner correr gravedad un boton un boton neon neon cyberpunk arcade" style="--a1:#0A0F1E;--a2:#FF4FB0;--a3:#33D6FF">
+        <a class="tarjeta-img" href="../../neon-runner.html" tabindex="-1" aria-hidden="true"><img src="../../img/arcade-neon-runner.webp" width="800" height="500" alt="" loading="lazy" decoding="async"></a>
+        <div class="tarjeta-tags"><span class="insignia insignia-arcade">Arcade</span></div>
+        <button class="fav" type="button" data-fav="neon-runner" aria-pressed="false" aria-label="Guardar NEON RUNNER en favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></button>
+        <div class="tarjeta-cuerpo">
+          <h3><a href="../../neon-runner.html">NEON RUNNER</a></h3>
+          <p>Un botón para invertir la gravedad.</p>
+          <p class="tarjeta-meta">Arcade · Runner · Un jugador</p>
+          <ul class="compat" aria-label="Compatibilidad"><li title="Se puede jugar con pantalla táctil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Celular</span></li><li title="Se juega con teclado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span>Teclado</span></li></ul>
+          <div class="tarjeta-acciones">
+            <a class="btn btn-primario btn-chico" href="../../neon-runner.html" data-jugar="neon-runner">Jugar</a>
+            <a class="btn btn-borde btn-chico" href="../../juegos/neon-runner/">Ficha<span class="oculto"> de NEON RUNNER</span></a>
+            <button class="btn btn-icono btn-chico" type="button" data-vista="neon-runner" aria-label="Vista previa de NEON RUNNER" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="pie">
+  <div class="wrap pie-fila">
+    <div><a class="marca" href="../../" aria-label="PoxStar, inicio"><span class="sello" aria-hidden="true"><svg class="estrella" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.6 8.6 L21.5 9.2 L16.2 13.7 L17.9 20.5 L12 16.9 L6.1 20.5 L7.8 13.7 L2.5 9.2 L9.4 8.6 Z"/></svg></span><span aria-hidden="true">poxstar</span></a>
+      <p>Juegos pequeños con ideas grandes, hechos en Chile por AugustoCLive.</p></div>
+    <nav class="pie-juegos" aria-label="Juegos"><h2>Juegos</h2><ul><li><a href="../../juegos/pichanga/">Pichanga</a></li><li><a href="../../juegos/battle-universe/">Battle Universe</a></li><li><a href="../../juegos/polemon/">Polemon</a></li><li><a href="../../juegos/furious-cars-2/">Furious Cars 2</a></li><li><a href="../../juegos/republica-de-lemuy/">República de Lemuy</a></li><li><a href="../../juegos/putup/">Putup</a></li><li><a href="../../juegos/carrera-loca/">Carrera Loca</a></li><li><a href="../../juegos/breach-2044/">BREACH // 2044</a></li><li><a href="../../juegos/neon-runner/">NEON RUNNER</a></li><li><a href="../../juegos/daemon/">DAEMON</a></li><li><a href="../../juegos/furious-cars/">Furious Cars 1</a></li></ul></nav>
+    <nav aria-label="Síguenos"><h2>Síguenos</h2><ul><li><a href="https://www.youtube.com/@AugustoCLive" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://discord.gg/ANgzAWCRS" target="_blank" rel="noopener">Discord</a></li><li><a href="../../mi-poxstar.html">Mi PoxStar</a></li></ul></nav>
+  </div>
+  <div class="wrap"><p class="pie-legal">© 2026 PoxStar Studio · by AugustoCLive · Sin anuncios, sin compras, sin cuentas.</p></div>
+</footer>
+<script src="../../js/poxstar-core.js" defer></script>
+<script src="../../js/pagina-juego.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1244 @@
+{
+  "version": 1,
+  "destacados": [
+    "pichanga",
+    "battle-universe",
+    "polemon",
+    "furious-cars-2",
+    "republica-de-lemuy",
+    "putup"
+  ],
+  "juegos": [
+    {
+      "id": "pichanga",
+      "titulo": "Pichanga",
+      "url": "pichanga.html",
+      "alta": "2026-10-08",
+      "actualizado": "2026-10-09",
+      "resumen": "Fútbol 2D online con tus amigos: abres una sala, pasas el código y a la cancha.",
+      "descripcion": "Fútbol 2D para jugar con tus amigos: abres una sala, pasas el código y a la cancha. De uno contra uno a cuatro contra cuatro, con bots que completan los equipos y partida rápida contra gente al azar. Sin conexión, contra la máquina o a dos en el mismo teclado. Cámara de transmisión al estilo de los FIFA de los 90 y futbolistas en pixel art.",
+      "generos": [
+        "deportes",
+        "futbol"
+      ],
+      "modos": [
+        "online",
+        "local",
+        "un-jugador"
+      ],
+      "etiquetas": [
+        "estreno",
+        "multijugador",
+        "destacado"
+      ],
+      "palabras": [
+        "futbol",
+        "fútbol",
+        "pelota",
+        "balon",
+        "balón",
+        "gol",
+        "cancha",
+        "partido",
+        "amigos",
+        "online",
+        "sala",
+        "equipo",
+        "pichanga",
+        "deporte",
+        "chile"
+      ],
+      "acento": {
+        "a": "#2F7E35",
+        "b": "#F4F1E8",
+        "c": "#FF6B2C"
+      },
+      "portada": "img/pichanga-portada.webp",
+      "capturas": [
+        {
+          "img": "img/pichanga-jugada.webp",
+          "alt": "Gol en Pichanga: el balón entra en la portería mientras cuatro jugadores se agolpan en el área y aparece el letrero «¡GOOOL!»",
+          "titulo": "¡GOOOL!",
+          "texto": "Un gol de verdad, con el balón en la red y el rótulo en letra pixelada."
+        },
+        {
+          "img": "img/pichanga-partido.webp",
+          "alt": "Partido de Pichanga contra la máquina, dos contra dos en vista cenital: jugadores rojos y azules en pixel art corren hacia el balón junto al círculo central",
+          "titulo": "Contra la máquina",
+          "texto": "Dos contra dos sin conexión, con la cámara de transmisión siguiendo el balón."
+        },
+        {
+          "img": "img/pichanga-menu.webp",
+          "alt": "Menú principal de Pichanga sobre la cancha: partida rápida online, sala privada y opciones sin conexión de formato, rivales y tiempo",
+          "titulo": "Menú",
+          "texto": "Partida rápida, sala privada con código o, sin conexión, contra la máquina y a dos en un teclado."
+        },
+        {
+          "img": "img/pichanga-portada.webp",
+          "alt": "Partido de Pichanga: futbolistas en pixel art sobre una cancha verde, con el marcador arriba y vallas publicitarias alrededor.",
+          "titulo": "En la cancha",
+          "texto": "Cámara de transmisión que sigue al balón, arcos con red y radar de jugadores."
+        }
+      ],
+      "compat": {
+        "tactil": true,
+        "teclado": true,
+        "mando": true,
+        "horizontal": true,
+        "comprobado": "README del juego: joystick y botones en pantalla; en vertical la cancha se gira"
+      },
+      "guardado": {
+        "tipo": "preferencias",
+        "claves": [
+          "pichanga-name",
+          "pichanga-prefs"
+        ],
+        "nota": "Guarda tu nombre y preferencias; los partidos no se guardan."
+      },
+      "controles": [
+        [
+          "Moverse",
+          "WASD o flechas"
+        ],
+        [
+          "Chutar / pase",
+          "Espacio o X (mantén para cargar)"
+        ],
+        [
+          "Correr",
+          "Shift o C"
+        ],
+        [
+          "Chat",
+          "Enter o T"
+        ],
+        [
+          "Pausa",
+          "Esc"
+        ],
+        [
+          "Sonido",
+          "M"
+        ],
+        [
+          "Móvil",
+          "Joystick y botones en pantalla"
+        ],
+        [
+          "Mando",
+          "Stick o cruceta, A chuta, B corre"
+        ]
+      ],
+      "comoJugar": "Crea una sala privada y comparte el código o el enlace, entra en una partida rápida con gente al azar, o juega contra la máquina. Gana el equipo que mete más goles antes de que acabe el tiempo.",
+      "hero": "img/pichanga-portada.webp"
+    },
+    {
+      "id": "battle-universe",
+      "titulo": "Battle Universe",
+      "url": "battle-universe.html",
+      "alta": "2026-10-18",
+      "actualizado": "2026-10-18",
+      "resumen": "Estrategia espacial en tiempo real: conquista la galaxia planeta a planeta.",
+      "descripcion": "Cada planeta tuyo fabrica naves sin parar, y los grandes más deprisa. Eliges uno o varios, tocas el planeta al que quieres llegar y la flota sale volando: si llega con más naves de las que lo defienden, es tuyo. Hasta cuatro imperios con inteligencia propia hacen lo mismo a la vez, y también se pelean entre ellos. La campaña son doce sectores, de un rival despistado a cuatro imperios sin piedad, con forjas que fabrican el doble, fortalezas con escudo, gigantes gaseosos, nebulosas que frenan las flotas y agujeros negros que se las tragan.",
+      "generos": [
+        "estrategia",
+        "espacio"
+      ],
+      "modos": [
+        "un-jugador"
+      ],
+      "etiquetas": [
+        "nuevo",
+        "destacado"
+      ],
+      "palabras": [
+        "espacio",
+        "planetas",
+        "estrategia",
+        "galaxia",
+        "naves",
+        "flotas",
+        "conquista",
+        "universo",
+        "tiempo real",
+        "campaña",
+        "agujero negro",
+        "batalla"
+      ],
+      "acento": {
+        "a": "#1B2A6B",
+        "b": "#7B5CFF",
+        "c": "#FF7A5C"
+      },
+      "portada": "img/card-bu.webp",
+      "capturas": [
+        {
+          "img": "img/bu-titulo.webp",
+          "alt": "Menú de Battle Universe: el logotipo con un planeta naranja y su anillo, y detrás una batalla entre cuatro imperios de colores sobre un fondo estrellado.",
+          "titulo": "Battle Universe",
+          "texto": "Conquista la galaxia, planeta a planeta. Detrás del menú, cuatro imperios se pelean solos."
+        },
+        {
+          "img": "img/bu-origen.webp",
+          "alt": "Primer sector: tu planeta naranja a la izquierda con el globo «Haz clic en tu planeta naranja para elegirlo», planetas grises neutrales en el centro y el planeta cian del rival a la derecha.",
+          "titulo": "Sistema Origen",
+          "texto": "El primer sector te enseña a jugar: eliges tu planeta, tocas uno gris y salen las naves."
+        },
+        {
+          "img": "img/bu-batalla.webp",
+          "alt": "Batalla rápida con cinco imperios: planetas naranjas, cian, magenta, verdes y dorados, flotas cruzando el mapa y líneas discontinuas desde dos planetas elegidos hacia un objetivo.",
+          "titulo": "Cinco imperios",
+          "texto": "En la batalla rápida eliges rivales, tamaño de la galaxia, dificultad y rarezas."
+        },
+        {
+          "img": "img/bu-abismo.webp",
+          "alt": "Sector El Abismo: un agujero negro en el centro y una línea discontinua roja que lo cruza desde un planeta naranja hacia un planeta cian.",
+          "titulo": "El Abismo",
+          "texto": "Si la flota va a cruzar el agujero negro, la línea se pone roja: se la tragaría entera."
+        },
+        {
+          "img": "img/bu-nebulosa.webp",
+          "alt": "Sector Nebulosa de Orión: dos nebulosas violetas entre los planetas naranjas y cian, con flotas atravesándolas.",
+          "titulo": "Nebulosa de Orión",
+          "texto": "Dentro de las nebulosas las flotas van a menos de la mitad de velocidad."
+        },
+        {
+          "img": "img/bu-gigantes.webp",
+          "alt": "Sector Gigantes de Titán: cuatro gigantes gaseosos con anillos y 57 naves de guarnición cada uno, rodeados de planetas de cuatro imperios.",
+          "titulo": "Gigantes de Titán",
+          "texto": "Los gigantes gaseosos guardan guarniciones enormes, pero fabrican sin parar cuando son tuyos."
+        },
+        {
+          "img": "img/bu-corazon.webp",
+          "alt": "Último sector, Corazón del Universo: un anillo de agujeros negros alrededor de uno central, fortalezas hexagonales y cinco imperios en los bordes.",
+          "titulo": "Corazón del Universo",
+          "texto": "El último sector: cuatro imperios sin piedad alrededor de un anillo de agujeros negros."
+        },
+        {
+          "img": "img/bu-campana.webp",
+          "alt": "Pantalla de campaña con doce sectores: los seis primeros con sus estrellas, el séptimo abierto y el resto bloqueados.",
+          "titulo": "Doce sectores",
+          "texto": "Cada sector da hasta tres estrellas según lo rápido que ganes."
+        },
+        {
+          "img": "img/bu-victoria.webp",
+          "alt": "Pantalla de victoria con tres estrellas, el tiempo, los planetas conquistados, las naves enviadas y las naves enemigas destruidas.",
+          "titulo": "¡Victoria!",
+          "texto": "Al terminar, tu tiempo, los planetas conquistados y las naves que destruiste."
+        }
+      ],
+      "compat": {
+        "tactil": true,
+        "teclado": true,
+        "mando": false,
+        "horizontal": false,
+        "comprobado": "Probado con toques emulados en 390×844 y con ratón y teclado"
+      },
+      "guardado": {
+        "tipo": "progreso",
+        "claves": [
+          "bu_progreso_v1"
+        ],
+        "nota": "Guarda la campaña (sectores y estrellas) y el récord del Desafío del día."
+      },
+      "controles": [
+        [
+          "Elegir planeta",
+          "Clic o toque en uno tuyo (dos toques: todos)"
+        ],
+        [
+          "Enviar naves",
+          "Clic o toque en el objetivo, o arrastrar"
+        ],
+        [
+          "Porcentaje",
+          "1–4 o los botones de abajo"
+        ],
+        [
+          "Todos tus planetas",
+          "A"
+        ],
+        [
+          "Pausa",
+          "P o Esc"
+        ],
+        [
+          "Sonido",
+          "M"
+        ],
+        [
+          "Enviar a un planeta propio",
+          "Clic derecho"
+        ]
+      ],
+      "comoJugar": "Cada planeta tuyo fabrica naves. Elige los tuyos y toca un objetivo: si la flota llega con más naves que las que lo defienden, es tuyo. Gana quien se queda solo en la galaxia.",
+      "hero": "img/bu-batalla.webp"
+    },
+    {
+      "id": "polemon",
+      "titulo": "Polemon",
+      "subtitulo": "Edición Aventura",
+      "url": "polemon.html",
+      "alta": "2026-10-04",
+      "actualizado": "2026-10-04",
+      "resumen": "RPG de criaturas como los de Game Boy: 121 especies, ocho gimnasios y la Liga.",
+      "descripcion": "Un juego de rol al estilo de los clásicos de Game Boy. Eliges a tu primer Polemon en el laboratorio del Profesor Roble y sales a recorrer Kantia: nueve ciudades, quince rutas, cuevas, una torre y un volcán. Capturas criaturas entre 121 especies, las entrenas, las ves evolucionar y peleas por turnos contra más de cien entrenadores hasta reunir las ocho medallas y plantarte ante la Liga.",
+      "generos": [
+        "rpg",
+        "aventura"
+      ],
+      "modos": [
+        "un-jugador"
+      ],
+      "etiquetas": [
+        "destacado"
+      ],
+      "palabras": [
+        "rpg",
+        "criaturas",
+        "capturar",
+        "aventura",
+        "gimnasios",
+        "pixel art",
+        "game boy",
+        "evolucion",
+        "evolución",
+        "combate",
+        "turnos",
+        "pokemon",
+        "retro"
+      ],
+      "acento": {
+        "a": "#1A2A6C",
+        "b": "#F7D046",
+        "c": "#E8483A"
+      },
+      "portada": "img/polemon-portada.webp",
+      "capturas": [
+        {
+          "img": "img/polemon-titulo.webp",
+          "alt": "Pantalla de título de Polemon Edición Aventura: el logotipo amarillo sobre un cielo estrellado, con el protagonista y una criatura sobre una colina.",
+          "titulo": "Polemon: Edición Aventura",
+          "texto": "Un RPG de criaturas como los de Game Boy, con sprites generados por código y música chiptune propia."
+        },
+        {
+          "img": "img/polemon-pueblo.webp",
+          "alt": "Pueblo Palito visto desde arriba: una casa de tejado rojo, otra de tejado azul, el laboratorio y el protagonista con gorra roja en el camino.",
+          "titulo": "Pueblo Palito",
+          "texto": "Aquí empieza todo: tu casa, la de tu rival —la del tejado azul— y el laboratorio del Profesor Roble."
+        },
+        {
+          "img": "img/polemon-inicial.webp",
+          "alt": "En el laboratorio, la ficha de Charmandro y la pregunta «¿Eliges a CHARMANDRO, el Polemon de tipo FUEGO?» con las opciones sí y no.",
+          "titulo": "Tu primer compañero",
+          "texto": "Charmandro, Bulbasor o Squirtel: el Profesor Roble te deja quedarte con uno."
+        },
+        {
+          "img": "img/polemon-combate.webp",
+          "alt": "Combate en una cueva: Charizardo de nivel 42 contra un Onyx salvaje de nivel 30, con la lista de ataques abierta y sus PP.",
+          "titulo": "Combates por turnos",
+          "texto": "Tipos, PP, críticos, estados alterados y más de doscientos ataques, con la tabla de eficacias completa."
+        },
+        {
+          "img": "img/polemon-captura.webp",
+          "alt": "Una bola cerrada sobre la plataforma del rival y el mensaje «¡Ya está! ¡Pikachú atrapado!».",
+          "titulo": "¡Ya está!",
+          "texto": "Debilítalo, lanza la bola y cruza los dedos: cuatro tipos de bola y la fórmula de captura de siempre."
+        },
+        {
+          "img": "img/polemon-gimnasio.webp",
+          "alt": "Combate en el gimnasio de Celestia: la líder Mistia saca a Horsi, de nivel 18, contra Charizardo.",
+          "titulo": "Ocho gimnasios",
+          "texto": "En Celestia manda Mistia y sus Polemon de agua. Cada líder da una medalla y una MT."
+        },
+        {
+          "img": "img/polemon-evolucion.webp",
+          "alt": "Pikachú brillando en un fondo de estrellas con el mensaje «¿Qué? ¡Pikachú está evolucionando!».",
+          "titulo": "¿Qué? ¡Está evolucionando!",
+          "texto": "Por nivel, con piedras o por intercambio. Y si no quieres, la cancelas con B."
+        },
+        {
+          "img": "img/polemon-poledex.webp",
+          "alt": "La ficha de Charizardo en la Poledex: su sprite grande, sus tipos Fuego y Volador y su descripción.",
+          "titulo": "La Poledex",
+          "texto": "121 especies por ver y atrapar, cada una con su ficha, sus tipos y su descripción."
+        },
+        {
+          "img": "img/polemon-mapa.webp",
+          "alt": "El mapa de la región de Kantia, con sus ciudades, rutas, el bosque y el mar, y el recuadro «Estás en Pueblo Palito».",
+          "titulo": "La región de Kantia",
+          "texto": "Un mapa de 160×156 casillas: ciudades, rutas, un bosque laberinto, islas y ocho mazmorras."
+        },
+        {
+          "img": "img/polemon-legendario.webp",
+          "alt": "Encuentro con Miutú, de nivel 70, en la Cueva Celeste, con el mensaje «¡Miutú te ataca!».",
+          "titulo": "Legendarios",
+          "texto": "Tres aves, un guardián en la torre y, al fondo de la Cueva Celeste, Miutú esperando a nivel 70."
+        }
+      ],
+      "compat": {
+        "tactil": true,
+        "teclado": true,
+        "mando": false,
+        "horizontal": false,
+        "comprobado": "README del juego: cruceta y botones A, B y MENÚ en pantalla"
+      },
+      "guardado": {
+        "tipo": "progreso",
+        "claves": [
+          "polemon_save_v1"
+        ],
+        "nota": "La partida se guarda en tu navegador."
+      },
+      "controles": [
+        [
+          "Moverse",
+          "Flechas o WASD"
+        ],
+        [
+          "Aceptar",
+          "Z, espacio o Enter"
+        ],
+        [
+          "Cancelar",
+          "X"
+        ],
+        [
+          "Correr",
+          "Mantener B o Mayús"
+        ],
+        [
+          "Menú",
+          "Esc, C o Q"
+        ],
+        [
+          "Sonido",
+          "M"
+        ],
+        [
+          "Móvil",
+          "Cruceta y botones A, B y MENÚ"
+        ]
+      ],
+      "comoJugar": "Elige tu primer Polemon, recorre la región de Kantia, captura criaturas, gana las ocho medallas y desafía a la Liga.",
+      "hero": "img/polemon-portada.webp"
+    },
+    {
+      "id": "furious-cars-2",
+      "titulo": "Furious Cars 2",
+      "url": "furious-cars-2.html",
+      "alta": "2026-10-02",
+      "actualizado": "2026-10-02",
+      "resumen": "Carreras arcade en 3D por circuitos chilenos, con nitro, derrapes y modo libre.",
+      "descripcion": "Ocho pilotos en la parrilla y ninguna intención de frenar. Eliges entre seis coches, cargas el nitro derrapando y peleas la punta contra siete rivales en dos circuitos chilenos: los cerros de Sierra Dorada y las faldas del volcán Osorno, con un relator que va cantando cada adelantamiento. Y cuando te canses de dar vueltas, el modo libre: sin muros ni reloj, te bajas del auto, paseas por la ciudad, te subes a cualquier coche aparcado y lo llevas hasta la cumbre del Osorno.",
+      "generos": [
+        "carreras",
+        "3d"
+      ],
+      "modos": [
+        "un-jugador"
+      ],
+      "etiquetas": [
+        "destacado"
+      ],
+      "palabras": [
+        "autos",
+        "coches",
+        "carreras",
+        "conducir",
+        "nitro",
+        "derrape",
+        "volcan",
+        "volcán",
+        "osorno",
+        "chile",
+        "circuito",
+        "3d",
+        "mundo abierto",
+        "manejar"
+      ],
+      "acento": {
+        "a": "#C3201D",
+        "b": "#141414",
+        "c": "#F2B705"
+      },
+      "portada": "img/card-fc2.webp",
+      "capturas": [
+        {
+          "img": "img/fc2-peloton.webp",
+          "alt": "El pelotón de ocho coches tomando una curva de Sierra Dorada bajo un cartel gigante de Furious Cars 2, con el velocímetro en 237 km/h.",
+          "titulo": "Ocho pilotos, cero frenos",
+          "texto": "Tú y siete rivales con inteligencia propia, apretados en la primera curva de Sierra Dorada a más de 230 km/h."
+        },
+        {
+          "img": "img/fc2-garaje.webp",
+          "alt": "El menú del juego con el Viper GT elegido, sus barras de velocidad, aceleración y manejo, y las opciones de mapa, modo, gráficos, relator y vueltas.",
+          "titulo": "Seis coches, seis caracteres",
+          "texto": "Del Viper GT, fácil de dominar, al Toro V12, el más rápido en recta. Cada uno con su velocidad, aceleración y manejo."
+        },
+        {
+          "img": "img/fc2-parrilla.webp",
+          "alt": "La parrilla de salida bajo el pórtico de Furious Cars 2, con el «3» de la cuenta atrás y las luces encendiéndose.",
+          "titulo": "Luces rojas",
+          "texto": "Cuenta atrás bajo el pórtico de salida. Sales quinto de ocho: toca remontar."
+        },
+        {
+          "img": "img/fc2-gradas.webp",
+          "alt": "Los coches pasan junto a una tribuna llena de público bajo una pancarta roja que dice «¡Vamos, Augusto!».",
+          "titulo": "Frente a la tribuna",
+          "texto": "Pasas junto a las gradas llenas, bajo la pancarta de «¡Vamos, Augusto!», a más de 250 km/h."
+        },
+        {
+          "img": "img/fc2-nitro.webp",
+          "alt": "El Toro V12 con dos llamas azules de nitro saliendo de los escapes, rueda a rueda con un rival.",
+          "titulo": "Llamaradas azules",
+          "texto": "Derrapa para cargar el nitro y suéltalo en la recta: el coche escupe fuego azul y la imagen se estira."
+        },
+        {
+          "img": "img/fc2-cabina.webp",
+          "alt": "Vista desde el capó a 252 km/h, persiguiendo a dos rivales entre cerros y pinos.",
+          "titulo": "Tres cámaras",
+          "texto": "Cerca, lejos o desde el capó. Con la C cambias en plena carrera."
+        },
+        {
+          "img": "img/fc2-osorno.webp",
+          "alt": "El pelotón subiendo una curva del circuito del volcán Osorno, entre laderas verdes y araucarias.",
+          "titulo": "Volcán Osorno",
+          "texto": "El segundo circuito trepa entre araucarias por las faldas del volcán, con Puerto Augusto y el lago Llanquihue abajo."
+        },
+        {
+          "img": "img/fc2-ciudad.webp",
+          "alt": "Augusto a pie en la plaza de Ciudad Augusto, junto a su auto aparcado, con una estatua dorada suya sobre la fuente y rascacielos alrededor.",
+          "titulo": "Modo libre: a pie",
+          "texto": "Te bajas del auto en Ciudad Augusto, paseas hasta tu estatua dorada y te subes a cualquier coche aparcado."
+        },
+        {
+          "img": "img/fc2-cumbre.webp",
+          "alt": "El Toro V12 bajando por la ladera nevada del volcán Osorno; abajo se ven el circuito, las dos tribunas, Puerto Augusto y el lago.",
+          "titulo": "Hasta la cumbre",
+          "texto": "Sin muros, el mapa entero es tuyo: desde la ladera nevada del Osorno se ven el circuito, la ciudad y el lago."
+        }
+      ],
+      "compat": {
+        "tactil": true,
+        "teclado": true,
+        "mando": true,
+        "horizontal": true,
+        "comprobado": "README del juego: botones en pantalla en móvil y soporte de mando; necesita conexión la primera vez (three.js)"
+      },
+      "guardado": {
+        "tipo": "record",
+        "claves": [
+          "fc2_best_1",
+          "fc2_best_3",
+          "fc2_best_5"
+        ],
+        "nota": "Guarda tu mejor tiempo por número de vueltas y tus ajustes."
+      },
+      "controles": [
+        [
+          "Conducir",
+          "WASD o flechas"
+        ],
+        [
+          "Nitro",
+          "Shift"
+        ],
+        [
+          "Freno de mano",
+          "Espacio"
+        ],
+        [
+          "Bajar / subir del auto",
+          "F (modo libre)"
+        ],
+        [
+          "Cámara",
+          "C"
+        ],
+        [
+          "Volver a la pista",
+          "R"
+        ],
+        [
+          "Pausa",
+          "P"
+        ],
+        [
+          "Sonido / relator",
+          "M / V"
+        ]
+      ],
+      "comoJugar": "Elige coche y circuito y gana la carrera de 1, 3 o 5 vueltas, o entra al modo libre para bajarte del auto y recorrer la ciudad.",
+      "hero": "img/fc2-peloton.webp"
+    },
+    {
+      "id": "republica-de-lemuy",
+      "titulo": "República de Lemuy",
+      "url": "https://dell.taila1b256.ts.net/",
+      "externo": true,
+      "alta": "2026-09-11",
+      "actualizado": "2026-09-21",
+      "resumen": "MMO de acción y conquista en la isla de Lemuy, Chiloé, con mitología chilota.",
+      "descripcion": "Un mundo multijugador entero sobre la isla de Lemuy, en Chiloé. Eliges clase, sales de Puqueldón y avanzas villa por villa peleando con las criaturas de la mitología chilota: el Trauco en el bosque, el Camahueto abriendo la tierra, el Caleuche dando vueltas en el canal. Plantas tu bandera, fundas tu territorio y lo defiendes — porque quitártelo cuesta pararse al lado y aguantar.",
+      "generos": [
+        "mmo",
+        "accion",
+        "aventura"
+      ],
+      "modos": [
+        "online"
+      ],
+      "etiquetas": [
+        "multijugador",
+        "destacado"
+      ],
+      "palabras": [
+        "chile",
+        "chiloe",
+        "chiloé",
+        "lemuy",
+        "mitologia",
+        "mitología",
+        "chilota",
+        "trauco",
+        "caleuche",
+        "mmo",
+        "online",
+        "isla",
+        "conquista",
+        "clanes"
+      ],
+      "acento": {
+        "a": "#2F6B3A",
+        "b": "#1E5F7A",
+        "c": "#C9A66B"
+      },
+      "portada": "img/card-lemuy.webp",
+      "capturas": [
+        {
+          "img": "img/lemuy-puqueldon.webp",
+          "alt": "La plaza de Puqueldón: la municipalidad con su reloj, casas de madera y cuatro guerreros sobre el cemento.",
+          "titulo": "Puqueldón, la capital",
+          "texto": "La plaza, la municipalidad y el mástil donde ondea la bandera de quien la tenga tomada."
+        },
+        {
+          "img": "img/lemuy-combate.webp",
+          "alt": "Tres guerreros frente al Invunche, un jefe rojo, con un basilisco y un culebrón cerca.",
+          "titulo": "El Invunche no suelta la villa",
+          "texto": "Cada pueblo tiene su guardián. Y detrás del guardián siempre viene algo más."
+        },
+        {
+          "img": "img/lemuy-isla.webp",
+          "alt": "Mapa de la isla de Lemuy con sus diez villas marcadas y las islas Quehui y Chelín al este.",
+          "titulo": "Diez villas, una isla",
+          "texto": "De Puqueldón (nv 1) a Detif (nv 22), y al otro lado del canal, Quehui y Chelín."
+        },
+        {
+          "img": "img/lemuy-legendarios.webp",
+          "alt": "Los cinco jefes legendarios en fila sobre un cielo nocturno: Cai Cai Vilú, Ten Ten Vilú, el Caleuche, Manquián y el Millalobo.",
+          "titulo": "Los Legendarios",
+          "texto": "Cai Cai Vilú, Ten Ten Vilú, el Caleuche, Manquián y el Millalobo. El buque fantasma tiene 54.300 de vida."
+        },
+        {
+          "img": "img/lemuy-clases.webp",
+          "alt": "Las cinco clases jugables en fila: tanque, guerrero, flechero, mago y calcetín.",
+          "titulo": "Cinco clases",
+          "texto": "Tanque, guerrero, flechero, mago y calcetín — sí, un calcetín de rombos que anda solo y suelta chispas."
+        },
+        {
+          "img": "img/lemuy-chulchuy.webp",
+          "alt": "Vista cenital de Chulchuy: siete casas de madera repartidas alrededor de una plaza de cemento.",
+          "titulo": "Chulchuy desde arriba",
+          "texto": "Siete casas alrededor de la plaza. Para conquistarla hay que plantarse en ella treinta y dos segundos."
+        },
+        {
+          "img": "img/lemuy-criaturas.webp",
+          "alt": "Seis criaturas de la mitología chilota en fila: Trauco, Fiura, Camahueto, Peuchén, Brujo y Chonchón.",
+          "titulo": "Mitología chilota",
+          "texto": "Trauco, Fiura, Camahueto, Peuchén, Brujo de Quicaví y Chonchón. Veinticuatro especies en total."
+        },
+        {
+          "img": "img/lemuy-ichuac.webp",
+          "alt": "Ichuac junto al mar: la playa, la espuma y dos guerreros sobre el camino del pueblo.",
+          "titulo": "Ichuac, a la orilla",
+          "texto": "La costa oeste. El mar de Chiloé empieza justo donde se acaba el pasto."
+        },
+        {
+          "img": "img/lemuy-muelle.webp",
+          "alt": "Un muelle de madera sobre el canal, con un guerrero dorado y un tripulante del Caleuche en el agua.",
+          "titulo": "El canal",
+          "texto": "Bote a Isla Quehui y a Isla Chelín. Con algo del Caleuche rondando por el camino."
+        }
+      ],
+      "compat": {
+        "tactil": true,
+        "teclado": true,
+        "mando": false,
+        "horizontal": false,
+        "comprobado": "README del juego: joystick en pantalla en móvil. Depende del servidor del estudio."
+      },
+      "guardado": {
+        "tipo": "servidor",
+        "claves": [],
+        "nota": "Tu progreso vive en el servidor del juego."
+      },
+      "controles": [
+        [
+          "Caminar",
+          "WASD"
+        ],
+        [
+          "Atacar",
+          "Espacio"
+        ],
+        [
+          "Habilidad",
+          "Q"
+        ],
+        [
+          "Objetivo",
+          "F"
+        ],
+        [
+          "Entrar a una casa",
+          "E"
+        ],
+        [
+          "Bote / bus",
+          "B / T"
+        ],
+        [
+          "Chat",
+          "Enter"
+        ],
+        [
+          "Móvil",
+          "Joystick en pantalla"
+        ]
+      ],
+      "comoJugar": "Elige clase, sal de Puqueldón y avanza villa por villa contra las criaturas de la mitología chilota. Planta tu bandera y defiende tu territorio.",
+      "hero": "img/lemuy-chulchuy.webp"
+    },
+    {
+      "id": "putup",
+      "titulo": "Putup",
+      "url": "putup.html",
+      "alta": "2026-09-22",
+      "actualizado": "2026-09-22",
+      "resumen": "Simulador de creador: graba, edita y publica para hacer crecer tu canal.",
+      "descripcion": "Tienes una casa, un ordenador y ningún suscriptor. Grabas una partida, la editas —momentos, título, miniatura— y la publicas; el canal crece, entra dinero ficticio y lo que compras aparece de verdad en la habitación: la silla, el letrero de neón, la vitrina de placas. Dentro del ordenador hay seis juegos, incluido Polenom, un juego de cartas con quince criaturas propias.",
+      "generos": [
+        "simulacion",
+        "arcade",
+        "cartas"
+      ],
+      "modos": [
+        "un-jugador"
+      ],
+      "etiquetas": [
+        "destacado"
+      ],
+      "palabras": [
+        "youtuber",
+        "creador",
+        "videos",
+        "vídeos",
+        "simulador",
+        "simulacion",
+        "simulación",
+        "canal",
+        "streamer",
+        "casa",
+        "cartas",
+        "polenom",
+        "editar"
+      ],
+      "acento": {
+        "a": "#16152B",
+        "b": "#58E07A",
+        "c": "#FFB84D"
+      },
+      "portada": "img/card-putup.webp",
+      "capturas": [
+        {
+          "img": "img/putup-casa.webp",
+          "alt": "La casa vista desde arriba: el estudio con el ordenador encendido, el salón, el baño y la cocina, de noche.",
+          "titulo": "Tu casa, tu estudio",
+          "texto": "Estudio, salón, cocina, recibidor, baño y jardín. Las paredes que te taparían se recortan solas."
+        },
+        {
+          "img": "img/putup-biblioteca.webp",
+          "alt": "La biblioteca del ordenador con las portadas de los seis juegos y el interruptor de grabar la partida.",
+          "titulo": "Seis formas de crear",
+          "texto": "Enciende el ordenador, elige juego y graba la partida. Lo que juegas es el material del vídeo."
+        },
+        {
+          "img": "img/putup-salto.webp",
+          "alt": "Salto neón: una carretera de rejilla violeta hacia un sol de atardecer, con cajas naranjas que esquivar.",
+          "titulo": "Salto neón",
+          "texto": "Carreras en tres carriles bajo un sol sintético. Encadena estrellas y el multiplicador sube hasta ×4."
+        },
+        {
+          "img": "img/putup-polenom.webp",
+          "alt": "Combate de Polenom: dos criaturas enfrentadas, el banco, la mano de cartas y los ataques con su coste de energía.",
+          "titulo": "Polenom",
+          "texto": "Quince criaturas propias y cinco tipos que se ganan entre sí. Bajas, unes energía y atacas: gana quien logra tres premios."
+        },
+        {
+          "img": "img/putup-editor.webp",
+          "alt": "El editor de vídeo: los momentos grabados, el título, tres miniaturas a elegir y el alcance estimado.",
+          "titulo": "Dale tu toque",
+          "texto": "Eliges los momentos, el título y la miniatura. El editor te va diciendo el alcance estimado antes de publicar."
+        },
+        {
+          "img": "img/putup-ritmo.webp",
+          "alt": "Ritmo pixel: cuatro carriles de flechas de colores con el aviso de salida en pantalla.",
+          "titulo": "Ritmo pixel",
+          "texto": "Pulsa cada flecha justo al llegar a la línea. Diez seguidas y el combo se dobla."
+        },
+        {
+          "img": "img/putup-orbita.webp",
+          "alt": "Órbita viral: una nave disparando a asteroides sobre un campo de estrellas, con tres vidas y el escudo listo.",
+          "titulo": "Órbita viral",
+          "texto": "Tres vidas, asteroides y un escudo de dos segundos que tarda ocho en recargar."
+        },
+        {
+          "img": "img/putup-memoria.webp",
+          "alt": "Memoria viral: un tablero de doce cartas con sus símbolos descubiertos durante unos segundos.",
+          "titulo": "Memoria viral",
+          "texto": "El tablero te enseña las parejas un momento y se tapa. Tres tableros, sesenta segundos y dos pistas."
+        }
+      ],
+      "compat": {
+        "tactil": true,
+        "teclado": true,
+        "mando": false,
+        "horizontal": false,
+        "comprobado": "README del juego: se juega a dedo en móvil"
+      },
+      "guardado": {
+        "tipo": "progreso",
+        "claves": [
+          "putup-v1"
+        ],
+        "nota": "La partida se guarda sola en tu navegador."
+      },
+      "controles": [
+        [
+          "Caminar",
+          "WASD"
+        ],
+        [
+          "Ir / usar",
+          "Clic"
+        ],
+        [
+          "Girar la cámara",
+          "Arrastrar"
+        ],
+        [
+          "Usar objeto",
+          "E"
+        ],
+        [
+          "Paredes",
+          "C"
+        ],
+        [
+          "Sonido",
+          "M"
+        ],
+        [
+          "Pausa",
+          "Esc"
+        ]
+      ],
+      "comoJugar": "Graba partidas en el ordenador de tu casa, edítalas y publícalas; con lo que gana el canal mejoras tu habitación.",
+      "hero": "img/putup-casa.webp"
+    },
+    {
+      "id": "carrera-loca",
+      "titulo": "Carrera Loca",
+      "url": "carrera-loca.html",
+      "arcade": true,
+      "alta": "2026-05-10",
+      "actualizado": "2026-05-11",
+      "resumen": "Carreras sin final en clave neón.",
+      "descripcion": "Endless de carreras en clave neón. Otra pista, otro ritmo, la misma regla: aguanta lo máximo posible antes de que la velocidad te coma.",
+      "generos": [
+        "carreras",
+        "arcade"
+      ],
+      "modos": [
+        "un-jugador"
+      ],
+      "etiquetas": [
+        "arcade"
+      ],
+      "palabras": [
+        "autos",
+        "coches",
+        "carreras",
+        "conducir",
+        "neon",
+        "neón",
+        "endless",
+        "infinito"
+      ],
+      "acento": {
+        "a": "#0A0A14",
+        "b": "#FF4FB0",
+        "c": "#33D6FF"
+      },
+      "portada": "img/arcade-carrera-loca.webp",
+      "capturas": [
+        {
+          "img": "img/arcade-carrera-loca-1.webp",
+          "alt": "Carrera Loca en plena partida: el auto azul derrapa junto a un auto rojo en una carretera de cuatro carriles vista desde arriba, a 228 km/h",
+          "titulo": "Adelantando",
+          "texto": "Carrera Loca en plena partida: el auto azul derrapa junto a un auto rojo en una carretera de cuatro carriles vista desde arriba, a 228 km/h"
+        },
+        {
+          "img": "img/arcade-carrera-loca-2.webp",
+          "alt": "Carrera Loca: el auto azul zigzaguea entre el tráfico dejando una estela de humo, con el marcador de distancia en la esquina",
+          "titulo": "Esquivando tráfico",
+          "texto": "Carrera Loca: el auto azul zigzaguea entre el tráfico dejando una estela de humo, con el marcador de distancia en la esquina"
+        }
+      ],
+      "compat": {
+        "tactil": true,
+        "teclado": true,
+        "mando": false,
+        "horizontal": false,
+        "comprobado": "El código acepta toques en el lienzo"
+      },
+      "guardado": {
+        "tipo": "record",
+        "claves": [
+          "carreraLocaBest"
+        ],
+        "nota": "Guarda tu récord."
+      },
+      "controles": [
+        [
+          "Moverse",
+          "Flechas o A/D"
+        ],
+        [
+          "Sonido",
+          "M"
+        ],
+        [
+          "Móvil",
+          "Tocar y arrastrar"
+        ]
+      ],
+      "comoJugar": "Esquiva el tráfico el mayor tiempo posible."
+    },
+    {
+      "id": "breach-2044",
+      "titulo": "BREACH // 2044",
+      "url": "breach-2044.html",
+      "arcade": true,
+      "alta": "2026-08-28",
+      "actualizado": "2026-08-28",
+      "resumen": "Puzzle de intrusión cyberpunk contra el reloj.",
+      "descripcion": "Recorre la matriz alternando fila y columna, llena el búfer y sube los démones antes de que el ICE te expulse. Puro nervio y cálculo.",
+      "generos": [
+        "puzzle",
+        "arcade"
+      ],
+      "modos": [
+        "un-jugador"
+      ],
+      "etiquetas": [
+        "arcade"
+      ],
+      "palabras": [
+        "puzzle",
+        "hacker",
+        "cyberpunk",
+        "matriz",
+        "logica",
+        "lógica",
+        "reloj"
+      ],
+      "acento": {
+        "a": "#05070D",
+        "b": "#00F0FF",
+        "c": "#FF2E97"
+      },
+      "portada": "img/arcade-breach.webp",
+      "capturas": [
+        {
+          "img": "img/arcade-breach-1.webp",
+          "alt": "Breach // 2044: matriz de códigos hexadecimales con la casilla seleccionada iluminada en cian, el búfer con dos códigos y la lista de demonios a completar",
+          "titulo": "Matriz de código",
+          "texto": "Breach // 2044: matriz de códigos hexadecimales con la casilla seleccionada iluminada en cian, el búfer con dos códigos y la lista de demonios a completar"
+        },
+        {
+          "img": "img/arcade-breach-2.webp",
+          "alt": "Breach // 2044 a media intrusión: cuatro códigos en el búfer y los demonios ICEPICK y TURRET_HIJACK parcialmente completados",
+          "titulo": "Intrusión en curso",
+          "texto": "Breach // 2044 a media intrusión: cuatro códigos en el búfer y los demonios ICEPICK y TURRET_HIJACK parcialmente completados"
+        }
+      ],
+      "compat": {
+        "tactil": null,
+        "teclado": true,
+        "mando": false,
+        "horizontal": false,
+        "comprobado": "Ratón o teclado; táctil por comprobar"
+      },
+      "guardado": {
+        "tipo": "record",
+        "claves": [
+          "pox-breach-best"
+        ],
+        "nota": "Guarda tu récord."
+      },
+      "controles": [
+        [
+          "Elegir celda",
+          "Ratón o flechas"
+        ],
+        [
+          "Confirmar",
+          "Enter"
+        ]
+      ],
+      "comoJugar": "Elige celdas alternando fila y columna para formar las secuencias de los démones dentro del búfer."
+    },
+    {
+      "id": "neon-runner",
+      "titulo": "NEON RUNNER",
+      "url": "neon-runner.html",
+      "arcade": true,
+      "alta": "2026-08-28",
+      "actualizado": "2026-08-28",
+      "resumen": "Un botón para invertir la gravedad.",
+      "descripcion": "Un botón, dos suelos. Invierte la gravedad para esquivar la ciudad que viene a por ti. Cuanto más lejos llegas, menos margen te queda.",
+      "generos": [
+        "arcade",
+        "runner"
+      ],
+      "modos": [
+        "un-jugador"
+      ],
+      "etiquetas": [
+        "arcade"
+      ],
+      "palabras": [
+        "runner",
+        "correr",
+        "gravedad",
+        "un boton",
+        "un botón",
+        "neon",
+        "neón",
+        "cyberpunk"
+      ],
+      "acento": {
+        "a": "#0A0F1E",
+        "b": "#FF4FB0",
+        "c": "#33D6FF"
+      },
+      "portada": "img/arcade-neon-runner.webp",
+      "capturas": [
+        {
+          "img": "img/arcade-neon-runner-1.webp",
+          "alt": "Neon Runner: el cubo cian corre por el suelo de neón de una ciudad violeta hacia un obstáculo, con los bloques magenta colgando del techo",
+          "titulo": "Carrera por el suelo",
+          "texto": "Neon Runner: el cubo cian corre por el suelo de neón de una ciudad violeta hacia un obstáculo, con los bloques magenta colgando del techo"
+        },
+        {
+          "img": "img/arcade-neon-runner-2.webp",
+          "alt": "Neon Runner con la gravedad invertida: el cubo, ahora magenta, flota hacia el techo entre la silueta de rascacielos de neón",
+          "titulo": "Gravedad invertida",
+          "texto": "Neon Runner con la gravedad invertida: el cubo, ahora magenta, flota hacia el techo entre la silueta de rascacielos de neón"
+        }
+      ],
+      "compat": {
+        "tactil": true,
+        "teclado": true,
+        "mando": false,
+        "horizontal": false,
+        "comprobado": "README: espacio, clic o toque"
+      },
+      "guardado": {
+        "tipo": "record",
+        "claves": [
+          "pox-runner-best"
+        ],
+        "nota": "Guarda tu récord."
+      },
+      "controles": [
+        [
+          "Invertir gravedad",
+          "Espacio, clic o toque"
+        ]
+      ],
+      "comoJugar": "Cambia de suelo para esquivar los obstáculos el mayor tiempo posible."
+    },
+    {
+      "id": "daemon",
+      "titulo": "DAEMON",
+      "url": "daemon.html",
+      "arcade": true,
+      "alta": "2026-08-28",
+      "actualizado": "2026-08-28",
+      "resumen": "Una nave contra oleadas de procesos.",
+      "descripcion": "Oleadas de procesos hostiles contra una sola nave. Vectores neón, esquiva constante y un búfer de integridad que no perdona.",
+      "generos": [
+        "shooter",
+        "arcade"
+      ],
+      "modos": [
+        "un-jugador"
+      ],
+      "etiquetas": [
+        "arcade"
+      ],
+      "palabras": [
+        "disparos",
+        "shooter",
+        "nave",
+        "oleadas",
+        "espacio",
+        "neon",
+        "neón",
+        "vectores"
+      ],
+      "acento": {
+        "a": "#06060F",
+        "b": "#5BE37A",
+        "c": "#FF4FB0"
+      },
+      "portada": "img/arcade-daemon.webp",
+      "capturas": [
+        {
+          "img": "img/arcade-daemon-1.webp",
+          "alt": "Daemon, oleada 2: la nave verde dispara ráfagas de láser contra varios enemigos triangulares cian sobre una cuadrícula oscura",
+          "titulo": "Oleada 2",
+          "texto": "Daemon, oleada 2: la nave verde dispara ráfagas de láser contra varios enemigos triangulares cian sobre una cuadrícula oscura"
+        },
+        {
+          "img": "img/arcade-daemon-2.webp",
+          "alt": "Daemon: un enemigo estalla en partículas cian con un «+10» mientras la nave verde sigue disparando hacia abajo",
+          "titulo": "Enemigo destruido",
+          "texto": "Daemon: un enemigo estalla en partículas cian con un «+10» mientras la nave verde sigue disparando hacia abajo"
+        }
+      ],
+      "compat": {
+        "tactil": true,
+        "teclado": true,
+        "mando": false,
+        "horizontal": false,
+        "comprobado": "README: en móvil arrastrar para moverse; dispara solo"
+      },
+      "guardado": {
+        "tipo": "record",
+        "claves": [
+          "pox-daemon-best"
+        ],
+        "nota": "Guarda tu récord."
+      },
+      "controles": [
+        [
+          "Moverse",
+          "WASD o flechas"
+        ],
+        [
+          "Apuntar / disparar",
+          "Ratón / clic"
+        ],
+        [
+          "Móvil",
+          "Arrastrar para moverse; dispara solo"
+        ]
+      ],
+      "comoJugar": "Sobrevive a las oleadas tanto como puedas."
+    },
+    {
+      "id": "furious-cars",
+      "titulo": "Furious Cars 1",
+      "url": "furious-cars.html",
+      "arcade": true,
+      "alta": "2026-05-10",
+      "actualizado": "2026-06-05",
+      "resumen": "Tráfico infinito, tres vidas y un coche azul.",
+      "descripcion": "Tráfico infinito, tres vidas, un coche azul. Cuanto más lejos llegas, más rápido va todo. Sin tutoriales, sin menús: pulsa y corre.",
+      "generos": [
+        "carreras",
+        "arcade"
+      ],
+      "modos": [
+        "un-jugador"
+      ],
+      "etiquetas": [
+        "arcade"
+      ],
+      "palabras": [
+        "autos",
+        "coches",
+        "carreras",
+        "conducir",
+        "trafico",
+        "tráfico",
+        "endless",
+        "clasico",
+        "clásico"
+      ],
+      "acento": {
+        "a": "#0E2A1A",
+        "b": "#2F6BFF",
+        "c": "#FFD447"
+      },
+      "portada": "img/arcade-furious-cars.webp",
+      "capturas": [
+        {
+          "img": "img/arcade-furious-cars-1.webp",
+          "alt": "Furious Cars en modo carrera: el auto azul avanza a 375 km/h entre autos naranja, verde y rosado en una autopista vista desde arriba",
+          "titulo": "Modo carrera",
+          "texto": "Furious Cars en modo carrera: el auto azul avanza a 375 km/h entre autos naranja, verde y rosado en una autopista vista desde arriba"
+        },
+        {
+          "img": "img/arcade-furious-cars-2.webp",
+          "alt": "Furious Cars en modo libre: el auto azul derrapa por las calles de una ciudad con edificios y un cartel de casa en venta por 1200 dólares",
+          "titulo": "Modo libre",
+          "texto": "Furious Cars en modo libre: el auto azul derrapa por las calles de una ciudad con edificios y un cartel de casa en venta por 1200 dólares"
+        }
+      ],
+      "compat": {
+        "tactil": true,
+        "teclado": true,
+        "mando": false,
+        "horizontal": false,
+        "comprobado": "El código acepta toques"
+      },
+      "guardado": {
+        "tipo": "record",
+        "claves": [
+          "furiousCarsBest"
+        ],
+        "nota": "Guarda tu récord, el color del coche y tus ajustes."
+      },
+      "controles": [
+        [
+          "Moverse de lado",
+          "← → o A/D"
+        ],
+        [
+          "Acelerar / frenar",
+          "↑ ↓ o W/S"
+        ],
+        [
+          "Sonido",
+          "M"
+        ]
+      ],
+      "comoJugar": "Esquiva el tráfico y llega lo más lejos posible con tus tres vidas."
+    }
+  ]
+}

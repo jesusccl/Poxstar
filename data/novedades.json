@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "nota": "Fechas tomadas del historial de git del repositorio. Más recientes primero.",
+  "novedades": [
+    { "fecha": "2026-10-18", "categoria": "actualizacion", "titulo": "Battle Universe estrena el Desafío del día", "texto": "Un mapa nuevo cada día, el mismo para todos, con tu mejor tiempo guardado. Además, los mapas de la campaña ya son iguales en el celular y en el computador.", "juego": "battle-universe", "imagen": "img/bu-campana.webp", "enlace": "battle-universe.html" },
+    { "fecha": "2026-10-18", "categoria": "estreno", "titulo": "Nuevo juego: Battle Universe", "texto": "Estrategia espacial en tiempo real con campaña de doce sectores, batallas rápidas contra hasta cuatro imperios, nebulosas y agujeros negros.", "juego": "battle-universe", "imagen": "img/bu-batalla.webp", "enlace": "battle-universe.html" },
+    { "fecha": "2026-10-12", "categoria": "estudio", "titulo": "Portada renovada y canal de YouTube integrado", "texto": "Una portada más ligera con la identidad de siempre y los últimos vídeos de AugustoCLive, que se actualizan solos.", "juego": null, "imagen": null, "enlace": "#canal" },
+    { "fecha": "2026-10-09", "categoria": "actualizacion", "titulo": "Pichanga con aire de FIFA de los 90", "texto": "Cámara de transmisión, arcos con red, banderines, radar de jugadores y futbolistas en pixel art de 16 bits.", "juego": "pichanga", "imagen": "img/pichanga-portada.webp", "enlace": "pichanga.html" },
+    { "fecha": "2026-10-08", "categoria": "estreno", "titulo": "Estreno: Pichanga, fútbol online 2D", "texto": "Salas privadas con código, partida rápida y de uno contra uno a cuatro contra cuatro, con bots que completan los equipos.", "juego": "pichanga", "imagen": "img/pichanga-portada.webp", "enlace": "pichanga.html" },
+    { "fecha": "2026-10-04", "categoria": "estreno", "titulo": "Estreno: Polemon", "texto": "Un RPG de criaturas al estilo de los clásicos de Game Boy, con 121 especies, ocho gimnasios y la Liga.", "juego": "polemon", "imagen": "img/polemon-portada.webp", "enlace": "polemon.html" },
+    { "fecha": "2026-10-02", "categoria": "estreno", "titulo": "Estreno: Furious Cars 2", "texto": "La secuela en 3D: seis coches, dos circuitos chilenos y un modo libre para bajarse del auto.", "juego": "furious-cars-2", "imagen": "img/fc2-peloton.webp", "enlace": "furious-cars-2.html" },
+    { "fecha": "2026-09-22", "categoria": "estreno", "titulo": "Estreno: Putup", "texto": "Simulador de creador en una casa 3D, con seis juegos dentro del ordenador.", "juego": "putup", "imagen": "img/putup-casa.webp", "enlace": "putup.html" },
+    { "fecha": "2026-09-11", "categoria": "estreno", "titulo": "República de Lemuy llega a PoxStar", "texto": "MMO de acción y conquista en la isla de Lemuy, en Chiloé, con criaturas de la mitología chilota.", "juego": "republica-de-lemuy", "imagen": "img/lemuy-chulchuy.webp", "enlace": "https://dell.taila1b256.ts.net/" },
+    { "fecha": "2026-08-28", "categoria": "estreno", "titulo": "Tres arcades nuevos: BREACH, NEON RUNNER y DAEMON", "texto": "Un puzzle de intrusión, un runner de gravedad invertida y un shooter de oleadas.", "juego": null, "imagen": "img/arcade-breach.webp", "enlace": "#arcade" }
+  ]
+}

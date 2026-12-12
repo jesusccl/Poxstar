@@ -714,7 +714,7 @@ function llegar(Pa, f) {
     Pa.ondas.push({ x: p.x, y: p.y, r: p.r, max: p.r + 70, c: FACCIONES[f.dueno].color, v: 1 });
     chispas(Pa, p.x, p.y, FACCIONES[f.dueno].color, 26, 120);
     if (juego) {
-      if (f.dueno === 1) { Pa.stats.conquistados++; Sonido.conquista(); }
+      if (f.dueno === 1) { Pa.stats.conquistados++; Sonido.conquista(); if (window.PoxStar) try { PoxStar.events.emit('planet_conquered', { gameId: 'battle-universe' }); } catch (e) {} }
       else if (antes === 1) { Sonido.perdida(); }
       else if (choque > 2) Sonido.choque();
     }
@@ -1784,5 +1784,6 @@ if (/debug/.test(location.hash)) {
 }
 })();
 </script>
+<script src="js/poxstar-core.js" data-juego="battle-universe" defer></script>
 </body>
 </html>
