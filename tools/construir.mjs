@@ -30,7 +30,7 @@ const NUMEROS = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const fecha = iso => { const [a, m, d] = iso.split('-').map(Number); return `${d} de ${MESES[m - 1]} de ${a}`; };
 
-export const GENEROS = { deportes: 'Deportes', futbol: 'Fútbol', estrategia: 'Estrategia', espacio: 'Espacio', rpg: 'RPG', aventura: 'Aventura', carreras: 'Carreras', '3d': '3D', mmo: 'MMO', accion: 'Acción', simulacion: 'Simulación', arcade: 'Arcade', cartas: 'Cartas', puzzle: 'Puzzle', runner: 'Runner', shooter: 'Shooter' };
+export const GENEROS = { deportes: 'Deportes', futbol: 'Fútbol', estrategia: 'Estrategia', espacio: 'Espacio', rpg: 'RPG', aventura: 'Aventura', carreras: 'Carreras', '3d': '3D', mmo: 'MMO', accion: 'Acción', simulacion: 'Simulación', arcade: 'Arcade', cartas: 'Cartas', puzzle: 'Puzzle', runner: 'Runner', shooter: 'Shooter', terror: 'Terror', misterio: 'Misterio' };
 export const MODOS = { online: 'Online', local: 'Local', 'un-jugador': 'Un jugador' };
 export const ETIQUETAS = { estreno: 'Gran estreno', nuevo: 'Nuevo', actualizado: 'Actualizado', multijugador: 'Multijugador', arcade: 'Arcade', destacado: 'Destacado', 'en-desarrollo': 'En desarrollo' };
 const generos = j => j.generos.map(g => GENEROS[g] || g).join(' · ');

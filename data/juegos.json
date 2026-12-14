@@ -1,6 +1,7 @@
 {
   "version": 1,
   "destacados": [
+    "el-caleuche",
     "pichanga",
     "battle-universe",
     "polemon",
@@ -9,6 +10,178 @@
     "putup"
   ],
   "juegos": [
+    {
+      "id": "el-caleuche",
+      "titulo": "El Caleuche",
+      "subtitulo": "La música de los desaparecidos",
+      "url": "caleuche.html",
+      "alta": "2026-12-13",
+      "actualizado": "2026-12-13",
+      "resumen": "Una noche de tormenta en Chiloé. Un pueblo vacío. Una embarcación que no debería existir. Descubre qué ocurrió con tu hermano antes del amanecer.",
+      "descripcion": "Terror psicológico en primera persona, en Chiloé, en el invierno de 1998. Matías vuelve a la casa familiar después de que su hermano Tomás desaparece y encuentra el pueblo vacío, la luz cortada y una radio que capta una música que nadie debería oír. Recorre la casa, el pueblo, la iglesia y su cementerio, el bosque, los palafitos y el muelle; resuelve puzles con pistas que se van soltando de a poco, esquiva a lo que patrulla las calles y sube a bordo del barco de la fiesta eterna. Seis capítulos, entre 30 y 45 minutos, cuatro finales y una escena después de los créditos. Con subtítulos, modo de terror reducido y opción para reducir destellos.",
+      "generos": [
+        "terror",
+        "misterio",
+        "aventura",
+        "3d"
+      ],
+      "modos": [
+        "un-jugador"
+      ],
+      "etiquetas": [
+        "estreno",
+        "destacado"
+      ],
+      "palabras": [
+        "terror",
+        "miedo",
+        "horror",
+        "misterio",
+        "chiloe",
+        "caleuche",
+        "barco fantasma",
+        "1998",
+        "primera persona",
+        "linterna",
+        "radio",
+        "puzles",
+        "mitologia chilota",
+        "finales"
+      ],
+      "acento": {
+        "a": "#0B1014",
+        "b": "#D7A54A",
+        "c": "#E0563D"
+      },
+      "portada": "img/card-caleuche.webp",
+      "hero": "img/caleuche-portada.webp",
+      "capturas": [
+        {
+          "img": "img/caleuche-menu.webp",
+          "alt": "Menú de El Caleuche: el título a la izquierda y, detrás, un muelle bajo la lluvia con una ampolleta colgando y un barco iluminado en la niebla.",
+          "titulo": "El muelle",
+          "texto": "Si escuchas la música, ya es demasiado tarde."
+        },
+        {
+          "img": "img/caleuche-casa.webp",
+          "alt": "Pasillo de la casa familiar con papel mural de flores, iluminado por la linterna, y una puerta de madera entreabierta al fondo.",
+          "titulo": "La casa",
+          "texto": "Todo empieza en tu antigua casa, con una carta de Tomás sobre la cama."
+        },
+        {
+          "img": "img/caleuche-ventana.webp",
+          "alt": "Dormitorio con papel mural de flores, un televisor viejo y una ventana que da a la noche, iluminada por la linterna.",
+          "titulo": "Corte de luz",
+          "texto": "Cuando se va la luz, la linterna y sus pilas son lo único que tienes."
+        },
+        {
+          "img": "img/caleuche-pueblo.webp",
+          "alt": "Calle del pueblo de noche bajo la lluvia: casas de madera a oscuras y una sola ventana encendida.",
+          "titulo": "El pueblo vacío",
+          "texto": "No queda nadie, pero alguien sigue encendiendo luces."
+        },
+        {
+          "img": "img/caleuche-iglesia.webp",
+          "alt": "Nave de una iglesia de madera chilota con bancas, vitrales de colores y un altar rojo con una cruz dorada.",
+          "titulo": "La iglesia",
+          "texto": "Campanas, velas y un pasadizo que no aparece en ningún plano."
+        },
+        {
+          "img": "img/caleuche-cementerio.webp",
+          "alt": "Cementerio de noche bajo la lluvia, con casitas de madera sobre las tumbas, cruces blancas y un ciprés.",
+          "titulo": "El cementerio",
+          "texto": "Algo patrulla entre las tumbas. Muévete agachado y apaga la linterna."
+        },
+        {
+          "img": "img/caleuche-bosque.webp",
+          "alt": "Bosque oscuro y lluvioso con una figura pálida de pie entre los troncos.",
+          "titulo": "El bosque",
+          "texto": "Una mujer espera entre los árboles. Sigue la luz correcta."
+        },
+        {
+          "img": "img/caleuche-muelle.webp",
+          "alt": "Muelle de madera en la noche con un farol, y las ventanas iluminadas de un barco que se acerca en la niebla.",
+          "titulo": "La llegada",
+          "texto": "Un barco de luces que no debería existir atraca en el muelle."
+        },
+        {
+          "img": "img/caleuche-capitan.webp",
+          "alt": "Camarote del barco a oscuras con la palabra CAPITÁN sobre la puerta y una figura alta detrás de una mesa, iluminada por un farol.",
+          "titulo": "El Capitán",
+          "texto": "Al final de todo, una decisión. Hay cuatro finales."
+        }
+      ],
+      "compat": {
+        "tactil": true,
+        "teclado": true,
+        "mando": true,
+        "horizontal": true,
+        "comprobado": "Probado en Chromium con ratón y teclado (1440×810 y 960×540), con toques emulados en 844×390 y con un mando simulado"
+      },
+      "guardado": {
+        "tipo": "progreso",
+        "claves": [
+          "caleuche_v1",
+          "caleuche_ajustes_v1"
+        ],
+        "nota": "Tres ranuras de partida con puntos de control, capítulos alcanzados, finales, documentos y logros."
+      },
+      "controles": [
+        [
+          "Moverse",
+          "WASD o flechas"
+        ],
+        [
+          "Mirar",
+          "Ratón"
+        ],
+        [
+          "Correr",
+          "Shift"
+        ],
+        [
+          "Agacharse",
+          "Ctrl o C"
+        ],
+        [
+          "Inclinarse",
+          "Q / X"
+        ],
+        [
+          "Usar",
+          "E"
+        ],
+        [
+          "Linterna",
+          "F (B: modo ahorro)"
+        ],
+        [
+          "Inventario",
+          "Tab o I"
+        ],
+        [
+          "Diario",
+          "J"
+        ],
+        [
+          "Radio",
+          "R"
+        ],
+        [
+          "Pausa",
+          "Esc o P"
+        ],
+        [
+          "Celular",
+          "Joystick a la izquierda, desliza para mirar y botones en pantalla"
+        ],
+        [
+          "Mando",
+          "Sticks; A usa, X linterna, Y inventario, LB radio, B agacharse, RB correr, gatillos para inclinarse"
+        ]
+      ],
+      "comoJugar": "Explora en primera persona, examina todo lo que brille cuando lo mires y apunta las pistas en el diario. Si algo te persigue, escóndete en un armario o bajo una cama. El juego guarda en cada objetivo cumplido y puedes elegir entre tres ranuras."
+    },
     {
       "id": "pichanga",
       "titulo": "Pichanga",

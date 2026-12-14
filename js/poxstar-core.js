@@ -22,7 +22,7 @@
   var VERSION = 1;
 
   /* catalogo:inicio — lo escribe tools/construir.mjs desde data/juegos.json; no editar a mano */
-  var CATALOGO = [{"id":"pichanga","titulo":"Pichanga","arcade":false,"externo":false,"url":"pichanga.html"},{"id":"battle-universe","titulo":"Battle Universe","arcade":false,"externo":false,"url":"battle-universe.html"},{"id":"polemon","titulo":"Polemon","arcade":false,"externo":false,"url":"polemon.html"},{"id":"furious-cars-2","titulo":"Furious Cars 2","arcade":false,"externo":false,"url":"furious-cars-2.html"},{"id":"republica-de-lemuy","titulo":"República de Lemuy","arcade":false,"externo":true,"url":"https://dell.taila1b256.ts.net/"},{"id":"putup","titulo":"Putup","arcade":false,"externo":false,"url":"putup.html"},{"id":"carrera-loca","titulo":"Carrera Loca","arcade":true,"externo":false,"url":"carrera-loca.html"},{"id":"breach-2044","titulo":"BREACH // 2044","arcade":true,"externo":false,"url":"breach-2044.html"},{"id":"neon-runner","titulo":"NEON RUNNER","arcade":true,"externo":false,"url":"neon-runner.html"},{"id":"daemon","titulo":"DAEMON","arcade":true,"externo":false,"url":"daemon.html"},{"id":"furious-cars","titulo":"Furious Cars 1","arcade":true,"externo":false,"url":"furious-cars.html"}];
+  var CATALOGO = [{"id":"el-caleuche","titulo":"El Caleuche","arcade":false,"externo":false,"url":"caleuche.html"},{"id":"pichanga","titulo":"Pichanga","arcade":false,"externo":false,"url":"pichanga.html"},{"id":"battle-universe","titulo":"Battle Universe","arcade":false,"externo":false,"url":"battle-universe.html"},{"id":"polemon","titulo":"Polemon","arcade":false,"externo":false,"url":"polemon.html"},{"id":"furious-cars-2","titulo":"Furious Cars 2","arcade":false,"externo":false,"url":"furious-cars-2.html"},{"id":"republica-de-lemuy","titulo":"República de Lemuy","arcade":false,"externo":true,"url":"https://dell.taila1b256.ts.net/"},{"id":"putup","titulo":"Putup","arcade":false,"externo":false,"url":"putup.html"},{"id":"carrera-loca","titulo":"Carrera Loca","arcade":true,"externo":false,"url":"carrera-loca.html"},{"id":"breach-2044","titulo":"BREACH // 2044","arcade":true,"externo":false,"url":"breach-2044.html"},{"id":"neon-runner","titulo":"NEON RUNNER","arcade":true,"externo":false,"url":"neon-runner.html"},{"id":"daemon","titulo":"DAEMON","arcade":true,"externo":false,"url":"daemon.html"},{"id":"furious-cars","titulo":"Furious Cars 1","arcade":true,"externo":false,"url":"furious-cars.html"}];
   /* catalogo:fin */
 
   /* ── almacenamiento seguro ─────────────────────────────────────── */
@@ -146,6 +146,11 @@
       var des = leerJSON('bu_desafio_v1');
       return { guardado: est.some(Boolean), sectores: est.filter(Boolean).length, estrellas: est.reduce(function (a, b) { return a + (b | 0); }, 0), tresEstrellas: est.some(function (x) { return x >= 3; }), desafios: des ? Object.keys(des).length : 0 };
     },
+    'el-caleuche': function () {
+      var s = leerJSON('caleuche_v1'), g = s && s.global && typeof s.global === 'object' ? s.global : {};
+      var r = s && Array.isArray(s.ranuras) ? s.ranuras.filter(Boolean) : [];
+      return { guardado: r.length > 0, capitulo: g.capitulos | 0, finales: g.finales ? Object.keys(g.finales).length : 0, logros: g.logros && typeof g.logros === 'object' ? g.logros : {} };
+    },
     'polemon': function () {
       var s = leerJSON('polemon_save_v1') || leerJSON('bolsimon_save_v1');
       if (!s || typeof s !== 'object') return { guardado: false, capturas: 0, medallas: 0 };
@@ -169,7 +174,7 @@
   function datosDeJuego(id) { try { return lectores[id] ? lectores[id]() : {}; } catch (e) { return {}; } }
 
   /* ── logros ────────────────────────────────────────────────────── */
-  // cat: exploracion, participacion, arcade, deportes, estrategia, aventuras, carreras, especiales
+  // cat: exploracion, participacion, arcade, deportes, estrategia, aventuras, carreras, especiales, terror
   function jugados() { return Object.keys(estado.juegos).filter(function (id) { return porId(id) && estado.juegos[id].sesiones > 0; }); }
   var LOGROS = [
     { id: 'primera-partida', cat: 'exploracion', titulo: 'Primera partida', texto: 'Abrir un juego de PoxStar por primera vez.', cumple: function () { return jugados().length >= 1; } },
@@ -192,6 +197,18 @@
     { id: 'putup-video', juego: 'putup', cat: 'especiales', titulo: 'Primer vídeo publicado', texto: 'Publicar un vídeo en Putup.', cumple: function () { return datosDeJuego('putup').videos >= 1; } },
     { id: 'fc2-meta', juego: 'furious-cars-2', cat: 'carreras', titulo: 'Bandera a cuadros', texto: 'Terminar una carrera en Furious Cars 2.', cumple: function () { return !!datosDeJuego('furious-cars-2').guardado; } },
     { id: 'lemuy-viaje', juego: 'republica-de-lemuy', cat: 'aventuras', titulo: 'Rumbo a Lemuy', texto: 'Entrar a República de Lemuy desde PoxStar.', cumple: function () { return ((estado.juegos['republica-de-lemuy'] || {}).sesiones || 0) > 0; } },
+    { id: 'caleuche-la-carta', juego: 'el-caleuche', cat: 'terror', titulo: 'La carta', texto: 'Leer la carta de Tomás en El Caleuche.', cumple: function () { return !!(datosDeJuego('el-caleuche').logros || {})['la-carta']; } },
+    { id: 'caleuche-pueblo-fantasma', juego: 'el-caleuche', cat: 'terror', titulo: 'Pueblo fantasma', texto: 'Revisar las cuatro casas abiertas del pueblo en El Caleuche.', cumple: function () { return !!(datosDeJuego('el-caleuche').logros || {})['pueblo-fantasma']; } },
+    { id: 'caleuche-frecuencia-perdida', juego: 'el-caleuche', cat: 'terror', titulo: 'Frecuencia perdida', texto: 'Logro secreto de El Caleuche.', cumple: function () { return !!(datosDeJuego('el-caleuche').logros || {})['frecuencia-perdida']; } },
+    { id: 'caleuche-mala-hora', juego: 'el-caleuche', cat: 'terror', titulo: 'Mala hora', texto: 'Logro secreto de El Caleuche.', cumple: function () { return !!(datosDeJuego('el-caleuche').logros || {})['mala-hora']; } },
+    { id: 'caleuche-invitado-especial', juego: 'el-caleuche', cat: 'terror', titulo: 'Invitado especial', texto: 'Aceptar la invitación y quedarse en la fiesta de El Caleuche.', cumple: function () { return !!(datosDeJuego('el-caleuche').logros || {})['invitado-especial']; } },
+    { id: 'caleuche-coleccionista', juego: 'el-caleuche', cat: 'terror', titulo: 'Archivo completo', texto: 'Reunir todos los documentos esenciales en una partida de El Caleuche.', cumple: function () { return !!(datosDeJuego('el-caleuche').logros || {})['coleccionista']; } },
+    { id: 'caleuche-sin-mirar-atras', juego: 'el-caleuche', cat: 'terror', titulo: 'Sin mirar atrás', texto: 'Cruzar el pasillo del Caleuche sin mirar atrás.', cumple: function () { return !!(datosDeJuego('el-caleuche').logros || {})['sin-mirar-atras']; } },
+    { id: 'caleuche-el-ultimo-pasajero', juego: 'el-caleuche', cat: 'terror', titulo: 'El último pasajero', texto: 'Tomar el lugar de tu hermano en El Caleuche.', cumple: function () { return !!(datosDeJuego('el-caleuche').logros || {})['el-ultimo-pasajero']; } },
+    { id: 'caleuche-amanece-en-chiloe', juego: 'el-caleuche', cat: 'terror', titulo: 'Amanece en Chiloé', texto: 'Logro secreto de El Caleuche.', cumple: function () { return !!(datosDeJuego('el-caleuche').logros || {})['amanece-en-chiloe']; } },
+    { id: 'caleuche-siete-anos-despues', juego: 'el-caleuche', cat: 'terror', titulo: 'Siete años después', texto: 'Volver a casa sin Tomás en El Caleuche.', cumple: function () { return !!(datosDeJuego('el-caleuche').logros || {})['siete-anos-despues']; } },
+    { id: 'caleuche-todas-las-historias', juego: 'el-caleuche', cat: 'terror', titulo: 'Todas las historias', texto: 'Descubrir los cuatro finales de El Caleuche.', cumple: function () { return !!(datosDeJuego('el-caleuche').logros || {})['todas-las-historias']; } },
+    { id: 'caleuche-hijo-de-la-isla', juego: 'el-caleuche', cat: 'terror', titulo: 'Hijo de la isla', texto: 'Terminar El Caleuche sin que nadie te atrape.', cumple: function () { return !!(datosDeJuego('el-caleuche').logros || {})['hijo-de-la-isla']; } },
   ];
   function tiempoTotal() { var t = 0; for (var id in estado.juegos) t += estado.juegos[id].segundos || 0; return t; }
   var evaluando = false;
@@ -250,7 +267,7 @@
   }
 
   /* ── insignias en pixel art: la estrella de PoxStar sobre el color de su categoría ── */
-  var COLOR_CAT = { exploracion: '#FF4A1C', participacion: '#FFB020', arcade: '#E0338F', deportes: '#2F9E44', estrategia: '#5B6CFF', aventuras: '#1F9E8F', carreras: '#D7261E', especiales: '#8B5CF6' };
+  var COLOR_CAT = { exploracion: '#FF4A1C', participacion: '#FFB020', arcade: '#E0338F', deportes: '#2F9E44', estrategia: '#5B6CFF', aventuras: '#1F9E8F', carreras: '#D7261E', especiales: '#8B5CF6', terror: '#9B2A22' };
   var ESTRELLA = ['.......#.......', '......###......', '......###......', '.....#####.....', '###############', '.#############.', '..###########..', '...#########...', '...#########...', '..#####.#####..', '..####...####..', '.###.......###.', '.##.........##.'];
   function insignia(l, tam, apagada) {
     var ns = 'http://www.w3.org/2000/svg';

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>El Caleuche — La música de los desaparecidos | PoxStar</title>
+<meta name="description" content="Una noche de tormenta en Chiloé. Un pueblo vacío. Una embarcación que no debería existir. Descubre qué ocurrió con tu hermano antes del amanecer. Terror psicológico en primera persona, gratis en el navegador.">
+<link rel="canonical" href="https://poxstar.com/caleuche.html">
+<meta name="theme-color" content="#07090a">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PoxStar">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://poxstar.com/caleuche.html">
+<meta property="og:title" content="El Caleuche — La música de los desaparecidos">
+<meta property="og:description" content="Si escuchas la música, ya es demasiado tarde. Terror psicológico en Chiloé, 1998. Gratis en PoxStar.">
+<meta property="og:image" content="https://poxstar.com/img/og/el-caleuche.jpg">
+<meta property="og:image:alt" content="El Caleuche: un muelle bajo la tormenta y un barco iluminado en la niebla">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="El Caleuche — La música de los desaparecidos">
+<meta name="twitter:description" content="Si escuchas la música, ya es demasiado tarde.">
+<meta name="twitter:image" content="https://poxstar.com/img/og/el-caleuche.jpg">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="caleuche/css/caleuche.css">
+<script type="importmap">{"imports":{"three":"./caleuche/vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="caleuche/vendor/three.module.min.js">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"El Caleuche — La música de los desaparecidos","url":"https://poxstar.com/caleuche.html","inLanguage":"es","genre":["Terror","Misterio","Aventura"],"playMode":"SinglePlayer","gamePlatform":["Navegador web","PC","Celular","Tablet"],"applicationCategory":"Game","operatingSystem":"Cualquiera con navegador moderno","author":{"@type":"Organization","name":"PoxStar","url":"https://poxstar.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CLP"},"description":"Una noche de tormenta en Chiloé. Un pueblo vacío. Una embarcación que no debería existir. Descubre qué ocurrió con tu hermano antes del amanecer."}</script>
+</head>
+<body>
+<div id="raiz" class="cargando">
+  <canvas id="lienzo" aria-label="Vista del juego"></canvas>
+  <div id="velo" aria-hidden="true"></div>
+
+  <section id="carga" class="capa visible" aria-live="polite">
+    <div class="carga-titulo">EL CALEUCHE</div>
+    <div class="carga-barra"><i id="carga-progreso"></i></div>
+    <p id="carga-texto">Preparando la isla…</p>
+  </section>
+
+  <section id="aviso" class="capa" role="dialog" aria-modal="true" aria-labelledby="aviso-t">
+    <div class="tarjeta aviso">
+      <h2 id="aviso-t">Antes de entrar</h2>
+      <p>Este juego contiene <b>terror psicológico</b>, <b>sonidos fuertes repentinos</b> y <b>luces intermitentes</b> (relámpagos y parpadeos).</p>
+      <p>Se juega mejor con audífonos, de noche y en silencio. Puedes reducir los destellos y el terror en cualquier momento desde Configuración.</p>
+      <label class="op"><input type="checkbox" id="aviso-destellos"> Reducir destellos y parpadeos</label>
+      <label class="op"><input type="checkbox" id="aviso-terror"> Modo terror reducido (menos sustos y persecuciones)</label>
+      <button class="btn principal" id="aviso-ok" type="button">Entendido</button>
+    </div>
+  </section>
+
+  <section id="menu" class="capa" aria-labelledby="menu-t">
+    <div class="menu-col">
+      <h1 id="menu-t" class="titulo">EL CALEUCHE</h1>
+      <p class="subtitulo">La música de los desaparecidos</p>
+      <p class="frase">«Si escuchas la música, ya es demasiado tarde.»</p>
+      <nav class="menu-lista" id="menu-lista">
+        <button type="button" data-m="nueva">Nueva partida</button>
+        <button type="button" data-m="continuar" id="m-continuar">Continuar</button>
+        <button type="button" data-m="capitulos">Seleccionar capítulo</button>
+        <button type="button" data-m="coleccion">Coleccionables</button>
+        <button type="button" data-m="finales">Finales descubiertos</button>
+        <button type="button" data-m="config">Configuración</button>
+        <button type="button" data-m="creditos">Créditos</button>
+        <a href="index.html" data-m="volver">Volver a PoxStar</a>
+      </nav>
+    </div>
+    <p class="menu-pie">PoxStar · AugustoCLive · Chiloé, invierno de 1998</p>
+  </section>
+
+  <section id="panel" class="capa" role="dialog" aria-modal="true" aria-labelledby="panel-t">
+    <div class="tarjeta ancha">
+      <header><h2 id="panel-t"></h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button></header>
+      <div id="panel-c" class="panel-c"></div>
+    </div>
+  </section>
+
+  <div id="hud" class="oculto">
+    <div id="mira"></div>
+    <div id="accion"><kbd id="accion-k">E</kbd><span id="accion-t"></span></div>
+    <div id="objetivo"><small id="objetivo-c"></small><span id="objetivo-t"></span></div>
+    <div id="bateria" title="Linterna"><i></i></div>
+    <div id="mensajes" aria-live="polite"></div>
+    <div id="subs" aria-live="polite"></div>
+    <div id="cap-titulo"><small></small><b></b><span></span></div>
+    <div id="guardando">guardando…</div>
+    <div id="logro"></div>
+  </div>
+
+  <section id="inv" class="capa" role="dialog" aria-modal="true" aria-label="Inventario">
+    <div class="tarjeta ancha inv">
+      <header><h2>Inventario</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button></header>
+      <div class="inv-cuerpo">
+        <ul id="inv-lista"></ul>
+        <div class="inv-ver"><canvas id="inv-3d" width="320" height="320"></canvas><h3 id="inv-nombre"></h3><p id="inv-desc"></p><div id="inv-acc"></div><small class="ayuda">Arrastra para girar el objeto.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="diario" class="capa" role="dialog" aria-modal="true" aria-label="Diario">
+    <div class="tarjeta ancha papel">
+      <header><h2>Diario de Matías</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button></header>
+      <nav class="pestanas"><button type="button" data-p="objetivos" class="activa">Objetivos</button><button type="button" data-p="documentos">Documentos</button><button type="button" data-p="notas">Pistas</button></nav>
+      <div id="diario-c"></div>
+    </div>
+  </section>
+
+  <section id="doc" class="capa" role="dialog" aria-modal="true" aria-labelledby="doc-t">
+    <div class="tarjeta papel doc"><header><h2 id="doc-t"></h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button></header><div id="doc-c"></div></div>
+  </section>
+
+  <section id="radio" class="capa" role="dialog" aria-modal="true" aria-label="Radio">
+    <div class="tarjeta radio">
+      <header><h2>Radiocasete de Tomás</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button></header>
+      <div class="dial"><div class="dial-escala" id="dial-escala"></div><div class="dial-aguja" id="dial-aguja"></div></div>
+      <div class="radio-lectura"><b id="radio-f">88.0</b> MHz <span id="radio-senal"></span></div>
+      <input type="range" id="radio-rango" min="760" max="1080" step="1" value="880" aria-label="Sintonía">
+      <div class="radio-btns"><button type="button" data-r="-10">«</button><button type="button" data-r="-1">‹</button><button type="button" data-r="1">›</button><button type="button" data-r="10">»</button><button type="button" id="radio-casete">Casete</button></div>
+      <p class="ayuda">Autoadhesivo en la carcasa: «FM 10_._». Gira la perilla con el ratón, las flechas o arrastrando.</p>
+    </div>
+  </section>
+
+  <section id="puzle" class="capa" role="dialog" aria-modal="true" aria-labelledby="puzle-t">
+    <div class="tarjeta ancha"><header><h2 id="puzle-t"></h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button></header><div id="puzle-c"></div><div class="puzle-pie"><button type="button" class="btn" id="puzle-pista">Pedir una pista</button><span id="puzle-msj"></span></div></div>
+  </section>
+
+  <section id="eleccion" class="capa" role="dialog" aria-modal="true" aria-labelledby="eleccion-t">
+    <div class="tarjeta"><h2 id="eleccion-t"></h2><div id="eleccion-c" class="eleccion-c"></div></div>
+  </section>
+
+  <section id="pausa" class="capa" role="dialog" aria-modal="true" aria-label="Pausa">
+    <div class="tarjeta pausa">
+      <h2>Pausa</h2><p id="pausa-info"></p>
+      <button type="button" class="btn principal" data-pa="seguir">Seguir</button>
+      <button type="button" class="btn" data-pa="diario">Diario</button>
+      <button type="button" class="btn" data-pa="config">Configuración</button>
+      <button type="button" class="btn" data-pa="guardar">Guardar ahora</button>
+      <button type="button" class="btn" data-pa="punto">Volver al último punto de control</button>
+      <button type="button" class="btn" data-pa="menu">Salir al menú</button>
+    </div>
+  </section>
+
+  <section id="final" class="capa" role="dialog" aria-modal="true" aria-labelledby="final-t">
+    <div class="tarjeta ancha final">
+      <small id="final-n"></small><h2 id="final-t"></h2><p id="final-r"></p>
+      <div class="final-stats" id="final-stats"></div>
+      <canvas id="tarjeta" width="1200" height="630" aria-label="Tarjeta para compartir"></canvas>
+      <label class="op"><input type="checkbox" id="final-spoiler" checked> Ocultar el nombre del final (sin spoilers)</label>
+      <div class="final-btns"><button type="button" class="btn principal" id="final-compartir">Compartir</button><button type="button" class="btn" id="final-descargar">Descargar imagen</button><button type="button" class="btn" id="final-menu">Volver al menú</button></div>
+    </div>
+  </section>
+
+  <div id="tactil" class="oculto" aria-hidden="true">
+    <div id="tc-mirar"></div>
+    <div id="tc-joy"><div id="tc-palo"></div></div>
+    <button type="button" class="tc b-usar" data-tc="interactuar">Usar</button>
+    <button type="button" class="tc b-luz" data-tc="linterna">Luz</button>
+    <button type="button" class="tc b-correr" data-tc="correr">Correr</button>
+    <button type="button" class="tc b-agachar" data-tc="agachar">Agachar</button>
+    <div class="tc-arriba"><button type="button" class="tc chico" data-tc="inventario">Inventario</button><button type="button" class="tc chico" data-tc="diario">Diario</button><button type="button" class="tc chico" data-tc="radio">Radio</button><button type="button" class="tc chico" data-tc="pausa">II</button></div>
+  </div>
+  <div id="girar" aria-hidden="true"><div>Gira el teléfono<br><small>El Caleuche se juega en horizontal.</small></div></div>
+  <noscript><p class="sinjs">El Caleuche necesita JavaScript y WebGL. <a href="index.html">Volver a PoxStar</a></p></noscript>
+</div>
+<script type="module" src="caleuche/js/main.js"></script>
+<script src="js/poxstar-core.js" data-juego="el-caleuche" defer></script>
+</body>
+</html>

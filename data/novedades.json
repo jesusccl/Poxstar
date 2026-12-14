@@ -2,6 +2,7 @@
   "version": 1,
   "nota": "Fechas tomadas del historial de git del repositorio. Más recientes primero.",
   "novedades": [
+    { "fecha": "2026-12-13", "categoria": "estreno", "titulo": "Nuevo juego: El Caleuche", "texto": "Terror psicológico en primera persona en Chiloé, 1998. Un pueblo vacío, una radio que capta música imposible y un barco que no debería existir. Seis capítulos y cuatro finales.", "juego": "el-caleuche", "imagen": "img/caleuche-muelle.webp", "enlace": "caleuche.html" },
     { "fecha": "2026-10-18", "categoria": "actualizacion", "titulo": "Battle Universe estrena el Desafío del día", "texto": "Un mapa nuevo cada día, el mismo para todos, con tu mejor tiempo guardado. Además, los mapas de la campaña ya son iguales en el celular y en el computador.", "juego": "battle-universe", "imagen": "img/bu-campana.webp", "enlace": "battle-universe.html" },
     { "fecha": "2026-10-18", "categoria": "estreno", "titulo": "Nuevo juego: Battle Universe", "texto": "Estrategia espacial en tiempo real con campaña de doce sectores, batallas rápidas contra hasta cuatro imperios, nebulosas y agujeros negros.", "juego": "battle-universe", "imagen": "img/bu-batalla.webp", "enlace": "battle-universe.html" },
     { "fecha": "2026-10-12", "categoria": "estudio", "titulo": "Portada renovada y canal de YouTube integrado", "texto": "Una portada más ligera con la identidad de siempre y los últimos vídeos de AugustoCLive, que se actualizan solos.", "juego": null, "imagen": null, "enlace": "#canal" },
