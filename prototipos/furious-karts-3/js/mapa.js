@@ -239,6 +239,29 @@ export function generarFarolas() {
   return out;
 }
 
+// Árboles en las aceras de la avenida y palmeras en el paseo de la costanera.
+// Lejos de los cruces, de las señales y de la curva de la Aduana (para leerla).
+export function generarArboles() {
+  const out = [];
+  const libreDeCruces = (x, z, propia) => CALLES.every(c => c.id === propia || c.m.every(m => Math.hypot(m.x - x, m.z - z) > c.ancho / 2 + 6))
+    && PLAZAS.every(p => x < p.x0 - 4 || x > p.x1 + 4 || z < p.z0 - 4 || z > p.z1 + 4)
+    && SENALES.every(s => Math.hypot(s.x - x, s.z - z) > 4);
+  const fila = (id, paso, lat, tipo, desde = 0) => {
+    const c = CALLE[id];
+    for (let i = desde; i < c.m.length; i += paso) {
+      const m = c.m[i];
+      if (c.m.slice(Math.max(0, i - 12), i + 12).some(k => k.k > 1 / 30)) continue; // curvas cerradas despejadas
+      const x = m.x - m.fz * lat, z = m.z + m.fx * lat;
+      if (libreDeCruces(x, z, id)) out.push({ x, z, tipo, r: 0.4 });
+    }
+  };
+  fila('avenida', 9, CALLE.avenida.ancho / 2 + 2.1, 'arbol', 4);
+  fila('avenida', 9, -(CALLE.avenida.ancho / 2 + 2.1), 'arbol', 8);
+  fila('costanera', 14, CALLE.costanera.ancho / 2 + 4.2, 'palmera', 47);
+  fila('faro', 10, CALLE.faro.ancho / 2 + 1.8, 'arbol', 6);
+  return out;
+}
+
 // ---------------------------------------------------------------- consultas
 // Calle o plaza más cercana: devuelve {calle, i, d, lat, borde} donde borde es
 // la distancia (negativa dentro) al borde de la calzada.

@@ -97,7 +97,7 @@ pueda aplicarlas igual.
 | `js/auto.js` | Física del kart (modelo de FC2 más subviraje y colisiones) | no |
 | `js/carrera.js` | Cuenta atrás, cronómetro y validación | no |
 | `js/piloto.js` | Piloto automático, solo para pruebas | no |
-| `js/escena.js` | Dibujo del barrio y del kart | sí |
+| `js/escena.js` | Dibujo del barrio y del kart: cielo, sol con sombras, fachadas, árboles, mar, marcas de frenada y humo | sí |
 | `js/camara.js` | Cámara de persecución que no atraviesa fachadas | sí |
 | `js/entrada.js` | Teclado, táctil y mando | no |
 | `js/hud.js` | Cronómetro, minimapa y resultados | no |

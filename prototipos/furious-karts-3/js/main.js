@@ -21,12 +21,17 @@ const tactil = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoin
 const renderer = new THREE.WebGLRenderer({ antialias: !tactil, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, tactil ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = tactil ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap; // en táctil, sombras más baratas
 $('juego').appendChild(renderer.domElement);
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.3, 900);
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
 
 const mundo = crearMundo();
-const { scene } = crearEscena(renderer, mundo);
+const esc = crearEscena(renderer, mundo, { calidad: tactil ? 'baja' : 'alta' });
+const { scene } = esc;
 const auto = new Auto(KART);
 const kart = crearKart(0xff5a1f); scene.add(kart);
 const kartF = crearKart(0x8cc8ff, true); kartF.visible = false; scene.add(kartF);
@@ -53,6 +58,7 @@ function correr() {
   app = 'juego';
   carrera.correr();
   colocarEnSalida();
+  esc.limpiar();
   fantasma = reg.fantasma ? new Fantasma(reg.fantasma) : null;
   finT = 0; resultadoVisto = false; piloto = null;
   hud.ocultarResultado(); hud.limpiarMensaje(); hud.aviso(null);
@@ -65,6 +71,7 @@ function explorar(enSitio = false) {
   app = 'juego';
   carrera.explorar();
   if (!enSitio) colocarEnSalida();
+  esc.limpiar();
   fantasma = null; finT = 0; resultadoVisto = false; piloto = null;
   hud.ocultarResultado(); hud.limpiarMensaje();
   mostrar('menu', false); mostrar('pausa', false);
@@ -164,7 +171,7 @@ function cuadro(ahora) {
   sincronizar(dt);
 }
 function sincronizar(dt) {
-  poseKart(kart, auto);
+  poseKart(kart, auto, dt);
   const s = carrera.s;
   let fp = null;
   if (fantasma && verFantasma && s.modo === 'carrera' && s.fase !== 'cuenta') {
@@ -176,6 +183,7 @@ function sincronizar(dt) {
   sonido.motor(auto.velocidad, auto.acelera, auto.deriva, app === 'juego');
   actualizarHud(dt);
   hud.minimapa(auto, fp);
+  esc.actualizar(dt, auto, camera);
   renderer.render(scene, camera);
 }
 setInterval(() => reg.guardarMapa(), 3000);

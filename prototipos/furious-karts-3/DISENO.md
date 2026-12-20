@@ -100,7 +100,13 @@ locales y fáciles de editar en `localStorage`: no son oficiales en ningún caso
   un teléfono real, sobre todo para medir el rendimiento y comprobar que los
   botones no tapan la calle.
 - **Rendimiento sin medir en hardware real.** En el contenedor de pruebas
-  Chromium dibuja por software, a pocos fps.
+  Chromium dibuja por software, a pocos fps. Con los gráficos nuevos (sombras
+  del sol, reflejos del cielo, fachadas en shader) ese render por software bajó
+  de unos 9 a unos 2 fps: el dibujo cuesta varias veces más que antes. En una
+  GPU real debería ir sobrado, pero no está medido. En pantallas táctiles se
+  usa calidad baja (sombras de 1024 px, sin suavizado de sombras ni
+  antialiasing); si un teléfono va lento, lo siguiente sería quitar las
+  sombras.
 - No probado en Safari ni Firefox. El mando solo está programado, nunca se
   probó con uno real. El sonido solo se comprobó en que no da errores; nadie lo
   ha escuchado.

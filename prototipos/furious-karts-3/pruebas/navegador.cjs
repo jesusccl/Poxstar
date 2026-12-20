@@ -91,7 +91,9 @@ const ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swif
   await p.waitForFunction(() => __fk3.estado().fase === 'carrera', null, { timeout: 20000 });
   const seg = (Date.now() - t0) / 1000, fps = (await p.evaluate(() => __fk3.renderer.info.render.frame) - f0) / seg;
   ok(true, `la cuenta atrás termina con el reloj real (${seg.toFixed(1)} s reales a ${fps.toFixed(0)} fps con render por software; por debajo de 10 fps el juego va más lento que el reloj)`);
-  await p.keyboard.down('KeyW'); await p.waitForTimeout(1800);
+  await p.keyboard.down('KeyW');
+  // Se espera a la velocidad, no un tiempo fijo: con render por software el juego va más lento que el reloj.
+  await p.waitForFunction(() => __fk3.estado().v > 8, null, { timeout: 20000 }).catch(() => {});
   const ek = await est();
   ok(ek.v > 8 && ek.x > -8, `W acelera (${(ek.v * 3.6).toFixed(0)} km/h)`);
   await p.keyboard.down('KeyA'); await p.waitForTimeout(500); await p.keyboard.up('KeyA');
@@ -126,7 +128,7 @@ const ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swif
   const centro = async sel => { const r = await t.locator(sel).boundingBox(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; };
   const a = await centro('#tAcel'), d = await centro('#tDer');
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: a.x, y: a.y, id: 1 }] });
-  await t.waitForTimeout(1500);
+  await t.waitForFunction(() => __fk3.estado().v > 8, null, { timeout: 20000 }).catch(() => {});
   const v1 = (await t.evaluate(() => __fk3.estado())).v;
   ok(v1 > 8, `mantener ▲ acelera (${(v1 * 3.6).toFixed(0)} km/h)`);
   const hA = await t.evaluate(() => __fk3.auto.h);
