@@ -241,11 +241,12 @@ export function generarFarolas() {
 
 // Árboles en las aceras de la avenida y palmeras en el paseo de la costanera.
 // Lejos de los cruces, de las señales y de la curva de la Aduana (para leerla).
+const libreDeCruces = (x, z, propia) => CALLES.every(c => c.id === propia || c.m.every(m => Math.hypot(m.x - x, m.z - z) > c.ancho / 2 + 6))
+  && PLAZAS.every(p => x < p.x0 - 4 || x > p.x1 + 4 || z < p.z0 - 4 || z > p.z1 + 4)
+  && SENALES.every(s => Math.hypot(s.x - x, s.z - z) > 4);
+
 export function generarArboles() {
   const out = [];
-  const libreDeCruces = (x, z, propia) => CALLES.every(c => c.id === propia || c.m.every(m => Math.hypot(m.x - x, m.z - z) > c.ancho / 2 + 6))
-    && PLAZAS.every(p => x < p.x0 - 4 || x > p.x1 + 4 || z < p.z0 - 4 || z > p.z1 + 4)
-    && SENALES.every(s => Math.hypot(s.x - x, s.z - z) > 4);
   const fila = (id, paso, lat, tipo, desde = 0) => {
     const c = CALLE[id];
     for (let i = desde; i < c.m.length; i += paso) {
@@ -259,6 +260,28 @@ export function generarArboles() {
   fila('avenida', 9, -(CALLE.avenida.ancho / 2 + 2.1), 'arbol', 8);
   fila('costanera', 14, CALLE.costanera.ancho / 2 + 4.2, 'palmera', 47);
   fila('faro', 10, CALLE.faro.ancho / 2 + 1.8, 'arbol', 6);
+  return out;
+}
+
+// Autos estacionados sobre la acera de las calles del Faro y Alta, fuera de la
+// calzada (el borde del auto queda a 0,3 m del bordillo): adornan y estorban
+// solo a quien se sube a la acera. En la del Faro, del lado sin árboles.
+export function generarEstacionados() {
+  const r = azar(505), out = [];
+  const fila = (id, lado, desde, paso) => {
+    const c = CALLE[id], lat = lado * (c.ancho / 2 + 1.3);
+    for (let i = desde; i < c.m.length - 6; i += paso) {
+      if (r() < 0.35) continue;
+      const m = c.m[i];
+      if (m.k > 1 / 40) continue;
+      const x = m.x - m.fz * lat, z = m.z + m.fx * lat;
+      if (!libreDeCruces(x, z, id)) continue;
+      out.push({ x, z, h: Math.atan2(m.fx, m.fz) + (r() < 0.5 ? Math.PI : 0), color: Math.floor(r() * 8) });
+    }
+  };
+  fila('faro', -1, 8, 4);
+  fila('alta', 1, 8, 4);
+  fila('alta', -1, 10, 5);
   return out;
 }
 

@@ -318,7 +318,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
     const cx = (l.x0 + l.x1) / 2, cz = (l.z0 + l.z1) / 2, w = l.x1 - l.x0 - 0.6, d = l.z1 - l.z0 - 0.6;
     const torre = l.alto > 16 && l.zona !== 'aduana' && rr() < 0.4;
     const h1 = torre ? Math.round(l.alto * (0.55 + rr() * 0.15) / 3.4) * 3.4 + 0.6 : l.alto;
-    cuerpos.push({ x: cx, z: cz, w, d, h: h1, y: 0, color });
+    cuerpos.push({ x: cx, z: cz, w, d, h: h1, y: 0, color, zona: l.zona });
     if (torre) cuerpos.push({ x: cx + (rr() - 0.5) * 2, z: cz + (rr() - 0.5) * 2, w: w * 0.66, d: d * 0.66, h: l.alto - h1 + 4, y: h1, color: new THREE.Color(color).multiplyScalar(0.92).getHex() });
   }
   for (const m of MUROS) cuerpos.push({ x: m.x, z: m.z, w: m.hx * 2, d: m.hz * 2, h: m.alto, y: 0, color: 0x9b5a3c });
@@ -342,6 +342,9 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   }
   aires.count = na; tanques.count = nt; aires.castShadow = tanques.castShadow = true;
   scene.add(aires, tanques);
+  detalleFachadas(scene, cuerpos.filter(b => b.y === 0 && b.zona && b.zona !== 'aduana' && b.zona !== 'fondo'));
+  autosEstacionados(scene, mundo.estacionados);
+  vendedores(scene, mundo.puestos);
 
   // Puestos del mercado: mostrador, fruta, postes y toldo a rayas
   const tToldo = ['#e63946', '#2a9d8f', '#f4a261', '#457b9d', '#e9c46a'].map(c => lienzo(64, 64, (g, w, h) => { g.fillStyle = '#f7f3e8'; g.fillRect(0, 0, w, h); g.fillStyle = c; for (let i = 0; i < 4; i++) g.fillRect(i * 16, 0, 8, h); }));
@@ -356,7 +359,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
     for (let a = 0; a < 3; a++) {
       const fc = frutaCol[(k + a) % frutaCol.length];
       for (let j = 0; j < 8; j++) {
-        fruta.setMatrixAt(nfr, M.makeTranslation(p.x - p.hx + 0.5 + a * (p.hx * 2 - 1) / 3 + (j % 4) * 0.33, 1.12 + (j > 3 ? 0.14 : 0), p.z + p.hz - 0.5 - (j > 3 ? 0.3 : 0)));
+        fruta.setMatrixAt(nfr, M.makeTranslation(p.x - p.hx + 0.5 + a * (p.hx * 2 - 1) / 3 + (j % 4) * 0.33, 1.12 + (j > 3 ? 0.14 : 0), p.z - p.hz + 0.5 + (j > 3 ? 0.3 : 0))); // fruta al frente, hacia la avenida
         fruta.setColorAt(nfr++, col.setHex(fc));
       }
     }
@@ -515,6 +518,160 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   // Lo que el sombreado de contacto (postproceso) debe ignorar.
   const sinAO = [cielo, marcas, ...humo.map(h => h.s)];
   return { scene, sol, actualizar, limpiar, sinAO };
+}
+
+// --------------------------------------------------------------- detalle del barrio
+// Distancia desde un punto a la calzada más cercana (0 si está encima).
+function aCalzada(x, z) {
+  let d = 1e9;
+  for (const c of CALLES) for (let i = 0; i < c.m.length; i += 2) d = Math.min(d, Math.hypot(c.m[i].x - x, c.m[i].z - z) - c.ancho / 2);
+  return d;
+}
+const NOMBRES = ['PANADERÍA', 'FERRETERÍA', 'BAR', 'PESCADERÍA', 'FARMACIA', 'HOTEL'];
+
+// Balcones, toldos de comercio y letreros de bandera en las fachadas que dan a
+// una calle. Solo adorno: quedan sobre la acera, por encima del kart, y no chocan.
+function detalleFachadas(scene, cuerpos) {
+  const r = azar(99);
+  const balc = [], tol = [], letr = NOMBRES.map(() => []);
+  const M = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  const pose = (x, y, z, ang, sx = 1, sy = 1, sz = 1, rx = 0) => M.compose(v.set(x, y, z), q.setFromEuler(new THREE.Euler(rx, ang, 0, 'YXZ')), new THREE.Vector3(sx, sy, sz)).clone();
+  for (const b of cuerpos) {
+    const caras = [
+      { nx: 1, nz: 0, fx: b.x + b.w / 2, fz: b.z, largo: b.d },
+      { nx: -1, nz: 0, fx: b.x - b.w / 2, fz: b.z, largo: b.d },
+      { nx: 0, nz: 1, fx: b.x, fz: b.z + b.d / 2, largo: b.w },
+      { nx: 0, nz: -1, fx: b.x, fz: b.z - b.d / 2, largo: b.w },
+    ];
+    const conBalcon = b.h >= 7.5 && r() < 0.55, conToldo = r() < 0.6, colorToldo = Math.floor(r() * 5), letrero = r() < 0.4 ? Math.floor(r() * NOMBRES.length) : -1;
+    for (const c of caras) {
+      if (aCalzada(c.fx + c.nx * 6, c.fz + c.nz * 6) > 4) continue; // la cara no da a una calle
+      const ang = Math.atan2(c.nx, c.nz); // eje local z = normal hacia la calle
+      const tx = -c.nz, tz = c.nx;        // tangente a la fachada
+      // La coordenada u del shader de fachadas: z en caras ±x, x en caras ±z.
+      const u0 = (c.nx !== 0 ? c.fz : c.fx) - c.largo / 2, u1 = u0 + c.largo;
+      const signo = c.nx !== 0 ? tz : tx; // cómo avanza u a lo largo de la tangente
+      const enU = (u, sal, y) => [c.fx + c.nx * sal + tx * (u - (u0 + u1) / 2) * signo, y, c.fz + c.nz * sal + tz * (u - (u0 + u1) / 2) * signo];
+      for (let col = Math.ceil(u0 / 3.1); (col + 1) * 3.1 <= u1; col++) {
+        const u = (col + 0.5) * 3.1;
+        if (u < u0 + 1.3 || u > u1 - 1.3) continue;
+        if (conToldo) { const [x, y, z] = enU(u, 0.65, 3.15); tol.push({ m: pose(x, y, z, ang, 2.9, 1, 1.3, 0.32), c: colorToldo }); }
+        if (conBalcon) for (let piso = 1; (piso + 1) * 3.4 < b.h - 0.8; piso++) {
+          if (r() > 0.4) continue;
+          const [x, y, z] = enU(u, 0.45, piso * 3.4 + 0.88);
+          balc.push(pose(x, y, z, ang));
+        }
+      }
+      if (letrero >= 0 && c.largo > 7) {
+        const [x, y, z] = enU(u0 + 1.0, 0.75, 4.6);
+        letr[letrero].push(pose(x, y, z, ang));
+      }
+    }
+  }
+  // Balcón: losa, baranda frontal y laterales, todo en una geometría.
+  const geoBalc = unir([
+    [new THREE.BoxGeometry(2.3, 0.14, 0.9), M4(0, 0, 0)],
+    [new THREE.BoxGeometry(2.3, 0.06, 0.06), M4(0, 0.95, 0.42)],
+    [new THREE.BoxGeometry(0.06, 0.95, 0.85), M4(-1.12, 0.48, 0)],
+    [new THREE.BoxGeometry(0.06, 0.95, 0.85), M4(1.12, 0.48, 0)],
+    ...[-0.8, -0.4, 0, 0.4, 0.8].map(x => [new THREE.BoxGeometry(0.03, 0.9, 0.03), M4(x, 0.48, 0.42)]),
+  ]);
+  const mb = new THREE.InstancedMesh(geoBalc, new THREE.MeshStandardMaterial({ color: 0x8a8d90, roughness: 0.6, metalness: 0.3 }), Math.max(1, balc.length));
+  mb.count = balc.length; balc.forEach((m, i) => mb.setMatrixAt(i, m));
+  mb.castShadow = true; scene.add(mb);
+  // Toldos de comercio: rayas blancas por textura, color por instancia.
+  const tRayas = lienzo(64, 64, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = '#f4efe4'; for (let i = 0; i < 4; i++) g.fillRect(i * 16 + 8, 0, 8, h); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, h - 6, w, 6); });
+  const COL_TOLDO = [0x2a9d8f, 0xc1272d, 0x1d4e89, 0x2d6a4f, 0xe76f51];
+  const mt = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.06, 1), new THREE.MeshStandardMaterial({ map: tRayas, roughness: 0.85 }), Math.max(1, tol.length));
+  mt.count = tol.length; const col = new THREE.Color();
+  tol.forEach((t, i) => { mt.setMatrixAt(i, t.m); mt.setColorAt(i, col.setHex(COL_TOLDO[t.c])); });
+  mt.castShadow = true; scene.add(mt);
+  // Letreros de bandera: una malla por nombre, con el texto en ambas caras.
+  const metal = new THREE.MeshStandardMaterial({ color: 0x2b2f33, roughness: 0.5, metalness: 0.6 });
+  const geoLet = new THREE.BoxGeometry(0.08, 0.7, 1.3); geoLet.translate(0, 0, 0.15);
+  const geoBrazo = new THREE.BoxGeometry(0.05, 0.05, 1.5); geoBrazo.translate(0, 0.42, 0);
+  NOMBRES.forEach((n, k) => {
+    if (!letr[k].length) return;
+    const fondo = ['#f4e3c1', '#1d3557', '#c1272d', '#2a9d8f', '#2d6a4f', '#3d2b1f'][k], tinta = k === 0 ? '#5a2e0e' : '#ffffff';
+    const tx = lienzo(256, 128, (g, w, h) => { g.fillStyle = fondo; g.fillRect(0, 0, w, h); g.strokeStyle = tinta; g.lineWidth = 6; g.strokeRect(8, 8, w - 16, h - 16); g.fillStyle = tinta; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `bold ${n.length > 6 ? 34 : 52}px sans-serif`; g.fillText(n, w / 2, h / 2 + 2); });
+    tx.wrapS = tx.wrapT = THREE.ClampToEdgeWrapping;
+    const cara = new THREE.MeshStandardMaterial({ map: tx, roughness: 0.6 });
+    const ml = new THREE.InstancedMesh(geoLet, [cara, cara, metal, metal, metal, metal], letr[k].length);
+    const mbz = new THREE.InstancedMesh(geoBrazo, metal, letr[k].length);
+    letr[k].forEach((m, i) => { ml.setMatrixAt(i, m); mbz.setMatrixAt(i, m); });
+    ml.castShadow = true; scene.add(ml, mbz);
+  });
+  // Cables de un lado a otro de las calles angostas, con su comba.
+  const caja = b => [b.x - b.w / 2, b.z - b.d / 2, b.x + b.w / 2, b.z + b.d / 2, b.h];
+  const cajas = cuerpos.map(caja);
+  const rayo = (x, z, dx, dz) => {
+    let mejor = null;
+    for (const [x0, z0, x1, z1, h] of cajas) for (let t = 0.5; t < 16; t += 0.5) {
+      const px = x + dx * t, pz = z + dz * t;
+      if (px > x0 && px < x1 && pz > z0 && pz < z1) { if (!mejor || t < mejor.t) mejor = { t, x: px, z: pz, h }; break; }
+    }
+    return mejor;
+  };
+  const pts = [];
+  for (const id of ['callejon', 'alta', 'faro']) {
+    const c = CALLES.find(k => k.id === id);
+    for (let i = 6; i < c.m.length - 6; i += 9) {
+      const m = c.m[i], a = rayo(m.x, m.z, -m.fz, m.fx), b = rayo(m.x, m.z, m.fz, -m.fx);
+      if (!a || !b) continue;
+      const y = Math.min(a.h, b.h, 9) - 1.2 - r() * 1.5;
+      if (y < 5.2) continue;
+      const N = 10;
+      for (let k = 0; k < N; k++) for (const t of [k / N, (k + 1) / N]) pts.push(a.x + (b.x - a.x) * t, y - Math.sin(Math.PI * t) * 0.7, a.z + (b.z - a.z) * t);
+    }
+  }
+  const gc = new THREE.BufferGeometry(); gc.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  scene.add(new THREE.LineSegments(gc, new THREE.LineBasicMaterial({ color: 0x222222 })));
+}
+
+// Autos estacionados: carrocería con color por instancia, vidrios y ruedas.
+function autosEstacionados(scene, lista) {
+  if (!lista.length) return;
+  const COL = [0xd8d8d8, 0x1d3557, 0xa4161a, 0x2b2d42, 0xf1c453, 0x52796f, 0x8d99ae, 0xe9ecef];
+  const geoCuerpo = unir([
+    [new THREE.BoxGeometry(1.8, 0.62, 4.2), M4(0, 0.62, 0)],
+    [new THREE.BoxGeometry(1.5, 0.08, 2.0), M4(0, 1.47, -0.15)],
+  ]);
+  const geoVidrio = new THREE.BoxGeometry(1.62, 0.52, 2.2); geoVidrio.translate(0, 1.18, -0.15);
+  const geoRuedas = unir([[-0.82, 1.35], [0.82, 1.35], [-0.82, -1.35], [0.82, -1.35]].map(([x, z]) => [new THREE.CylinderGeometry(0.34, 0.34, 0.26, 14), M4(x, 0.34, z, 0, 0, Math.PI / 2)]));
+  const geoFaros = unir([-0.6, 0.6].flatMap(x => [[new THREE.BoxGeometry(0.4, 0.14, 0.04), M4(x, 0.72, 2.11)], [new THREE.BoxGeometry(0.36, 0.12, 0.04), M4(x, 0.74, -2.11)]]));
+  const n = lista.length;
+  const cuerpo = new THREE.InstancedMesh(geoCuerpo, new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.3 }), n);
+  const vidrio = new THREE.InstancedMesh(geoVidrio, new THREE.MeshStandardMaterial({ color: 0x2a3a48, roughness: 0.08, metalness: 0.6 }), n);
+  const ruedas = new THREE.InstancedMesh(geoRuedas, new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.8 }), n);
+  const faros = new THREE.InstancedMesh(geoFaros, new THREE.MeshStandardMaterial({ color: 0xe8e2d0, roughness: 0.3 }), n);
+  const c = new THREE.Color();
+  lista.forEach((e, i) => {
+    const m = M4(e.x, 0, e.z, 0, e.h, 0);
+    for (const im of [cuerpo, vidrio, ruedas, faros]) im.setMatrixAt(i, m);
+    cuerpo.setColorAt(i, c.setHex(COL[e.color % COL.length]));
+  });
+  for (const im of [cuerpo, vidrio, ruedas]) im.castShadow = true;
+  scene.add(cuerpo, vidrio, ruedas, faros);
+}
+
+// Vendedores detrás de los mostradores del mercado. Están dentro de la caja de
+// choque del mostrador, así que no hace falta otra colisión.
+function vendedores(scene, puestos) {
+  const r = azar(31), gente = puestos.filter(() => r() < 0.6);
+  if (!gente.length) return;
+  const ROPA = [0x264653, 0xe76f51, 0x2a9d8f, 0xf4a261, 0x6d597a, 0xb56576, 0x355070];
+  const PIEL = [0xf1c27d, 0xe0ac69, 0xc68642, 0x8d5524, 0xffdbac];
+  const torso = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.27, 0.95, 10), new THREE.MeshStandardMaterial({ roughness: 0.85 }), gente.length);
+  const cabeza = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 12, 8), new THREE.MeshStandardMaterial({ roughness: 0.7 }), gente.length);
+  const piernas = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2, 0.18, 0.8, 8), new THREE.MeshStandardMaterial({ color: 0x2b2d42, roughness: 0.9 }), gente.length);
+  const c = new THREE.Color();
+  gente.forEach((p, i) => {
+    const x = p.x + (r() - 0.5) * p.hx, z = p.z + p.hz - 0.55;
+    piernas.setMatrixAt(i, M4(x, 0.4, z)); torso.setMatrixAt(i, M4(x, 1.27, z)); cabeza.setMatrixAt(i, M4(x, 1.95, z));
+    torso.setColorAt(i, c.setHex(ROPA[i % ROPA.length])); cabeza.setColorAt(i, c.setHex(PIEL[Math.floor(r() * PIEL.length)]));
+  });
+  torso.castShadow = cabeza.castShadow = true;
+  scene.add(piernas, torso, cabeza);
 }
 
 // --------------------------------------------------------------- el kart

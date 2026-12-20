@@ -109,6 +109,11 @@ locales y fáciles de editar en `localStorage`: no son oficiales en ningún caso
   usa calidad baja (sombras de 1024 px, sin suavizado de sombras ni
   antialiasing); si un teléfono va lento, lo siguiente sería quitar las
   sombras.
+- **Autos estacionados con colisión.** Están sobre la acera de las calles del
+  Faro y Alta, con el borde a 0,3 m del bordillo: no tocan la calzada, así que
+  no cambian las rutas (las pruebas de despeje, conectividad y tiempos dan lo
+  mismo que antes). Balcones, toldos, letreros y cables son solo adorno, por
+  encima del kart; los vendedores están dentro de la caja de los mostradores.
 - **Coste del postproceso, medido solo por software.** Calidad alta: sombreado
   de contacto (GTAO), brillo, color de tarde y SMAA. Calidad baja (táctil):
   brillo a media resolución, color y FXAA, sin sombreado de contacto. En el

@@ -1,6 +1,6 @@
 // Mundo físico del barrio: todo lo que choca. Sin three.js.
 import { Rejilla } from './colision.js';
-import { generarLotes, generarPuestos, generarFarolas, generarArboles, MUROS, CAJONES, TIERRA, COSTA, PILARES_META, FARO, SENALES } from './mapa.js';
+import { generarLotes, generarPuestos, generarFarolas, generarArboles, generarEstacionados, MUROS, CAJONES, TIERRA, COSTA, PILARES_META, FARO, SENALES } from './mapa.js';
 
 export function crearMundo() {
   const rej = new Rejilla(16);
@@ -9,6 +9,9 @@ export function crearMundo() {
   const farolas = generarFarolas();
   const arboles = generarArboles();
   for (const a of arboles) rej.circulo(a.x, a.z, a.r, 4);
+  // Autos estacionados: dos círculos a lo largo (como el kart).
+  const estacionados = generarEstacionados();
+  for (const e of estacionados) for (const s of [-1.1, 1.1]) rej.circulo(e.x + Math.sin(e.h) * s, e.z + Math.cos(e.h) * s, 0.95, 1.4);
   for (const l of lotes) rej.caja((l.x0 + l.x1) / 2, (l.z0 + l.z1) / 2, (l.x1 - l.x0) / 2, (l.z1 - l.z0) / 2, 0, l.alto);
   for (const m of MUROS) rej.caja(m.x, m.z, m.hx, m.hz, 0, m.alto);
   for (const p of puestos) rej.caja(p.x, p.z, p.hx, p.hz, 0, p.alto);
@@ -29,5 +32,5 @@ export function crearMundo() {
   // Bordes del mundo (por si acaso: las manzanas ya lo cierran).
   rej.caja(220, -186, 400, 6, 0, 1); rej.caja(220, 282, 400, 6, 0, 1);
   rej.caja(-146, 50, 6, 260, 0, 1); rej.caja(586, 50, 6, 260, 0, 1);
-  return { rej, lotes, puestos, farolas, arboles, baranda };
+  return { rej, lotes, puestos, farolas, arboles, estacionados, baranda };
 }

@@ -96,13 +96,13 @@ pueda aplicarlas igual.
 
 | Archivo | Qué hace | three.js |
 |---|---|---|
-| `js/mapa.js` | Calles, plazas, costa, manzanas, puestos, controles y rutas | no |
+| `js/mapa.js` | Calles, plazas, costa, manzanas, puestos, árboles, autos estacionados, controles y rutas | no |
 | `js/mundo.js` | Construye las colisiones del barrio | no |
 | `js/colision.js` | Rejilla espacial de círculos y cajas (de FC2) | no |
 | `js/auto.js` | Física del kart (modelo de FC2 más subviraje y colisiones) | no |
 | `js/carrera.js` | Cuenta atrás, cronómetro y validación | no |
 | `js/piloto.js` | Piloto automático, solo para pruebas | no |
-| `js/escena.js` | Dibujo del barrio y del kart: cielo, sol con sombras, fachadas, árboles, mar, marcas de frenada y humo | sí |
+| `js/escena.js` | Dibujo del barrio y del kart: cielo, sol con sombras, fachadas con balcones, toldos y letreros, cables, árboles, autos estacionados, vendedores, mar, marcas de frenada y humo | sí |
 | `js/postproceso.js` | Filtros sobre la imagen: sombreado de contacto, brillo, color de tarde y antialiasing | sí |
 | `js/camara.js` | Cámara de persecución que no atraviesa fachadas | sí |
 | `js/entrada.js` | Teclado, táctil y mando | no |
