@@ -25,7 +25,9 @@ piezas del prototipo se diseñaron para no impedirlo.
 
 - **Motor:** no cambia. Es three.js r160, la misma versión que FC2. FC2 la toma
   de jsDelivr; aquí se usa una copia local que ya existía en `caleuche/vendor/`,
-  para no depender de la red.
+  para no depender de la red. El postproceso usa los módulos oficiales de
+  `examples/jsm` de la misma versión (r160), copiados en `vendor/addons/` con
+  su licencia MIT. Son complementos del mismo motor, no otro motor.
 - **Sin build ni npm**, como el resto del sitio. Son módulos ES servidos tal
   cual.
 - **Separación datos/lógica/dibujo:** el mapa, las colisiones, la física, la
@@ -107,6 +109,12 @@ locales y fáciles de editar en `localStorage`: no son oficiales en ningún caso
   usa calidad baja (sombras de 1024 px, sin suavizado de sombras ni
   antialiasing); si un teléfono va lento, lo siguiente sería quitar las
   sombras.
+- **Coste del postproceso, medido solo por software.** Calidad alta: sombreado
+  de contacto (GTAO), brillo, color de tarde y SMAA. Calidad baja (táctil):
+  brillo a media resolución, color y FXAA, sin sombreado de contacto. En el
+  contenedor (render por software, 1280×720) dio unos 2,7 fps sin postproceso,
+  2,6 en calidad baja y 1,3 en alta. La calidad alta cuesta casi el doble; la
+  baja casi nada. En hardware real no está medido.
 - No probado en Safari ni Firefox. El mando solo está programado, nunca se
   probó con uno real. El sonido solo se comprobó en que no da errores; nadie lo
   ha escuchado.

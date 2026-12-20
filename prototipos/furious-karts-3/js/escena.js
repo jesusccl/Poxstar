@@ -17,7 +17,7 @@ const COLOR_ZONA = {
   aduana: [0xa8977f],
 };
 const SOL_DIR = new THREE.Vector3(-0.55, 0.62, -0.56).normalize();
-const HORIZONTE = new THREE.Color(0xd9e6ec), CENIT = new THREE.Color(0x4f8fd0);
+const HORIZONTE = new THREE.Color(0xc3d8e6), CENIT = new THREE.Color(0x1748a6);
 
 // ---------------------------------------------------------------- utilidades
 function lienzo(w, h, dibujar, srgb = true) {
@@ -55,11 +55,14 @@ const GLSL_CIELO = {
   vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
   fragmentShader: `varying vec3 vDir; uniform vec3 uH; uniform vec3 uC; uniform vec3 uSol;
     void main(){ vec3 d = normalize(vDir); float h = d.y;
-      vec3 c = mix(uH, uC, pow(clamp(h,0.0,1.0), 0.55));
+      vec3 c = mix(uH, uC, pow(clamp(h,0.0,1.0), 0.42));
       c = mix(c, uH * vec3(0.78,0.8,0.82), smoothstep(0.0,-0.25,h));
       float s = max(dot(d, uSol), 0.0);
       c += vec3(1.0,0.86,0.62) * (pow(s, 900.0) * 6.0 + pow(s, 12.0) * 0.28);
-      gl_FragColor = vec4(c, 1.0); }`,
+      gl_FragColor = vec4(c, 1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
 };
 function materialCielo() {
   return new THREE.ShaderMaterial({ ...GLSL_CIELO, side: THREE.BackSide, depthWrite: false, fog: false,
@@ -382,7 +385,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
     m.castShadow = true; scene.add(m);
   }
   const cal = CALLES.find(c => c.id === 'callejon').m;
-  const focos = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 6, 4), new THREE.MeshBasicMaterial({ color: 0xffd27a }), cal.length);
+  const focos = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 6, 4), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd27a).multiplyScalar(3.5) }), cal.length);
   let nf = 0;
   for (let i = 4; i < cal.length - 4; i += 2) focos.setMatrixAt(nf++, M.makeTranslation(cal[i].x, 4.6 + Math.sin(i * 0.7) * 0.25, cal[i].z));
   focos.count = nf; scene.add(focos);
@@ -449,7 +452,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   const tFaro = lienzo(64, 256, (g, w) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#c1121f' : '#fdf0d5'; g.fillRect(0, i * 32, w, 32); } });
   const faro = new THREE.Mesh(new THREE.CylinderGeometry(FARO.r * 0.7, FARO.r, 20, 20), new THREE.MeshStandardMaterial({ map: tFaro, roughness: 0.6 }));
   faro.position.set(FARO.x, 10, FARO.z); faro.castShadow = true; scene.add(faro);
-  const linterna = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 2.2, 16), new THREE.MeshStandardMaterial({ color: 0xfff3b0, emissive: 0xffe08a, emissiveIntensity: 0.8, roughness: 0.2 }));
+  const linterna = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 2.2, 16), new THREE.MeshStandardMaterial({ color: 0xfff3b0, emissive: 0xffe08a, emissiveIntensity: 3.0, roughness: 0.2 }));
   linterna.position.set(FARO.x, 21.1, FARO.z); scene.add(linterna);
   const cupula = new THREE.Mesh(new THREE.ConeGeometry(2, 1.6, 16), new THREE.MeshStandardMaterial({ color: 0x8a1c1c, roughness: 0.5 })); cupula.position.set(FARO.x, 23, FARO.z); scene.add(cupula);
   const mGrua = new THREE.MeshStandardMaterial({ color: 0xe76f51, roughness: 0.6, metalness: 0.3 });
@@ -509,7 +512,9 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
     for (const h of humo) { h.vida = 0; h.s.visible = false; }
   }
 
-  return { scene, sol, actualizar, limpiar };
+  // Lo que el sombreado de contacto (postproceso) debe ignorar.
+  const sinAO = [cielo, marcas, ...humo.map(h => h.s)];
+  return { scene, sol, actualizar, limpiar, sinAO };
 }
 
 // --------------------------------------------------------------- el kart
@@ -542,9 +547,10 @@ export function crearKart(color = 0xff5a1f, fantasma = false) {
   for (const s of [-0.62, 0.62]) add(new THREE.BoxGeometry(0.06, 0.34, 0.24), negro, s, 1.0, -1.72);
   for (const s of [-0.35, 0.35]) { const t = add(new THREE.CylinderGeometry(0.07, 0.07, 0.25, 10), cromo, s, 0.38, -2.03); t.rotation.x = Math.PI / 2; }
   if (!fantasma) {
-    const faro = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff3d0, emissiveIntensity: 1.2, roughness: 0.1 });
+    const faro = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff3d0, emissiveIntensity: 3.0, roughness: 0.1 });
     for (const s of [-0.62, 0.62]) { const f = add(new THREE.BoxGeometry(0.42, 0.1, 0.12), faro, s, 0.56, 1.88); f.rotation.x = -0.4; }
-    g.userData.freno = [-0.6, 0.6].map(s => add(new THREE.BoxGeometry(0.5, 0.13, 0.05), new THREE.MeshStandardMaterial({ color: 0x500008, emissive: 0xff1030, emissiveIntensity: 0.3 }), s, 0.66, -2.03));
+    for (const s of [-0.6, 0.6]) add(new THREE.BoxGeometry(0.62, 0.22, 0.04), negro, s, 0.66, -2.02); // carcasa negra: el piloto rojo resalta sobre la pintura
+    g.userData.freno = [-0.6, 0.6].map(s => add(new THREE.BoxGeometry(0.5, 0.13, 0.05), new THREE.MeshStandardMaterial({ color: 0x300004, emissive: 0xff0a28, emissiveIntensity: 0.2 }), s, 0.66, -2.045));
     add(new THREE.BoxGeometry(0.5, 0.1, 0.04), negro, 0, 0.66, -2.025);
     const tNum = lienzo(128, 128, (c, w, h) => { c.fillStyle = '#fff'; c.beginPath(); c.arc(w / 2, h / 2, 56, 0, 7); c.fill(); c.fillStyle = '#111'; c.font = 'bold 84px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('3', w / 2, h / 2 + 4); });
     const num = add(new THREE.PlaneGeometry(0.62, 0.62), new THREE.MeshStandardMaterial({ map: tNum, transparent: true, roughness: 0.4 }), 0, 1.385, -0.45);
@@ -578,5 +584,5 @@ export function poseKart(g, auto, dt = 0.016) {
   u.roll = (u.roll || 0) + (rollObj - (u.roll || 0)) * Math.min(1, dt * 8);
   u.pitch = (u.pitch || 0) + (pitchObj - (u.pitch || 0)) * Math.min(1, dt * 6);
   c.rotation.z = u.roll; c.rotation.x = u.pitch;
-  if (u.freno) for (const f of u.freno) f.material.emissiveIntensity = auto.frena > 0 ? 2.2 : 0.3;
+  if (u.freno) for (const f of u.freno) f.material.emissiveIntensity = auto.frena > 0 ? 1.1 : 0.2; // más fuerte, el tone mapping lo vuelve naranja
 }

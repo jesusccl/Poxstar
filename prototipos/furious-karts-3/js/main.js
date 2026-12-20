@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { crearMundo } from './mundo.js';
 import { crearEscena, crearKart, poseKart } from './escena.js';
+import { crearPostproceso } from './postproceso.js';
 import { Auto, KART } from './auto.js';
 import { Carrera } from './carrera.js';
 import { Camara } from './camara.js';
@@ -27,11 +28,15 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = tactil ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap; // en táctil, sombras más baratas
 $('juego').appendChild(renderer.domElement);
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.3, 900);
-addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
+addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); post.setSize(innerWidth, innerHeight); });
 
 const mundo = crearMundo();
 const esc = crearEscena(renderer, mundo, { calidad: tactil ? 'baja' : 'alta' });
 const { scene } = esc;
+// Calidad del postproceso: automática (alta en escritorio, baja en táctil) o
+// forzada con #post=alta|baja|no en la dirección, para comparar o si algo va lento.
+const postHash = (location.hash.match(/post=(alta|baja|no)/) || [])[1];
+const post = crearPostproceso(renderer, scene, camera, { calidad: postHash || (tactil ? 'baja' : 'alta'), ocultarEnAO: () => esc.sinAO });
 const auto = new Auto(KART);
 const kart = crearKart(0xff5a1f); scene.add(kart);
 const kartF = crearKart(0x8cc8ff, true); kartF.visible = false; scene.add(kartF);
@@ -184,7 +189,7 @@ function sincronizar(dt) {
   actualizarHud(dt);
   hud.minimapa(auto, fp);
   esc.actualizar(dt, auto, camera);
-  renderer.render(scene, camera);
+  post.render(dt);
 }
 setInterval(() => reg.guardarMapa(), 3000);
 addEventListener('pagehide', () => reg.guardarMapa());
@@ -197,7 +202,7 @@ requestAnimationFrame(cuadro);
 // ---------------------------------------------------------------- ganchos de prueba (#debug)
 if (DEBUG) {
   window.__fk3 = {
-    auto, carrera, reg, camara, mundo, renderer,
+    auto, carrera, reg, camara, mundo, renderer, post,
     get app() { return app; },
     correr, explorar, reiniciar, pausa,
     // Avanza la simulación sin esperar al reloj (con o sin piloto automático).

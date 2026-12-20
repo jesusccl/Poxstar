@@ -18,7 +18,12 @@ python3 -m http.server 8000
 
 Hay que servirlo: con doble clic (`file://`) los módulos ES no cargan. No hace
 falta conexión, porque three.js r160 está en `vendor/`, copiado de
-`caleuche/vendor/`.
+`caleuche/vendor/`. Las piezas de postproceso (`vendor/addons/`) son las
+oficiales de la misma versión, copiadas del paquete `three@0.160.0`.
+
+Calidad del postproceso: es automática (alta en escritorio, baja en pantallas
+táctiles). Para forzarla, añade `#post=alta`, `#post=baja` o `#post=no` a la
+dirección y recarga.
 
 ## Controles
 
@@ -98,6 +103,7 @@ pueda aplicarlas igual.
 | `js/carrera.js` | Cuenta atrás, cronómetro y validación | no |
 | `js/piloto.js` | Piloto automático, solo para pruebas | no |
 | `js/escena.js` | Dibujo del barrio y del kart: cielo, sol con sombras, fachadas, árboles, mar, marcas de frenada y humo | sí |
+| `js/postproceso.js` | Filtros sobre la imagen: sombreado de contacto, brillo, color de tarde y antialiasing | sí |
 | `js/camara.js` | Cámara de persecución que no atraviesa fachadas | sí |
 | `js/entrada.js` | Teclado, táctil y mando | no |
 | `js/hud.js` | Cronómetro, minimapa y resultados | no |
