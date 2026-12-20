@@ -675,12 +675,78 @@ function vendedores(scene, puestos) {
 }
 
 // --------------------------------------------------------------- el kart
-// Carrocería extruida desde un perfil lateral (morro en cuña, techo bajo),
-// pintura con barniz y vidrios que reflejan el cielo.
-function perfil(puntos) { const s = new THREE.Shape(); puntos.forEach(([u, v], i) => i ? s.lineTo(u, v) : s.moveTo(u, v)); s.closePath(); return s; }
-function extruirLateral(puntos, ancho, bisel) {
-  const g = new THREE.ExtrudeGeometry(perfil(puntos), { depth: ancho, bevelEnabled: true, bevelThickness: bisel, bevelSize: bisel, bevelSegments: 3, curveSegments: 4 });
-  g.rotateY(-Math.PI / 2); g.translate(ancho / 2, 0, 0); g.computeVertexNormals();
+// Carrocería suave hecha en código: una "piel" que recorre el auto de atrás
+// hacia adelante, con secciones redondeadas (superelipses) cuyo ancho y alto
+// salen de perfiles de control. Así hay curvas reales sin un modelo externo.
+function curva(puntos) {
+  return z => {
+    if (z <= puntos[0][0]) return puntos[0][1];
+    for (let i = 1; i < puntos.length; i++) {
+      const [z0, v0] = puntos[i - 1], [z1, v1] = puntos[i];
+      if (z <= z1) { const t = (z - z0) / (z1 - z0), s = t * t * (3 - 2 * t); return v0 + (v1 - v0) * s; }
+    }
+    return puntos[puntos.length - 1][1];
+  };
+}
+const se = (c, n) => Math.sign(c) * Math.pow(Math.abs(c), 2 / n);
+// anillo(t, a) → [x, y, z] para t∈[0,1] a lo largo y a∈[0,2π) alrededor.
+function piel(N, M, anillo) {
+  const pos = [], idx = [];
+  for (let i = 0; i <= N; i++) for (let j = 0; j < M; j++) pos.push(...anillo(i / N, j / M * Math.PI * 2));
+  for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) {
+    const a = i * M + j, b = i * M + (j + 1) % M, c = a + M, d = b + M;
+    idx.push(a, b, c, b, d, c); // caras hacia fuera
+  }
+  for (const [i, sentido] of [[0, 1], [N, -1]]) { // tapas
+    let cx = 0, cy = 0, cz = 0;
+    for (let j = 0; j < M; j++) { cx += pos[(i * M + j) * 3]; cy += pos[(i * M + j) * 3 + 1]; cz += pos[(i * M + j) * 3 + 2]; }
+    const k = pos.length / 3; pos.push(cx / M, cy / M, cz / M);
+    for (let j = 0; j < M; j++) { const a = i * M + j, b = i * M + (j + 1) % M; if (sentido > 0) idx.push(k, b, a); else idx.push(k, a, b); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+// Parte los triángulos de una geometría en dos grupos de material según su normal.
+function agrupar(g, esA) {
+  const idx = g.index.array, p = g.attributes.position, A = [], B = [];
+  const v0 = new THREE.Vector3(), v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), n = new THREE.Vector3();
+  for (let k = 0; k < idx.length; k += 3) {
+    v0.fromBufferAttribute(p, idx[k]); v1.fromBufferAttribute(p, idx[k + 1]); v2.fromBufferAttribute(p, idx[k + 2]);
+    n.subVectors(v2, v1).cross(v0.clone().sub(v1)).normalize();
+    (esA(n, v0) ? A : B).push(idx[k], idx[k + 1], idx[k + 2]);
+  }
+  g.setIndex([...A, ...B]); g.clearGroups(); g.addGroup(0, A.length, 0); g.addGroup(A.length, B.length, 1);
+  return g;
+}
+
+const Z0 = -2.02, Z1 = 2.04;
+const TECHO_CAB = curva([[-1.32, 0.8], [-1.02, 1.26], [-0.25, 1.33], [0.05, 1.29], [0.62, 0.8]]);
+function geoCarroceria() {
+  const alto = curva([[Z0, 0.8], [-1.6, 0.84], [-1.2, 0.86], [0.6, 0.8], [1.3, 0.7], [Z1, 0.52]]);
+  const bajo = curva([[Z0, 0.36], [-1.75, 0.29], [1.7, 0.29], [Z1, 0.36]]);
+  const ancho = curva([[Z0, 0.8], [-1.35, 0.87], [0, 0.83], [1.3, 0.87], [Z1, 0.76]]);
+  return piel(60, 32, (t, a) => {
+    const z = Z0 + (Z1 - Z0) * t;
+    // Cola casi recta (tipo Kamm) y morro redondeado.
+    const dA = Math.max(0, 0.12 - (z - Z0)) / 0.12, dD = Math.max(0, 0.45 - (Z1 - z)) / 0.45;
+    const f = Math.sqrt(Math.max(0.0, 1 - Math.max(dA, dD) ** 2));
+    const yc = (alto(z) + bajo(z)) / 2, hh = (alto(z) - bajo(z)) / 2;
+    return [ancho(z) * f * se(Math.cos(a), 3.0), yc + hh * Math.max(f, 0.15) * se(Math.sin(a), Math.sin(a) > 0 ? 2.6 : 4), z];
+  });
+}
+function geoCabina() {
+  const YB = 0.74;
+  return agrupar(piel(40, 28, (t, a) => {
+    const z = -1.32 + (0.62 + 1.32) * t, top = TECHO_CAB(z);
+    const s = 0.5 + 0.5 * se(Math.sin(a), 4), y = YB + (top - YB) * s;
+    return [(0.74 + (0.57 - 0.74) * s) * se(Math.cos(a), 4), y, z];
+  }), n => Math.abs(n.y) > 0.82); // grupo 0: techo pintado; grupo 1: vidrio
+}
+function geoNeumatico() {
+  const p = [[0.25, -0.17], [0.33, -0.17], [0.362, -0.145], [0.375, -0.09], [0.375, 0.09], [0.362, 0.145], [0.33, 0.17], [0.25, 0.17]].map(([r, y]) => new THREE.Vector2(r, y));
+  const g = new THREE.LatheGeometry(p, 28); g.rotateZ(Math.PI / 2);
   return g;
 }
 
@@ -688,42 +754,68 @@ export function crearKart(color = 0xff5a1f, fantasma = false) {
   const g = new THREE.Group(), carro = new THREE.Group(); g.add(carro);
   const op = fantasma ? { transparent: true, opacity: 0.36, depthWrite: false } : {};
   const pint = fantasma ? new THREE.MeshStandardMaterial({ color, roughness: 0.3, ...op })
-    : new THREE.MeshPhysicalMaterial({ color, roughness: 0.38, metalness: 0.1, clearcoat: 0.7, clearcoatRoughness: 0.12, envMapIntensity: 0.55 });
-  const negro = new THREE.MeshStandardMaterial({ color: 0x18181c, roughness: 0.7, ...op });
-  const vidrio = new THREE.MeshStandardMaterial({ color: 0x0d1620, roughness: 0.04, metalness: 0.9, ...op });
-  const cromo = new THREE.MeshStandardMaterial({ color: 0xdfe3e8, roughness: 0.18, metalness: 1, ...op });
+    : new THREE.MeshPhysicalMaterial({ color, roughness: 0.34, metalness: 0.1, clearcoat: 0.8, clearcoatRoughness: 0.1, envMapIntensity: 0.6 });
+  const negro = new THREE.MeshStandardMaterial({ color: 0x16161a, roughness: 0.6, ...op });
+  const goma = new THREE.MeshStandardMaterial({ color: 0x1b1b1d, roughness: 0.9, ...op });
+  const vidrio = new THREE.MeshStandardMaterial({ color: 0x0f1a24, roughness: 0.03, metalness: 0.7, transparent: true, opacity: fantasma ? 0.3 : 0.78, depthWrite: false });
+  const llanta = new THREE.MeshStandardMaterial({ color: 0xb8bec6, roughness: 0.25, metalness: 0.95, ...op });
+  const cromo = new THREE.MeshStandardMaterial({ color: 0xe6e9ee, roughness: 0.15, metalness: 1, ...op });
   const add = (geo, mat, x = 0, y = 0, z = 0, padre = carro) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = !fantasma; padre.add(m); return m; };
 
-  add(extruirLateral([[-1.92, 0.3], [1.86, 0.3], [1.98, 0.44], [1.72, 0.66], [0.75, 0.8], [-1.35, 0.86], [-1.92, 0.8]], 1.72, 0.09), pint);
-  add(extruirLateral([[-1.2, 0.84], [0.55, 0.8], [0.02, 1.24], [-0.95, 1.27], [-1.42, 0.9]], 1.42, 0.06), vidrio);
-  add(extruirLateral([[-0.92, 1.25], [0.0, 1.22], [-0.1, 1.33], [-0.86, 1.34]], 1.36, 0.04), pint);
-  add(new THREE.BoxGeometry(1.86, 0.16, 3.6), negro, 0, 0.3, 0);
-  add(new THREE.BoxGeometry(2.0, 0.1, 0.5), negro, 0, 0.3, 1.86);
-  add(new THREE.BoxGeometry(1.5, 0.12, 0.2), negro, 0, 0.36, -1.98);
-  add(new THREE.BoxGeometry(1.86, 0.06, 0.42), negro, 0, 1.18, -1.72);
-  for (const s of [-0.62, 0.62]) add(new THREE.BoxGeometry(0.06, 0.34, 0.24), negro, s, 1.0, -1.72);
-  for (const s of [-0.35, 0.35]) { const t = add(new THREE.CylinderGeometry(0.07, 0.07, 0.25, 10), cromo, s, 0.38, -2.03); t.rotation.x = Math.PI / 2; }
+  add(geoCarroceria(), pint);
+  const cab = add(geoCabina(), [pint, vidrio]); cab.renderOrder = 1;
+  // Arcos de rueda (pintados) y bajos negros
+  const geoArco = new THREE.TorusGeometry(0.45, 0.065, 8, 24, Math.PI); geoArco.rotateY(Math.PI / 2);
+  for (const sx of [-1, 1]) for (const z of [-1.24, 1.24]) add(geoArco, pint, sx * 0.93, 0.37, z);
+  for (const sx of [-1, 1]) add(new THREE.BoxGeometry(0.08, 0.13, 1.6), negro, sx * 0.86, 0.33, 0);
+  add(new THREE.BoxGeometry(1.45, 0.04, 0.2), negro, 0, 0.3, 1.93);          // labio delantero
+  add(new THREE.BoxGeometry(0.86, 0.13, 0.1), negro, 0, 0.42, 1.98);          // toma de aire
+  add(new THREE.BoxGeometry(1.5, 0.12, 0.22), negro, 0, 0.38, -1.97);         // difusor
+  // Alerón trasero sobre dos soportes
+  add(new THREE.BoxGeometry(1.8, 0.05, 0.4), pint, 0, 1.17, -1.74).rotation.x = 0.08;
+  for (const s of [-0.9, 0.9]) add(new THREE.BoxGeometry(0.04, 0.22, 0.46), negro, s, 1.13, -1.74);
+  for (const s of [-0.55, 0.55]) add(new THREE.BoxGeometry(0.05, 0.32, 0.18), negro, s, 1.0, -1.76);
+  // Escapes
+  for (const s of [-0.38, 0.38]) { const t = add(new THREE.CylinderGeometry(0.065, 0.075, 0.22, 14, 1, true), cromo, s, 0.39, -2.0); t.rotation.x = Math.PI / 2; }
+  // Retrovisores
+  for (const s of [-1, 1]) {
+    add(new THREE.BoxGeometry(0.3, 0.03, 0.04), negro, s * 0.72, 0.94, 0.4);
+    add(new THREE.BoxGeometry(0.15, 0.1, 0.1), pint, s * 0.88, 0.96, 0.4);
+  }
+  // Piloto con casco (se ve a través del vidrio tintado)
+  const casco = new THREE.MeshStandardMaterial({ color: 0xf3f3f3, roughness: 0.3, ...op });
+  add(new THREE.SphereGeometry(0.17, 16, 12), casco, -0.28, 1.06, -0.42);
+  add(new THREE.BoxGeometry(0.22, 0.07, 0.06), negro, -0.28, 1.07, -0.29);
+  add(new THREE.CylinderGeometry(0.17, 0.2, 0.36, 10), new THREE.MeshStandardMaterial({ color: 0x1d3557, roughness: 0.8, ...op }), -0.28, 0.8, -0.5);
+  const volante = add(new THREE.TorusGeometry(0.14, 0.02, 6, 16), negro, -0.28, 0.92, -0.08); volante.rotation.x = -0.5;
+
   if (!fantasma) {
     const faro = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff3d0, emissiveIntensity: 3.0, roughness: 0.1 });
-    for (const s of [-0.62, 0.62]) { const f = add(new THREE.BoxGeometry(0.42, 0.1, 0.12), faro, s, 0.56, 1.88); f.rotation.x = -0.4; }
-    for (const s of [-0.6, 0.6]) add(new THREE.BoxGeometry(0.62, 0.22, 0.04), negro, s, 0.66, -2.02); // carcasa negra: el piloto rojo resalta sobre la pintura
-    g.userData.freno = [-0.6, 0.6].map(s => add(new THREE.BoxGeometry(0.5, 0.13, 0.05), new THREE.MeshStandardMaterial({ color: 0x300004, emissive: 0xff0a28, emissiveIntensity: 0.2 }), s, 0.66, -2.045));
-    add(new THREE.BoxGeometry(0.5, 0.1, 0.04), negro, 0, 0.66, -2.025);
+    for (const s of [-0.56, 0.56]) { const f = add(new THREE.SphereGeometry(1, 16, 8), faro, s, 0.6, 1.74); f.scale.set(0.2, 0.06, 0.12); f.rotation.x = -0.35; }
+    for (const s of [-0.58, 0.58]) add(new THREE.BoxGeometry(0.6, 0.17, 0.05), negro, s, 0.66, -1.99); // carcasa negra: el piloto rojo resalta sobre la pintura
+    g.userData.freno = [-0.58, 0.58].map(s => add(new THREE.BoxGeometry(0.5, 0.09, 0.05), new THREE.MeshStandardMaterial({ color: 0x300004, emissive: 0xff0a28, emissiveIntensity: 0.2 }), s, 0.66, -2.01));
     const tNum = lienzo(128, 128, (c, w, h) => { c.fillStyle = '#fff'; c.beginPath(); c.arc(w / 2, h / 2, 56, 0, 7); c.fill(); c.fillStyle = '#111'; c.font = 'bold 84px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('3', w / 2, h / 2 + 4); });
-    const num = add(new THREE.PlaneGeometry(0.62, 0.62), new THREE.MeshStandardMaterial({ map: tNum, transparent: true, roughness: 0.4 }), 0, 1.385, -0.45);
+    const num = add(new THREE.PlaneGeometry(0.5, 0.5), new THREE.MeshStandardMaterial({ map: tNum, transparent: true, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2 }), 0, TECHO_CAB(-0.55) + 0.004, -0.55);
     num.rotation.x = -Math.PI / 2; num.castShadow = false;
     const sombra = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 4.4), new THREE.MeshBasicMaterial({ map: lienzo(64, 128, (c, w, h) => { const gr = c.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, h / 2); gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false }));
     sombra.rotation.x = -Math.PI / 2; sombra.position.y = 0.1; g.add(sombra);
   }
+  // Ruedas: neumático torneado, llanta de cinco radios y pinza de freno roja (no gira).
   const ruedas = [];
-  const geoNeu = new THREE.CylinderGeometry(0.37, 0.37, 0.34, 20); geoNeu.rotateZ(Math.PI / 2);
-  const geoLlanta = new THREE.CylinderGeometry(0.24, 0.24, 0.36, 14); geoLlanta.rotateZ(Math.PI / 2);
-  const geoRadio = new THREE.BoxGeometry(0.37, 0.05, 0.42);
+  const geoNeu = geoNeumatico();
+  const geoTambor = new THREE.CylinderGeometry(0.25, 0.25, 0.3, 20); geoTambor.rotateZ(Math.PI / 2);
+  const geoRadio = new THREE.BoxGeometry(0.035, 0.05, 0.2); geoRadio.translate(0, 0, 0.135); // un brazo desde el cubo
+  const geoCubo = new THREE.CylinderGeometry(0.06, 0.06, 0.05, 10); geoCubo.rotateZ(Math.PI / 2);
+  const pinza = new THREE.MeshStandardMaterial({ color: 0xc1121f, roughness: 0.4, ...op });
+  const oscuro = new THREE.MeshStandardMaterial({ color: 0x2b2e33, roughness: 0.5, metalness: 0.6, ...op });
   for (const [x, z, del] of [[-0.96, 1.24, 1], [0.96, 1.24, 1], [-0.96, -1.24, 0], [0.96, -1.24, 0]]) {
+    const lado = Math.sign(x);
     const piv = new THREE.Group(); piv.position.set(x, 0.37, z); g.add(piv);
-    const w = add(geoNeu, negro, 0, 0, 0, piv);
-    add(geoLlanta, cromo, 0, 0, 0, w);
-    for (let k = 0; k < 3; k++) { const rd = add(geoRadio, cromo, 0, 0, 0, w); rd.rotation.x = k * Math.PI / 3; }
+    add(new THREE.BoxGeometry(0.06, 0.14, 0.18), pinza, lado * 0.05, 0.13, -0.1, piv);
+    const w = add(geoNeu, goma, 0, 0, 0, piv);
+    add(geoTambor, oscuro, 0, 0, 0, w);
+    add(geoCubo, cromo, lado * 0.16, 0, 0, w);
+    for (let k = 0; k < 5; k++) { const rd = add(geoRadio, llanta, lado * 0.155, 0, 0, w); rd.rotation.x = k * Math.PI * 2 / 5; }
     ruedas.push({ piv, w, del });
   }
   g.userData.ruedas = ruedas; g.userData.carro = carro;

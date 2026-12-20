@@ -114,6 +114,12 @@ locales y fáciles de editar en `localStorage`: no son oficiales en ningún caso
   no cambian las rutas (las pruebas de despeje, conectividad y tiempos dan lo
   mismo que antes). Balcones, toldos, letreros y cables son solo adorno, por
   encima del kart; los vendedores están dentro de la caja de los mostradores.
+- **Kart hecho en código, no en Blender.** La carrocería es una piel generada
+  a partir de perfiles de ancho y alto (secciones redondeadas), con cabina de
+  vidrio tintado, piloto, arcos de rueda, alerón, retrovisores y llantas de
+  cinco radios con pinza de freno. Las medidas de choque y las ruedas siguen
+  donde estaban, así que la conducción no cambia. En el render por software
+  bajó un poco el ritmo (de 1,3 a 1,1 fps en calidad alta).
 - **Coste del postproceso, medido solo por software.** Calidad alta: sombreado
   de contacto (GTAO), brillo, color de tarde y SMAA. Calidad baja (táctil):
   brillo a media resolución, color y FXAA, sin sombreado de contacto. En el
