@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<!-- Prototipo interno: no enlazado desde la portada y fuera de buscadores. -->
+<meta name="robots" content="noindex,nofollow">
+<title>Furious Karts 3 · prototipo</title>
+<style>
+:root{--naranja:#ff5a1f;--tinta:#10131a;--papel:#f6f3ec}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d1117;color:#fff;font:15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+#juego canvas{display:block;position:fixed;inset:0;width:100%!important;height:100%!important}
+.oculto{display:none!important}
+.hud{position:fixed;z-index:10;pointer-events:none;text-shadow:0 2px 6px rgba(0,0,0,.55)}
+#crono{top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);font:800 34px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;background:rgba(16,19,26,.55);padding:8px 16px;border-radius:12px}
+#modo{top:calc(14px + env(safe-area-inset-top));left:14px;font-weight:800;letter-spacing:.12em;font-size:12px;background:var(--naranja);padding:4px 9px;border-radius:6px;text-shadow:none}
+#fantasma-info{top:calc(44px + env(safe-area-inset-top));left:14px;font-size:13px;color:#cfe8ff}
+#velbox{right:18px;bottom:18px;text-align:right}
+#vel{font:800 52px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#velbox small{display:block;font-weight:700;opacity:.8;letter-spacing:.1em}
+#minimapa{position:fixed;z-index:10;left:14px;bottom:14px;width:180px;height:180px;border-radius:50%;background:rgba(16,19,26,.6);border:2px solid rgba(255,255,255,.25);pointer-events:none}
+#mm-nota{left:14px;bottom:200px;font-size:12px;opacity:.75;max-width:190px}
+#msg{top:28%;left:50%;transform:translate(-50%,-50%);font-weight:900;font-size:30px;text-align:center;max-width:90vw}
+#msg.cuenta{font-size:86px;color:#fff;-webkit-text-stroke:2px var(--naranja)}
+#msg.chico{font-size:20px;font-weight:700}
+#msg.aviso{color:#ffd166}
+#aviso{bottom:22%;left:50%;transform:translateX(-50%);font-weight:800;font-size:19px;background:rgba(16,19,26,.6);padding:8px 14px;border-radius:10px;animation:latido 1.4s infinite}
+@keyframes latido{50%{opacity:.6}}
+.panel{position:fixed;z-index:30;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,10,14,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.caja{background:var(--papel);color:var(--tinta);border-radius:18px;padding:22px 24px;width:min(460px,92vw);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.caja h1{margin:0;font-size:30px;line-height:1;letter-spacing:-.02em}
+.caja h1 span{color:var(--naranja)}
+.caja .sub{margin:6px 0 16px;color:#555;font-size:14px}
+.botones{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.botones button{flex:1 1 140px;font:800 17px system-ui,sans-serif;padding:13px 14px;border-radius:12px;border:0;cursor:pointer;background:#e3ddd0;color:var(--tinta)}
+.botones button.principal{background:var(--naranja);color:#fff}
+.botones button:focus-visible{outline:3px solid #1b6ef3;outline-offset:2px}
+.controles{font-size:13px;color:#444;margin:0;padding-left:18px}
+.controles kbd{font:700 12px ui-monospace,monospace;background:#fff;border:1px solid #ccc;border-bottom-width:2px;border-radius:5px;padding:1px 5px}
+.nota{font-size:12px;color:#777;margin-top:12px}
+#resultado{background:rgba(8,10,14,.25);backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:flex-end;padding:16px}
+#resultado .caja{width:min(400px,94vw)}
+#r-tiempo{font:900 54px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:-.02em}
+#r-ruta{font-weight:800;font-size:18px;margin-top:6px}
+#r-nota{font-size:14px;color:#a33d12;font-weight:700;margin-top:4px;min-height:1.2em}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+td{padding:6px 4px;border-bottom:1px solid #ddd5c5}
+td:last-child{text-align:right;font-family:ui-monospace,monospace;font-weight:700}
+tr.actual td{color:var(--naranja);font-weight:800}
+#r-rumor{font-style:italic;color:#555;font-size:14px;margin-top:12px}
+/* táctil */
+#tactil{position:fixed;inset:0;z-index:20;pointer-events:none;display:none}
+body.es-tactil #tactil{display:block}
+body.es-tactil #velbox{bottom:auto;top:calc(12px + env(safe-area-inset-top));right:14px}
+body.es-tactil #vel{font-size:34px}
+body.es-tactil #minimapa{width:120px;height:120px;left:12px;top:calc(70px + env(safe-area-inset-top));bottom:auto}
+body.es-tactil #mm-nota{display:none}
+#tactil button{pointer-events:auto;position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:rgba(16,19,26,.38);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);color:#fff;font:800 22px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-touch-callout:none}
+#tactil button.on{background:rgba(255,255,255,.32)}
+#tIzq,#tDer{bottom:calc(26px + env(safe-area-inset-bottom));width:84px;height:84px;font-size:30px}
+#tIzq{left:calc(18px + env(safe-area-inset-left))}
+#tDer{left:calc(116px + env(safe-area-inset-left))}
+#tAcel{right:calc(20px + env(safe-area-inset-right));bottom:calc(60px + env(safe-area-inset-bottom));width:96px;height:96px;font-size:30px;background:rgba(255,90,31,.45)}
+#tFreno{right:calc(128px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));width:72px;height:72px}
+#tactil #tMano{right:calc(212px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:62px;height:62px;font-size:12px}
+#tactil #tPausa,#tactil #tReiniciar,#tactil #tCam{top:calc(14px + env(safe-area-inset-top));width:46px;height:46px;font-size:16px}
+#tPausa{right:calc(96px + env(safe-area-inset-right))}
+#tReiniciar{right:calc(150px + env(safe-area-inset-right))}
+#tactil #tCam{right:calc(204px + env(safe-area-inset-right));font-size:11px}
+#tCorrer{left:50%;transform:translateX(-50%);bottom:calc(130px + env(safe-area-inset-bottom));width:auto!important;height:auto!important;border-radius:14px!important;padding:12px 22px;background:var(--naranja)!important;font-size:18px!important}
+@media (max-height:430px){#tAcel{bottom:calc(30px + env(safe-area-inset-bottom))}#tCorrer{bottom:calc(110px + env(safe-area-inset-bottom))}}
+@media (max-width:520px){#tactil #tMano{right:calc(24px + env(safe-area-inset-right));bottom:calc(170px + env(safe-area-inset-bottom))}#tactil #tPausa,#tactil #tReiniciar,#tactil #tCam{top:calc(66px + env(safe-area-inset-top))}#tactil #tPausa{right:14px}#tactil #tReiniciar{right:68px}#tactil #tCam{right:122px}#crono{font-size:26px}}
+@media (max-height:500px){.caja{padding:14px 18px}#r-tiempo{font-size:36px}#r-ruta{font-size:16px;margin-top:2px}table{margin-top:6px;font-size:13px}td{padding:3px 4px}#r-rumor{margin-top:6px;font-size:13px}.botones{margin:8px 0}.botones button{padding:9px 10px;font-size:15px}}
+#cargando{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:40;background:#0d1117;font-weight:800}
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="juego"></div>
+<div id="cargando">Cargando el barrio…</div>
+
+<div id="modo" class="hud">EXPLORAR</div>
+<div id="fantasma-info" class="hud oculto"></div>
+<div id="crono" class="hud oculto">0:00.00</div>
+<div id="velbox" class="hud"><span id="vel">0</span><small>KM/H</small></div>
+<canvas id="minimapa" aria-hidden="true"></canvas>
+<div id="mm-nota" class="hud">El mapa se dibuja por donde pasas.</div>
+<div id="msg" class="hud oculto"></div>
+<div id="aviso" class="hud oculto"></div>
+
+<div id="tactil" aria-hidden="true">
+  <button id="tIzq" data-k="izq">◀</button>
+  <button id="tDer" data-k="der">▶</button>
+  <button id="tAcel" data-k="acel">▲</button>
+  <button id="tFreno" data-k="freno">▼</button>
+  <button id="tMano" data-k="mano">MANO</button>
+  <button id="tPausa" data-k="pausa">II</button>
+  <button id="tReiniciar" data-k="reiniciar">↺</button>
+  <button id="tCam" data-k="camara">CÁM</button>
+  <button id="tCorrer" data-k="correr" class="oculto">CORRER</button>
+</div>
+
+<div id="menu" class="panel oculto">
+  <div class="caja">
+    <h1>Furious Karts <span>3</span></h1>
+    <p class="sub">Prototipo · Barrio Muelle Viejo. De la plaza a la meta del muelle hay más de un camino.</p>
+    <div class="botones">
+      <button class="principal" data-accion="correr">Correr</button>
+      <button data-accion="explorar">Explorar</button>
+    </div>
+    <ul class="controles">
+      <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> o flechas: conducir · <kbd>Espacio</kbd> freno de mano</li>
+      <li><kbd>R</kbd> reiniciar · <kbd>Enter</kbd> correr · <kbd>E</kbd> explorar · <kbd>Esc</kbd> pausa</li>
+      <li><kbd>C</kbd> cámara · <kbd>G</kbd> fantasma · <kbd>M</kbd> sonido</li>
+    </ul>
+    <p class="nota">Prototipo interno de PoxStar: no está publicado. Récords y mapa se guardan solo en este navegador.</p>
+  </div>
+</div>
+
+<div id="pausa" class="panel oculto">
+  <div class="caja">
+    <h1>Pausa</h1>
+    <div class="botones">
+      <button class="principal" data-accion="reanudar">Seguir</button>
+      <button data-accion="reiniciar">Reiniciar</button>
+      <button data-accion="correr">Carrera nueva</button>
+      <button data-accion="explorar">Explorar</button>
+    </div>
+    <ul class="controles">
+      <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> o flechas · <kbd>Espacio</kbd> freno de mano · <kbd>C</kbd> cámara</li>
+    </ul>
+    <div class="botones"><button data-accion="borrar">Borrar récords y mapa</button></div>
+  </div>
+</div>
+
+<div id="resultado" class="panel oculto">
+  <div class="caja">
+    <div id="r-tiempo">0:00.00</div>
+    <div id="r-ruta"></div>
+    <div id="r-nota"></div>
+    <table><tbody id="r-tabla"></tbody></table>
+    <p id="r-rumor"></p>
+    <div class="botones">
+      <button class="principal" data-accion="correr">Otra vez <small>(Enter)</small></button>
+      <button data-accion="explorar">Explorar desde aquí <small>(E)</small></button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
