@@ -68,9 +68,9 @@ const TIPOS = {
     rugo = (a - 0.5) * 0.22;`,
 };
 
-// Añade ruido a un material estándar de three.js. `relieve` > 0 inclina además
-// la normal del suelo según el ruido (solo cerca de la cámara).
-export function conRuido(mat, tipo, uRuido, relieve = 0) {
+// Añade ruido a un material estándar de three.js. El relieve va aparte, en los
+// mapas de normales de relieve.js.
+export function conRuido(mat, tipo, uRuido) {
   mat.onBeforeCompile = sh => {
     sh.uniforms.uRuido = uRuido;
     sh.vertexShader = sh.vertexShader
@@ -86,16 +86,9 @@ export function conRuido(mat, tipo, uRuido, relieve = 0) {
       .replace('#include <color_fragment>', `#include <color_fragment>
         { vec2 q = vRP.xz; vec3 c = diffuseColor.rgb; ${TIPOS[tipo]} diffuseColor.rgb = c; }`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + rugo, 0.05, 1.0);');
-    if (relieve > 0) sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-        { float cerca = 1.0 - smoothstep(12.0, 45.0, length(vViewPosition));
-          if (cerca > 0.0) {
-            vec2 q = vRP.xz / 2.3; float e = 1.0 / 256.0, h0 = texture2D(uRuido, q).a;
-            vec2 dh = vec2(texture2D(uRuido, q + vec2(e, 0.0)).a - h0, texture2D(uRuido, q + vec2(0.0, e)).a - h0) * ${relieve.toFixed(2)} * cerca;
-            normal = normalize(normal - (viewMatrix * vec4(dh.x, 0.0, dh.y, 0.0)).xyz);
-          } }`);
   };
   // three.js reutiliza programas según el texto de onBeforeCompile, que aquí es
   // siempre el mismo: hay que distinguirlos a mano.
-  mat.customProgramCacheKey = () => `ruido-${tipo}-${relieve}`;
+  mat.customProgramCacheKey = () => `ruido-${tipo}`;
   return mat;
 }

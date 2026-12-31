@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { CALLES, PLAZAS, TIERRA, COSTA, META, SALIDA, PILARES_META, FARO, SENALES, MUROS, CAJONES, azar } from './mapa.js';
 import { texturaRuido, conRuido } from './ruido.js';
+import { normalAdoquin, normalBaldosas, normalAsfalto, normalTablas, normalCorteza, normalNeumatico } from './relieve.js';
 
 const COLOR_ZONA = {
   avenida: [0x8792ad, 0xd8c7a8, 0xa5b1bf, 0xe9dfcc, 0x7c8a9c, 0xc9a98a],
@@ -147,7 +148,10 @@ function bordillos(c) {
 // ---------------------------------------------------------------- fachadas
 // Ventanas, planta baja con escaparates, cornisas y vidrios que reflejan el cielo,
 // todo calculado en el shader a partir de la posición en el mundo.
-function materialEdificio(uRuido) {
+// Con `relieve`, además, los marcos sobresalen, los vidrios quedan hundidos y
+// parte de los edificios es de ladrillo: la pendiente de una función de altura
+// inclina la normal, como un mapa de normales pero sin textura y a cualquier escala.
+function materialEdificio(uRuido, relieve) {
   const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.0 });
   m.onBeforeCompile = sh => {
     sh.uniforms.uRuido = uRuido;
@@ -167,7 +171,17 @@ function materialEdificio(uRuido) {
         varying vec3 vWP; varying vec3 vON; varying float vAlto; varying float vSem; uniform sampler2D uRuido;
         float h21(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
         float caja(float a, float lo, float hi){ return step(lo, a) * step(a, hi); }
-        float gVid = 0.0;`)
+        float gVid = 0.0;
+        float sua(float a, float lo, float hi, float e){ return smoothstep(lo - e, lo + e, a) - smoothstep(hi - e, hi + e, a); }
+        // Altura de la fachada en metros en el punto (u, y).
+        float altura(float u, float y, float techo, float lad){
+          float fu = fract(u / 3.1), fv = fract(y / 3.4);
+          if (y < 3.9) return sua(y, 3.0, 3.7, 0.04) * 0.08 - sua(fu, 0.05, 0.95, 0.012) * sua(y, 0.45, 2.9, 0.04) * 0.12;
+          float mk = sua(fu, 0.17, 0.83, 0.010) * sua(fv, 0.22, 0.90, 0.010) * techo;
+          float h = mk * 0.06 - sua(fu, 0.22, 0.78, 0.012) * sua(fv, 0.28, 0.84, 0.011) * techo * 0.13 + (1.0 - smoothstep(0.04, 0.06, fv)) * 0.07;
+          float fila = floor(y / 0.25), bu = fract(u / 0.62 + 0.5 * mod(fila, 2.0));
+          return h + lad * (1.0 - mk) * sua(bu, 0.05, 0.95, 0.04) * sua(fract(y / 0.25), 0.11, 0.89, 0.09) * 0.022;
+        }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         float lado = step(abs(vON.y), 0.5);
         float u = abs(vON.x) > 0.5 ? vWP.z : vWP.x;
@@ -183,6 +197,13 @@ function materialEdificio(uRuido) {
         base *= 1.0 - 0.30 * smoothstep(0.52, 0.80, cho) * lado;
         float hum = lado * (1.0 - smoothstep(0.0, 2.6, y + (man - 0.5) * 3.0));
         base = mix(base, base * vec3(0.62, 0.62, 0.54), hum * 0.7);
+        float cercaF = ${relieve ? '1.0 - smoothstep(35.0, 80.0, length(vViewPosition))' : '0.0'};
+        float lad = lado * step(0.6, h21(vec2(sem, 3.0))) * step(3.9, y);
+        if (lad * cercaF > 0.0) { // ladrillo: cada pieza de un tono, y la junta clara
+          float fila = floor(y / 0.25), ub = u / 0.62 + 0.5 * mod(fila, 2.0);
+          float pieza = sua(fract(ub), 0.05, 0.95, 0.03) * sua(fract(y / 0.25), 0.11, 0.89, 0.06);
+          base *= mix(1.0, mix(1.10, 0.86 + 0.2 * h21(vec2(floor(ub), fila)), pieza), cercaF);
+        }
         float esc = lado * bajo * caja(y, 0.45, 2.9) * caja(fu, 0.05, 0.95);
         float franja = lado * bajo * caja(y, 3.0, 3.7);
         float ven = lado * (1.0 - bajo) * techo * caja(fu, 0.22, 0.78) * caja(fv, 0.28, 0.84);
@@ -204,6 +225,18 @@ function materialEdificio(uRuido) {
         gVid = max(ven, esc);`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.08, gVid);')
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, 0.35, gVid);');
+    if (relieve) sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        // El paso crece con el tamaño del píxel: un bisel más fino que él parpadearía.
+        float e = max(0.02, length(fwidth(vec2(u, y))));
+        if (lado * cercaF > 0.0) {
+          float h0 = altura(u, y, techo, lad);
+          vec2 dh = clamp(vec2(altura(u + e, y, techo, lad) - h0, altura(u, y + e, techo, lad) - h0) / e, -1.6, 1.6) * (1.0 - gVid); // el vidrio es plano: el bisel es de la pared
+          // Cada vidrio queda apenas torcido: así no reflejan todos lo mismo.
+          dh += gVid * (vec2(h21(vec2(col, piso + sem)), h21(vec2(piso, col + sem))) - 0.5) * 0.05;
+          dh *= cercaF;
+          vec3 g3 = abs(vON.x) > 0.5 ? vec3(0.0, dh.y, dh.x) : vec3(dh.x, dh.y, 0.0);
+          normal = normalize(normal - (viewMatrix * vec4(g3, 0.0)).xyz);
+        }`);
   };
   return m;
 }
@@ -216,7 +249,8 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   scene.fog = new THREE.Fog(HORIZONTE.clone(), 170, 720);
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
-  const uRuido = { value: texturaRuido(!alta) }, uT = { value: 0 }, rel = alta ? 1 : 0;
+  const uRuido = { value: texturaRuido(!alta) }, uT = { value: 0 };
+  const fuerzaN = f => new THREE.Vector2(f, f);
 
   // Cielo y reflejos del entorno
   const cielo = new THREE.Mesh(new THREE.SphereGeometry(820, 32, 16), materialCielo(uRuido, uT));
@@ -265,7 +299,8 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   });
   tAcera.repeat.set(1 / 8, 1 / 8); tAcera.anisotropy = aniso;
   const forma = new THREE.Shape(TIERRA.map(([x, z]) => new THREE.Vector2(x, -z)));
-  const tierra = new THREE.Mesh(new THREE.ShapeGeometry(forma), conRuido(new THREE.MeshStandardMaterial({ map: tAcera, roughness: 0.95 }), 'acera', uRuido, 0.5 * rel));
+  const nAcera = normalBaldosas(64, 64, aniso); nAcera.repeat.copy(tAcera.repeat);
+  const tierra = new THREE.Mesh(new THREE.ShapeGeometry(forma), conRuido(new THREE.MeshStandardMaterial({ map: tAcera, normalMap: nAcera, normalScale: fuerzaN(0.9), roughness: 0.95 }), 'acera', uRuido));
   tierra.rotation.x = -Math.PI / 2; tierra.receiveShadow = true; scene.add(tierra);
 
   // Malecón y baranda
@@ -288,11 +323,12 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
     for (let i = 0; i <= w; i += 64) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.stroke(); }
     for (let j = 0; j <= h; j += 32) { g.beginPath(); g.moveTo(0, j); g.lineTo(w, j); g.stroke(); }
   });
-  const tAdoq = texturaCalle('adoquin', null, aniso);
+  const tAdoq = texturaCalle('adoquin', null, aniso), nAdoq = normalAdoquin(aniso), nPlaza = normalBaldosas(64, 32, aniso), nAsf = normalAsfalto(aniso);
   for (const p of PLAZAS) {
     const t = (p.sup === 'adoquin' ? tAdoq : tPlaza).clone(); t.needsUpdate = true; t.anisotropy = aniso;
     t.repeat.set((p.x1 - p.x0) / 8, (p.z1 - p.z0) / 8);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(p.x1 - p.x0, p.z1 - p.z0), conRuido(new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }), p.sup === 'adoquin' ? 'adoquin' : 'acera', uRuido, 0.5 * rel));
+    const n = (p.sup === 'adoquin' ? nAdoq : nPlaza).clone(); n.needsUpdate = true; n.repeat.copy(t.repeat);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(p.x1 - p.x0, p.z1 - p.z0), conRuido(new THREE.MeshStandardMaterial({ map: t, normalMap: n, roughness: 0.9 }), p.sup === 'adoquin' ? 'adoquin' : 'acera', uRuido));
     m.rotation.x = -Math.PI / 2; m.position.set((p.x0 + p.x1) / 2, 0.012, (p.z0 + p.z1) / 2); m.receiveShadow = true; scene.add(m);
   }
 
@@ -301,7 +337,10 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   const centrales = { avenida: '#f2c230', costanera: '#ffffff', faro: '#f2f2f2', alta: '#f2f2f2' };
   const mBordillo = conRuido(new THREE.MeshStandardMaterial({ color: 0xcfc9bd, roughness: 0.85, side: THREE.DoubleSide }), 'acera', uRuido);
   for (const c of CALLES) {
-    const m = new THREE.Mesh(cinta(c.m, c.ancho, alturas[c.id]), conRuido(new THREE.MeshStandardMaterial({ map: texturaCalle(c.sup, centrales[c.id] || '#fff', aniso), roughness: 0.82 }), c.sup === 'adoquin' ? 'adoquin' : 'asfalto', uRuido, 0.8 * rel));
+    // El adoquín comparte cuadrícula con su textura; la gravilla se repite cada 3 m.
+    const adoq = c.sup === 'adoquin', n = adoq ? nAdoq : nAsf.clone();
+    if (!adoq) { n.needsUpdate = true; n.repeat.set(c.ancho / 3, LARGO / 3); }
+    const m = new THREE.Mesh(cinta(c.m, c.ancho, alturas[c.id]), conRuido(new THREE.MeshStandardMaterial({ map: texturaCalle(c.sup, centrales[c.id] || '#fff', aniso), normalMap: n, normalScale: fuerzaN(adoq ? 1 : 0.7), roughness: 0.82 }), adoq ? 'adoquin' : 'asfalto', uRuido));
     m.receiveShadow = true; scene.add(m);
     const b = new THREE.Mesh(bordillos(c), mBordillo); b.receiveShadow = true; scene.add(b);
   }
@@ -340,7 +379,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
     if (torre) cuerpos.push({ x: cx + (rr() - 0.5) * 2, z: cz + (rr() - 0.5) * 2, w: w * 0.66, d: d * 0.66, h: l.alto - h1 + 4, y: h1, color: new THREE.Color(color).multiplyScalar(0.92).getHex() });
   }
   for (const m of MUROS) cuerpos.push({ x: m.x, z: m.z, w: m.hx * 2, d: m.hz * 2, h: m.alto, y: 0, color: 0x9b5a3c });
-  const edif = new THREE.InstancedMesh(geoCaja, materialEdificio(uRuido), cuerpos.length);
+  const edif = new THREE.InstancedMesh(geoCaja, materialEdificio(uRuido, alta), cuerpos.length);
   const pretil = new THREE.InstancedMesh(geoCaja, new THREE.MeshStandardMaterial({ color: 0x8b8378, roughness: 0.9 }), cuerpos.length);
   const col = new THREE.Color();
   cuerpos.forEach((b, i) => {
@@ -366,7 +405,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
 
   // Puestos del mercado: mostrador, fruta, postes y toldo a rayas
   const tToldo = ['#e63946', '#2a9d8f', '#f4a261', '#457b9d', '#e9c46a'].map(c => lienzo(64, 64, (g, w, h) => { g.fillStyle = '#f7f3e8'; g.fillRect(0, 0, w, h); g.fillStyle = c; for (let i = 0; i < 4; i++) g.fillRect(i * 16, 0, 8, h); }));
-  const mMadera = conRuido(new THREE.MeshStandardMaterial({ color: 0x8a5a3b, roughness: 0.85 }), 'madera', uRuido);
+  const mMadera = conRuido(new THREE.MeshStandardMaterial({ color: 0x8a5a3b, normalMap: normalTablas(5), roughness: 0.85 }), 'madera', uRuido);
   const mostr = new THREE.InstancedMesh(geoCaja, mMadera, mundo.puestos.length);
   mundo.puestos.forEach((p, i) => mostr.setMatrixAt(i, M.makeScale(p.hx * 2, 1.0, p.hz * 2).setPosition(p.x, 0, p.z)));
   mostr.castShadow = mostr.receiveShadow = true; scene.add(mostr);
@@ -398,7 +437,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
 
   // Cajones del callejón
   const tCaja = lienzo(64, 64, (g, w, h) => { g.fillStyle = '#b8864e'; g.fillRect(0, 0, w, h); g.fillStyle = '#7a5530'; for (let y = 0; y < h; y += 16) g.fillRect(0, y + 12, w, 4); g.fillRect(0, 0, 5, h); g.fillRect(w - 5, 0, 5, h); });
-  const mCaja = new THREE.MeshStandardMaterial({ map: tCaja, roughness: 0.85 });
+  const mCaja = new THREE.MeshStandardMaterial({ map: tCaja, normalMap: normalTablas(4), roughness: 0.85 });
   const r = azar(3);
   for (const c of CAJONES) for (let k = 0; k < 4; k++) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.6, 0.7), mCaja);
@@ -416,7 +455,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
 
   // Árboles y palmeras
   const arb = mundo.arboles.filter(a => a.tipo === 'arbol'), pal = mundo.arboles.filter(a => a.tipo === 'palmera');
-  const mTronco = new THREE.MeshStandardMaterial({ color: 0x5b4636, roughness: 0.9 });
+  const mTronco = new THREE.MeshStandardMaterial({ color: 0x5b4636, normalMap: normalCorteza(), roughness: 0.9 });
   const troncos = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16, 0.24, 3.2, 7), mTronco, Math.max(1, arb.length));
   const copas = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.9, 1), conRuido(new THREE.MeshStandardMaterial({ roughness: 0.85, flatShading: true }), 'hoja', uRuido), Math.max(1, arb.length * 2));
   const verdes = [0x4f7f3a, 0x5d8f40, 0x3f6e35, 0x6b9a48];
@@ -775,7 +814,7 @@ export function crearKart(color = 0xff5a1f, fantasma = false) {
   const pint = fantasma ? new THREE.MeshStandardMaterial({ color, roughness: 0.3, ...op })
     : new THREE.MeshPhysicalMaterial({ color, roughness: 0.34, metalness: 0.1, clearcoat: 0.8, clearcoatRoughness: 0.1, envMapIntensity: 0.6 });
   const negro = new THREE.MeshStandardMaterial({ color: 0x16161a, roughness: 0.6, ...op });
-  const goma = new THREE.MeshStandardMaterial({ color: 0x1b1b1d, roughness: 0.9, ...op });
+  const goma = new THREE.MeshStandardMaterial({ color: 0x1b1b1d, normalMap: normalNeumatico(), roughness: 0.9, ...op });
   const vidrio = new THREE.MeshStandardMaterial({ color: 0x0f1a24, roughness: 0.03, metalness: 0.7, transparent: true, opacity: fantasma ? 0.3 : 0.78, depthWrite: false });
   const llanta = new THREE.MeshStandardMaterial({ color: 0xb8bec6, roughness: 0.25, metalness: 0.95, ...op });
   const cromo = new THREE.MeshStandardMaterial({ color: 0xe6e9ee, roughness: 0.15, metalness: 1, ...op });

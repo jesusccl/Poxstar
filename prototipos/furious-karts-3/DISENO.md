@@ -125,6 +125,11 @@ locales y fáciles de editar en `localStorage`: no son oficiales en ningún caso
   mundo. Dibujar un cuadro por software cuesta un 9 % más en calidad alta y un
   18 % más en baja. Con filtrado anisótropo era un 27 % y un 55 %, por eso no lo
   lleva.
+- **Mapas de normales hechos en código.** Se dibuja la altura de cada superficie
+  con la misma cuadrícula que su color y de la pendiente sale la normal. Las
+  fachadas calculan el relieve en el shader (marcos, vidrios hundidos, cornisas
+  y ladrillo) porque no llevan textura; eso solo en calidad alta. Por software
+  no se notó diferencia por cuadro; la carga subió unos 0,4 s.
 - **Coste del postproceso, medido solo por software.** Calidad alta: sombreado
   de contacto (GTAO), brillo, color de tarde y SMAA. Calidad baja (táctil):
   brillo a media resolución, color y FXAA, sin sombreado de contacto. En el
