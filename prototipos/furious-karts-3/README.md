@@ -5,8 +5,8 @@ y una carrera cronometrada desde la plaza de salida hasta el arco del muelle.
 
 Es un prototipo interno. No está enlazado desde la portada, no figura en
 `data/juegos.json` y no carga `js/poxstar-core.js` (no registra sesiones ni
-logros). La página lleva `noindex`. Como GitHub Pages publica `main` entero,
-**esta carpeta no debe llegar a `main`** hasta que se decida publicarla.
+logros). La página lleva `noindex`. Está publicada para
+probarla en `poxstar.com/prototipos/furious-karts-3/`, sin enlace desde la portada.
 
 ## Arrancar
 
