@@ -4,6 +4,7 @@
 // degradado y reflejos del cielo (PMREM) en vidrios, pintura y mar.
 import * as THREE from 'three';
 import { CALLES, PLAZAS, TIERRA, COSTA, META, SALIDA, PILARES_META, FARO, SENALES, MUROS, CAJONES, azar } from './mapa.js';
+import { texturaRuido, conRuido } from './ruido.js';
 
 const COLOR_ZONA = {
   avenida: [0x8792ad, 0xd8c7a8, 0xa5b1bf, 0xe9dfcc, 0x7c8a9c, 0xc9a98a],
@@ -53,20 +54,27 @@ const M4 = (x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, s = 1) => new THREE.Mat
 // ---------------------------------------------------------------- cielo
 const GLSL_CIELO = {
   vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-  fragmentShader: `varying vec3 vDir; uniform vec3 uH; uniform vec3 uC; uniform vec3 uSol;
+  fragmentShader: `varying vec3 vDir; uniform vec3 uH; uniform vec3 uC; uniform vec3 uSol; uniform sampler2D uRuido; uniform float uT;
+    float nube(vec2 p){ return texture2D(uRuido, p).r * 0.68 + texture2D(uRuido, p * 2.7 + 0.31).g * 0.32; }
     void main(){ vec3 d = normalize(vDir); float h = d.y;
       vec3 c = mix(uH, uC, pow(clamp(h,0.0,1.0), 0.42));
       c = mix(c, uH * vec3(0.78,0.8,0.82), smoothstep(0.0,-0.25,h));
       float s = max(dot(d, uSol), 0.0);
       c += vec3(1.0,0.86,0.62) * (pow(s, 900.0) * 6.0 + pow(s, 12.0) * 0.28);
+      if (h > 0.01) { // nubes de ruido, proyectadas en un techo plano que se mueve despacio
+        vec2 p = d.xz / (h + 0.16) * 0.13 + vec2(uT * 0.0012, uT * 0.0005);
+        float n = nube(p), luz = clamp((n - nube(p + uSol.xz * 0.03)) * 3.0 + 0.62, 0.0, 1.0);
+        float m = smoothstep(0.50, 0.70, n) * smoothstep(0.01, 0.16, h);
+        c = mix(c, mix(uH * vec3(0.66, 0.70, 0.78), vec3(1.05, 1.0, 0.93), luz), m * 0.85);
+      }
       gl_FragColor = vec4(c, 1.0);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
     }`,
 };
-function materialCielo() {
+function materialCielo(uRuido, uT) {
   return new THREE.ShaderMaterial({ ...GLSL_CIELO, side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { uH: { value: HORIZONTE }, uC: { value: CENIT }, uSol: { value: SOL_DIR } } });
+    uniforms: { uH: { value: HORIZONTE }, uC: { value: CENIT }, uSol: { value: SOL_DIR }, uRuido, uT } });
 }
 
 // ---------------------------------------------------------------- calzadas
@@ -139,9 +147,10 @@ function bordillos(c) {
 // ---------------------------------------------------------------- fachadas
 // Ventanas, planta baja con escaparates, cornisas y vidrios que reflejan el cielo,
 // todo calculado en el shader a partir de la posición en el mundo.
-function materialEdificio() {
+function materialEdificio(uRuido) {
   const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.0 });
   m.onBeforeCompile = sh => {
+    sh.uniforms.uRuido = uRuido;
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vON; varying float vAlto; varying float vSem;')
       .replace('#include <project_vertex>', `#include <project_vertex>
@@ -155,7 +164,7 @@ function materialEdificio() {
         vWP = (modelMatrix * wp4).xyz; vON = objectNormal;`);
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', `#include <common>
-        varying vec3 vWP; varying vec3 vON; varying float vAlto; varying float vSem;
+        varying vec3 vWP; varying vec3 vON; varying float vAlto; varying float vSem; uniform sampler2D uRuido;
         float h21(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
         float caja(float a, float lo, float hi){ return step(lo, a) * step(a, hi); }
         float gVid = 0.0;`)
@@ -167,7 +176,13 @@ function materialEdificio() {
         float col = floor(u / 3.1), piso = floor(y / 3.4), sem = floor(vSem * 64.0 + 0.5);
         float bajo = step(y, 3.9);
         float techo = step(y, vAlto - 1.0);
-        vec3 base = diffuseColor.rgb * (0.95 + 0.06 * h21(vec2(floor(u * 1.2), floor(y * 1.2)) + sem));
+        // Pintura gastada: manchas, chorretones verticales y humedad al pie, con ruido.
+        vec2 pf = vec2(u, y) + sem * 7.3;
+        float man = texture2D(uRuido, pf / 19.0).r, cho = texture2D(uRuido, vec2(pf.x / 5.0, pf.y / 70.0)).g, gra = texture2D(uRuido, pf / 2.6).a;
+        vec3 base = diffuseColor.rgb * mix(0.80, 1.16, man) * mix(0.96, 1.04, gra);
+        base *= 1.0 - 0.30 * smoothstep(0.52, 0.80, cho) * lado;
+        float hum = lado * (1.0 - smoothstep(0.0, 2.6, y + (man - 0.5) * 3.0));
+        base = mix(base, base * vec3(0.62, 0.62, 0.54), hum * 0.7);
         float esc = lado * bajo * caja(y, 0.45, 2.9) * caja(fu, 0.05, 0.95);
         float franja = lado * bajo * caja(y, 3.0, 3.7);
         float ven = lado * (1.0 - bajo) * techo * caja(fu, 0.22, 0.78) * caja(fv, 0.28, 0.84);
@@ -201,11 +216,13 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   scene.fog = new THREE.Fog(HORIZONTE.clone(), 170, 720);
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
+  const uRuido = { value: texturaRuido(!alta) }, uT = { value: 0 }, rel = alta ? 1 : 0;
+
   // Cielo y reflejos del entorno
-  const cielo = new THREE.Mesh(new THREE.SphereGeometry(820, 32, 16), materialCielo());
+  const cielo = new THREE.Mesh(new THREE.SphereGeometry(820, 32, 16), materialCielo(uRuido, uT));
   cielo.renderOrder = -1; scene.add(cielo);
   const pm = new THREE.PMREMGenerator(renderer);
-  const env = new THREE.Scene(); env.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), materialCielo()));
+  const env = new THREE.Scene(); env.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), materialCielo(uRuido, uT)));
   const suelo = new THREE.Mesh(new THREE.CircleGeometry(48, 24), new THREE.MeshBasicMaterial({ color: 0x8a8378 }));
   suelo.rotation.x = -Math.PI / 2; suelo.position.y = -2; env.add(suelo);
   scene.environment = pm.fromScene(env, 0.02).texture;
@@ -234,6 +251,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   }, false);
   tOlas.repeat.set(90, 90);
   const marMat = new THREE.MeshStandardMaterial({ color: 0x1b5d86, roughness: 0.12, metalness: 0.15, normalMap: tOlas, normalScale: new THREE.Vector2(0.55, 0.55) });
+  conRuido(marMat, 'mar', uRuido);
   const mar = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), marMat);
   mar.rotation.x = -Math.PI / 2; mar.position.set(220, -1.2, 50); scene.add(mar);
 
@@ -247,11 +265,11 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   });
   tAcera.repeat.set(1 / 8, 1 / 8); tAcera.anisotropy = aniso;
   const forma = new THREE.Shape(TIERRA.map(([x, z]) => new THREE.Vector2(x, -z)));
-  const tierra = new THREE.Mesh(new THREE.ShapeGeometry(forma), new THREE.MeshStandardMaterial({ map: tAcera, roughness: 0.95 }));
+  const tierra = new THREE.Mesh(new THREE.ShapeGeometry(forma), conRuido(new THREE.MeshStandardMaterial({ map: tAcera, roughness: 0.95 }), 'acera', uRuido, 0.5 * rel));
   tierra.rotation.x = -Math.PI / 2; tierra.receiveShadow = true; scene.add(tierra);
 
   // Malecón y baranda
-  const piedra = new THREE.MeshStandardMaterial({ color: 0x938a7c, roughness: 0.95 });
+  const piedra = conRuido(new THREE.MeshStandardMaterial({ color: 0x938a7c, roughness: 0.95 }), 'acera', uRuido);
   const azul = new THREE.MeshStandardMaterial({ color: 0x2b6cb0, roughness: 0.4, metalness: 0.5 });
   for (const [a, b] of COSTA) {
     const [x0, z0] = TIERRA[a], [x1, z1] = TIERRA[b], L = Math.hypot(x1 - x0, z1 - z0), ry = -Math.atan2(z1 - z0, x1 - x0);
@@ -274,16 +292,16 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   for (const p of PLAZAS) {
     const t = (p.sup === 'adoquin' ? tAdoq : tPlaza).clone(); t.needsUpdate = true; t.anisotropy = aniso;
     t.repeat.set((p.x1 - p.x0) / 8, (p.z1 - p.z0) / 8);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(p.x1 - p.x0, p.z1 - p.z0), new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(p.x1 - p.x0, p.z1 - p.z0), conRuido(new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }), p.sup === 'adoquin' ? 'adoquin' : 'acera', uRuido, 0.5 * rel));
     m.rotation.x = -Math.PI / 2; m.position.set((p.x0 + p.x1) / 2, 0.012, (p.z0 + p.z1) / 2); m.receiveShadow = true; scene.add(m);
   }
 
   // Calles, bordillos y piano en las curvas cerradas
   const alturas = { callejon: 0.02, faro: 0.03, alta: 0.03, costanera: 0.04, avenida: 0.05 };
   const centrales = { avenida: '#f2c230', costanera: '#ffffff', faro: '#f2f2f2', alta: '#f2f2f2' };
-  const mBordillo = new THREE.MeshStandardMaterial({ color: 0xcfc9bd, roughness: 0.85, side: THREE.DoubleSide });
+  const mBordillo = conRuido(new THREE.MeshStandardMaterial({ color: 0xcfc9bd, roughness: 0.85, side: THREE.DoubleSide }), 'acera', uRuido);
   for (const c of CALLES) {
-    const m = new THREE.Mesh(cinta(c.m, c.ancho, alturas[c.id]), new THREE.MeshStandardMaterial({ map: texturaCalle(c.sup, centrales[c.id] || '#fff', aniso), roughness: 0.82 }));
+    const m = new THREE.Mesh(cinta(c.m, c.ancho, alturas[c.id]), conRuido(new THREE.MeshStandardMaterial({ map: texturaCalle(c.sup, centrales[c.id] || '#fff', aniso), roughness: 0.82 }), c.sup === 'adoquin' ? 'adoquin' : 'asfalto', uRuido, 0.8 * rel));
     m.receiveShadow = true; scene.add(m);
     const b = new THREE.Mesh(bordillos(c), mBordillo); b.receiveShadow = true; scene.add(b);
   }
@@ -322,7 +340,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
     if (torre) cuerpos.push({ x: cx + (rr() - 0.5) * 2, z: cz + (rr() - 0.5) * 2, w: w * 0.66, d: d * 0.66, h: l.alto - h1 + 4, y: h1, color: new THREE.Color(color).multiplyScalar(0.92).getHex() });
   }
   for (const m of MUROS) cuerpos.push({ x: m.x, z: m.z, w: m.hx * 2, d: m.hz * 2, h: m.alto, y: 0, color: 0x9b5a3c });
-  const edif = new THREE.InstancedMesh(geoCaja, materialEdificio(), cuerpos.length);
+  const edif = new THREE.InstancedMesh(geoCaja, materialEdificio(uRuido), cuerpos.length);
   const pretil = new THREE.InstancedMesh(geoCaja, new THREE.MeshStandardMaterial({ color: 0x8b8378, roughness: 0.9 }), cuerpos.length);
   const col = new THREE.Color();
   cuerpos.forEach((b, i) => {
@@ -348,7 +366,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
 
   // Puestos del mercado: mostrador, fruta, postes y toldo a rayas
   const tToldo = ['#e63946', '#2a9d8f', '#f4a261', '#457b9d', '#e9c46a'].map(c => lienzo(64, 64, (g, w, h) => { g.fillStyle = '#f7f3e8'; g.fillRect(0, 0, w, h); g.fillStyle = c; for (let i = 0; i < 4; i++) g.fillRect(i * 16, 0, 8, h); }));
-  const mMadera = new THREE.MeshStandardMaterial({ color: 0x8a5a3b, roughness: 0.85 });
+  const mMadera = conRuido(new THREE.MeshStandardMaterial({ color: 0x8a5a3b, roughness: 0.85 }), 'madera', uRuido);
   const mostr = new THREE.InstancedMesh(geoCaja, mMadera, mundo.puestos.length);
   mundo.puestos.forEach((p, i) => mostr.setMatrixAt(i, M.makeScale(p.hx * 2, 1.0, p.hz * 2).setPosition(p.x, 0, p.z)));
   mostr.castShadow = mostr.receiveShadow = true; scene.add(mostr);
@@ -400,7 +418,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   const arb = mundo.arboles.filter(a => a.tipo === 'arbol'), pal = mundo.arboles.filter(a => a.tipo === 'palmera');
   const mTronco = new THREE.MeshStandardMaterial({ color: 0x5b4636, roughness: 0.9 });
   const troncos = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16, 0.24, 3.2, 7), mTronco, Math.max(1, arb.length));
-  const copas = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.9, 1), new THREE.MeshStandardMaterial({ roughness: 0.85, flatShading: true }), Math.max(1, arb.length * 2));
+  const copas = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.9, 1), conRuido(new THREE.MeshStandardMaterial({ roughness: 0.85, flatShading: true }), 'hoja', uRuido), Math.max(1, arb.length * 2));
   const verdes = [0x4f7f3a, 0x5d8f40, 0x3f6e35, 0x6b9a48];
   troncos.count = arb.length; copas.count = arb.length * 2;
   arb.forEach((a, i) => {
@@ -415,7 +433,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   const geoPalmTronco = unir([...Array(6)].map((_, k) => [new THREE.CylinderGeometry(0.17 - k * 0.012, 0.2 - k * 0.012, 1.25, 7), M4(k * k * 0.025, 0.62 + k * 1.2, 0, 0, 0, -k * 0.035)]));
   const geoPalmHojas = unir([...Array(7)].map((_, k) => [new THREE.BoxGeometry(0.5, 0.05, 3.2), M4(Math.sin(k / 7 * Math.PI * 2) * 1.5 + 0.9, 7.05, Math.cos(k / 7 * Math.PI * 2) * 1.5, 0.35, k / 7 * Math.PI * 2, 0)]));
   const ptr = new THREE.InstancedMesh(geoPalmTronco, new THREE.MeshStandardMaterial({ color: 0x8a6b4a, roughness: 0.9 }), Math.max(1, pal.length));
-  const pho = new THREE.InstancedMesh(geoPalmHojas, new THREE.MeshStandardMaterial({ color: 0x4e8a3a, roughness: 0.8, side: THREE.DoubleSide }), Math.max(1, pal.length));
+  const pho = new THREE.InstancedMesh(geoPalmHojas, conRuido(new THREE.MeshStandardMaterial({ color: 0x4e8a3a, roughness: 0.8, side: THREE.DoubleSide }), 'hoja', uRuido), Math.max(1, pal.length));
   ptr.count = pho.count = pal.length;
   pal.forEach((a, i) => { const m = M4(a.x, 0, a.z, 0, rr() * 6.28, 0); ptr.setMatrixAt(i, m); pho.setMatrixAt(i, m); });
   ptr.castShadow = pho.castShadow = true; scene.add(ptr, pho);
@@ -493,6 +511,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
     const paso = (2 * R) / sol.shadow.mapSize.x;
     _o.set(Math.round(auto.x / paso) * paso, 0, Math.round(auto.z / paso) * paso);
     sol.target.position.copy(_o); sol.position.copy(_o).addScaledVector(SOL_DIR, 180);
+    uT.value += dt;
     tOlas.offset.x += dt * 0.004; tOlas.offset.y += dt * 0.0025;
     const v = auto.velocidad, frenazo = auto.frena > 0 && auto.vF > 9;
     if (auto.deriva || frenazo) marcar(auto); else ultimaMarca = [null, null];

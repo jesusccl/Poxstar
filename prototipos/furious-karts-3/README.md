@@ -103,6 +103,7 @@ pueda aplicarlas igual.
 | `js/carrera.js` | Cuenta atrás, cronómetro y validación | no |
 | `js/piloto.js` | Piloto automático, solo para pruebas | no |
 | `js/escena.js` | Dibujo del barrio y del kart: cielo, sol con sombras, fachadas con balcones, toldos y letreros, cables, árboles, autos estacionados, vendedores, mar, marcas de frenada y humo; el kart (carrocería curva generada en código, piloto con casco, llantas de cinco radios) | sí |
+| `js/ruido.js` | Ruido procedural: genera la textura al cargar y la aplica a suelos, fachadas, árboles y mar (también da las nubes) | sí |
 | `js/postproceso.js` | Filtros sobre la imagen: sombreado de contacto, brillo, color de tarde y antialiasing | sí |
 | `js/camara.js` | Cámara de persecución que no atraviesa fachadas | sí |
 | `js/entrada.js` | Teclado, táctil y mando | no |

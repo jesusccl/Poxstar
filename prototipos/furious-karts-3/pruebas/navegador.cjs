@@ -2,11 +2,12 @@
 // inválida, reinicios, teclado en tiempo real y táctil EMULADO (no es un
 // teléfono real). Levanta su propio servidor estático.
 // Uso: node prototipos/furious-karts-3/pruebas/navegador.cjs [carpeta-capturas]
+// Con PARTE=escritorio o PARTE=tactil corre solo esa mitad (se pueden lanzar a la vez).
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium, devices } = require('playwright');
 
 const RAIZ = path.resolve(__dirname, '..');
-const CAPT = process.argv[2] || null;
+const CAPT = process.argv[2] || null, PARTE = process.env.PARTE || 'todo';
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.txt': 'text/plain' };
 const srv = http.createServer((req, res) => {
   const f = path.join(RAIZ, decodeURIComponent(req.url.split('?')[0].split('#')[0]).replace(/\/$/, '/index.html'));
@@ -24,6 +25,7 @@ const ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swif
   const b = await chromium.launch({ args: ARGS });
 
   // ------------------------------------------------------------ escritorio
+  if (PARTE !== 'tactil') {
   console.log('Escritorio (1280×720, teclado)');
   const ctx = await b.newContext({ viewport: { width: 1280, height: 720 } });
   const p = await ctx.newPage();
@@ -98,11 +100,15 @@ const ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swif
   await p.waitForFunction(() => __fk3.estado().v > 8, null, { timeout: 60000 }).catch(() => {});
   const ek = await est();
   ok(ek.v > 8 && ek.x > -8, `W acelera (${(ek.v * 3.6).toFixed(0)} km/h)`);
-  await p.keyboard.down('KeyA'); await p.waitForTimeout(500); await p.keyboard.up('KeyA');
+  await p.keyboard.down('KeyA'); await p.waitForFunction(() => __fk3.auto.h > Math.PI / 2 + 0.05, null, { timeout: 30000 }).catch(() => {}); await p.keyboard.up('KeyA');
   const h1 = await p.evaluate(() => __fk3.auto.h);
   ok(h1 > Math.PI / 2 + 0.05, 'A gira a la izquierda');
-  await p.keyboard.up('KeyW'); await p.keyboard.down('KeyS'); await p.waitForTimeout(1000); await p.keyboard.up('KeyS');
-  ok((await est()).v < ek.v, 'S frena');
+  // Se compara con la velocidad justo antes de frenar y se exige perder la mitad (soltar el acelerador no basta).
+  await p.keyboard.up('KeyW'); const vAntes = (await est()).v; await p.keyboard.down('KeyS');
+  const t1 = await p.evaluate(() => __fk3.carrera.tiempo);
+  await p.waitForFunction(v => __fk3.estado().v < v / 2, vAntes, { timeout: 30000 }).catch(() => {});
+  const vDesp = (await est()).v, tFreno = await p.evaluate(() => __fk3.carrera.tiempo) - t1; await p.keyboard.up('KeyS');
+  ok(vDesp < vAntes / 2 && tFreno < 1.5, `S frena (de ${(vAntes * 3.6).toFixed(0)} a ${(vDesp * 3.6).toFixed(0)} km/h en ${tFreno.toFixed(1)} s de juego)`);
   await p.keyboard.press('Escape');
   ok((await est()).app === 'pausa' && await p.isVisible('#pausa'), 'Esc pausa');
   const tp = (await est()).t; await p.waitForTimeout(400);
@@ -114,8 +120,10 @@ const ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swif
   if (CAPT) await p.screenshot({ path: path.join(CAPT, 'teclado.png') });
   ok(errores.length === 0, 'sin errores en consola' + (errores.length ? ': ' + errores.join(' | ') : ''));
   await ctx.close();
+  }
 
   // ------------------------------------------------------------ táctil emulado
+  if (PARTE !== 'escritorio') {
   console.log('Táctil EMULADO (Pixel 7 de Playwright, no un teléfono real)');
   const tc = await b.newContext({ ...devices['Pixel 7'], viewport: { width: 915, height: 412 }, isMobile: true, hasTouch: true });
   const t = await tc.newPage();
@@ -155,6 +163,7 @@ const ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swif
   ok((await t.evaluate(() => __fk3.estado())).fase === 'cuenta', 'CORRER empieza una carrera desde el modo libre');
   ok(errT.length === 0, 'sin errores en consola (táctil)' + (errT.length ? ': ' + errT.join(' | ') : ''));
   await tc.close();
+  }
 
   await b.close(); srv.close();
   console.log(fallos ? `\n${fallos} prueba(s) fallaron` : '\nTodo bien');
