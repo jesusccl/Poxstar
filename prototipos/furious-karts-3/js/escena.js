@@ -5,13 +5,14 @@
 import * as THREE from 'three';
 import { CALLES, PLAZAS, TIERRA, COSTA, META, SALIDA, PILARES_META, FARO, SENALES, MUROS, CAJONES, azar } from './mapa.js';
 import { texturaRuido, conRuido } from './ruido.js';
-import { superficieAdoquin, superficieBaldosas, normalAsfalto, rugosidadAsfalto, superficieTablas, superficieCorteza, superficieNeumatico } from './relieve.js';
+import { superficieAdoquin, superficieBaldosas, superficieAsfalto, rugosidadAsfalto, superficieTablas, superficieCorteza, superficieNeumatico } from './relieve.js';
 
 // Mapas de una superficie listos para un material. Con `repeat` se clonan para que
 // cada malla lleve su escala. La rugosidad del mapa es absoluta: el factor va en 1.
 function mapasDe({ normal, rugosidad }, repeat = null) {
   const copia = t => { if (!repeat) return t; const c = t.clone(); c.needsUpdate = true; c.repeat.copy(repeat); return c; };
-  return { normalMap: copia(normal), roughnessMap: copia(rugosidad), roughness: 1 };
+  const r = copia(rugosidad); // verde: rugosidad; rojo: oclusión
+  return { normalMap: copia(normal), roughnessMap: r, aoMap: r, roughness: 1 };
 }
 
 const COLOR_ZONA = {
@@ -237,6 +238,25 @@ function materialEdificio(uRuido, relieve) {
         float polvo = smoothstep(0.45, 0.85, cho) * 0.16 + smoothstep(0.5, 0.8, gra) * 0.05 + (1.0 - smoothstep(0.28, 0.45, fv)) * (1.0 - bajo) * 0.12;
         roughnessFactor = mix(roughnessFactor, 0.05 + polvo, gVid);`)
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, 0.35, gVid);');
+    // Oclusión: rincones de vidrios hundidos, contorno de marcos, bajo cornisas y
+    // franjas, y pie de la pared. Solo apaga la luz del cielo, no la del sol.
+    sh.fragmentShader = sh.fragmentShader.replace('#include <aomap_fragment>', `#include <aomap_fragment>
+        if (lado > 0.5) {
+          float oc = 1.0 - 0.45 * exp(-y / 0.5);
+          if (bajo > 0.5) {
+            float dl = min(fu - 0.05, 0.95 - fu) * 3.1;
+            oc *= 1.0 - esc * 0.6 * exp(-min(dl, (2.9 - y) * 0.6) / 0.16);
+            oc *= 1.0 - (1.0 - esc) * step(y, 3.0) * 0.45 * exp(-(3.0 - y) / 0.2);
+          } else {
+            oc *= 1.0 - 0.5 * exp(-(1.0 - fv) * 3.4 / 0.22);
+            vec2 dv = vec2(min(fu - 0.22, 0.78 - fu) * 3.1, (0.84 - fv) * 3.4 * 0.6);
+            oc *= 1.0 - ven * 0.6 * exp(-min(dv.x, dv.y) / 0.14);
+            vec2 df = max(vec2(abs(fu - 0.5) - 0.33, abs(fv - 0.56) - 0.34) * vec2(3.1, 3.4), 0.0);
+            oc *= 1.0 - (1.0 - max(ven, marco)) * techo * 0.4 * exp(-length(df) / 0.13);
+          }
+          reflectedLight.indirectDiffuse *= oc;
+          reflectedLight.indirectSpecular *= mix(1.0, oc, 0.8);
+        }`);
     if (relieve) sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         // El paso crece con el tamaño del píxel: un bisel más fino que él parpadearía.
         float e = max(0.02, length(fwidth(vec2(u, y))));
@@ -334,7 +354,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
     for (let i = 0; i <= w; i += 64) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.stroke(); }
     for (let j = 0; j <= h; j += 32) { g.beginPath(); g.moveTo(0, j); g.lineTo(w, j); g.stroke(); }
   });
-  const tAdoq = texturaCalle('adoquin', null, aniso), sAdoq = superficieAdoquin(aniso), sPlaza = superficieBaldosas(64, 32, aniso), nAsf = normalAsfalto(aniso);
+  const tAdoq = texturaCalle('adoquin', null, aniso), sAdoq = superficieAdoquin(aniso), sPlaza = superficieBaldosas(64, 32, aniso), sAsf = superficieAsfalto(aniso);
   const rAsf = { doble: rugosidadAsfalto(true), simple: rugosidadAsfalto(false) };
   for (const p of PLAZAS) {
     const t = (p.sup === 'adoquin' ? tAdoq : tPlaza).clone(); t.needsUpdate = true; t.anisotropy = aniso;
@@ -349,9 +369,10 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   const mBordillo = conRuido(new THREE.MeshStandardMaterial({ color: 0xcfc9bd, roughness: 0.85, side: THREE.DoubleSide }), 'acera', uRuido);
   for (const c of CALLES) {
     // El adoquín comparte cuadrícula con su textura; la gravilla se repite cada 3 m.
-    const adoq = c.sup === 'adoquin', central = centrales[c.id] || '#fff', n = adoq ? sAdoq.normal : nAsf.clone();
-    if (!adoq) { n.needsUpdate = true; n.repeat.set(c.ancho / 3, LARGO / 3); }
-    const m = new THREE.Mesh(cinta(c.m, c.ancho, alturas[c.id]), conRuido(new THREE.MeshStandardMaterial({ map: texturaCalle(c.sup, central, aniso), normalMap: n, normalScale: fuerzaN(adoq ? 1 : 0.7), roughness: 1, roughnessMap: adoq ? sAdoq.rugosidad : central === '#f2c230' ? rAsf.doble : rAsf.simple }), adoq ? 'adoquin' : 'asfalto', uRuido));
+    const adoq = c.sup === 'adoquin', central = centrales[c.id] || '#fff', rep = new THREE.Vector2(c.ancho / 3, LARGO / 3);
+    const copia = t => { const k = t.clone(); k.needsUpdate = true; k.repeat.copy(rep); return k; };
+    const rel = adoq ? mapasDe(sAdoq) : { normalMap: copia(sAsf.normal), aoMap: copia(sAsf.oclusion), roughness: 1, roughnessMap: central === '#f2c230' ? rAsf.doble : rAsf.simple };
+    const m = new THREE.Mesh(cinta(c.m, c.ancho, alturas[c.id]), conRuido(new THREE.MeshStandardMaterial({ map: texturaCalle(c.sup, central, aniso), ...rel, normalScale: fuerzaN(adoq ? 1 : 0.7) }), adoq ? 'adoquin' : 'asfalto', uRuido));
     m.receiveShadow = true; scene.add(m);
     const b = new THREE.Mesh(bordillos(c), mBordillo); b.receiveShadow = true; scene.add(b);
   }

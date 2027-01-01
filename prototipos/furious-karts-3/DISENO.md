@@ -135,6 +135,11 @@ locales y fáciles de editar en `localStorage`: no son oficiales en ningún caso
   líneas: huellas de rodadura pulidas, pintura lisa y manchas de aceite. Es solo
   visual: el aceite no cambia el agarre. Por software no se notó diferencia
   clara por cuadro.
+- **Oclusión ambiental en las texturas, además de la de pantalla.** Sale de las
+  mismas alturas y viaja en el canal rojo del mapa de rugosidad; el asfalto lleva
+  una aparte porque su gravilla se repite a otra escala. En las fachadas se
+  calcula en el shader, también en calidad baja, que no tiene oclusión de
+  pantalla. Por software cuesta entre un 1 % y un 3 % más por cuadro.
 - **Coste del postproceso, medido solo por software.** Calidad alta: sombreado
   de contacto (GTAO), brillo, color de tarde y SMAA. Calidad baja (táctil):
   brillo a media resolución, color y FXAA, sin sombreado de contacto. En el

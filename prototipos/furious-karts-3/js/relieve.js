@@ -3,7 +3,8 @@
 // bordes y de su pendiente sale la normal que lee la luz. Los dibujos repiten la
 // misma cuadrícula que las texturas de color de escena.js: si cambia una, la otra.
 // De la misma altura sale el mapa de rugosidad: lo que sobresale se pule con el
-// uso y brilla más; las juntas guardan tierra y quedan mates.
+// uso y brilla más; las juntas guardan tierra y quedan mates. Y también la
+// oclusión ambiental: a un punto hundido entre vecinos altos le llega menos cielo.
 import * as THREE from 'three';
 import { azar } from './mapa.js';
 import { capaRuido } from './ruido.js';
@@ -45,15 +46,28 @@ function texturaDatos(px, w, h, aniso) {
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = aniso;
   return t;
 }
-// Rugosidad absoluta (0 espejo, 1 mate). three.js lee el canal verde.
-function texturaRugosidad(f, w, h) {
+// Rugosidad absoluta (0 espejo, 1 mate) en el canal verde y oclusión (1 abierto,
+// 0 tapado) en el rojo, que es donde las lee three.js: una textura para las dos.
+function texturaRugosidad(f, w, h, oclu = null) {
   const d = new Uint8ClampedArray(w * h * 4);
-  for (let i = 0; i < w * h; i++) { d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = f(i) * 255; d[i * 4 + 3] = 255; }
+  for (let i = 0; i < w * h; i++) { d[i * 4] = (oclu ? oclu[i] : 1) * 255; d[i * 4 + 1] = f(i) * 255; d[i * 4 + 3] = 255; }
   return texturaDatos(d, w, h, 1);
 }
 
-// Devuelve { normal, rugosidad }. `rugo` = [en lo hondo, en lo alto].
-function mapa(w, h, dibujar, { suave = 1, fuerza = 4, grano = 0, aniso = 1, rugo = [1, 0.7] } = {}) {
+// Oclusión a partir de las alturas: cuánto queda cada punto por debajo de la media
+// de su entorno, cerca (juntas marcadas) y algo más lejos (sombra suave).
+function oclusion(a, w, h, fuerza, radios) {
+  const o = new Float32Array(a.length).fill(1);
+  for (const r of radios) {
+    const m = suavizar(suavizar(a, w, h, r), w, h, r);
+    for (let i = 0; i < o.length; i++) o[i] -= Math.max(0, m[i] - a[i]) * fuerza / radios.length;
+  }
+  for (let i = 0; i < o.length; i++) o[i] = Math.max(0.15, o[i]);
+  return o;
+}
+
+// Devuelve { normal, rugosidad } (la rugosidad lleva también la oclusión). `rugo` = [en lo hondo, en lo alto].
+function mapa(w, h, dibujar, { suave = 1, fuerza = 4, grano = 0, aniso = 1, rugo = [1, 0.7], oclu = 2.2 } = {}) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d', { willReadFrequently: true });
   g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
@@ -69,7 +83,7 @@ function mapa(w, h, dibujar, { suave = 1, fuerza = 4, grano = 0, aniso = 1, rugo
     rugosidad: texturaRugosidad(i => {
       const k = Math.min(1, Math.max(0, a[i] * 1.5 - 0.3)), m = gasto[((i / w | 0) % 256) * 256 + (i % w) % 256];
       return rugo[0] + (rugo[1] - rugo[0]) * k + (m - 0.5) * 0.3 * k;
-    }, w, h),
+    }, w, h, oclusion(a, w, h, oclu, [3, 8])),
   };
 }
 const gris = v => { const n = Math.round(v * 255); return `rgb(${n},${n},${n})`; };
@@ -96,11 +110,11 @@ export function superficieBaldosas(cw, ch, aniso) {
 }
 
 // Asfalto: gravilla fina y alguna grieta. Se repite con su propia escala.
-export function normalAsfalto(aniso) {
+export function superficieAsfalto(aniso) {
   const piedra = capaRuido(256, 42, 2, 91), onda = capaRuido(256, 6, 3, 92), grieta = capaRuido(256, 3, 4, 93, true);
   const a = new Float32Array(256 * 256);
   for (let i = 0; i < a.length; i++) a[i] = piedra[i] * 0.55 + onda[i] * 0.5 - Math.max(0, grieta[i] - 0.84) * 3;
-  return texturaDatos(normalesDeAlturas(a, 256, 256, 2.4), 256, 256, aniso);
+  return { normal: texturaDatos(normalesDeAlturas(a, 256, 256, 2.4), 256, 256, aniso), oclusion: texturaRugosidad(() => 1, 256, 256, oclusion(a, 256, 256, 1.3, [2, 6])) };
 }
 
 // Rugosidad de la calzada, con la cuadrícula de texturaCalle: huellas de rodadura
