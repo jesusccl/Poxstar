@@ -130,6 +130,11 @@ locales y fáciles de editar en `localStorage`: no son oficiales en ningún caso
   fachadas calculan el relieve en el shader (marcos, vidrios hundidos, cornisas
   y ladrillo) porque no llevan textura; eso solo en calidad alta. Por software
   no se notó diferencia por cuadro; la carga subió unos 0,4 s.
+- **Rugosidad desde la misma altura que las normales.** Lo que sobresale se pule
+  y las juntas quedan mates. La calzada lleva un mapa propio, alineado con sus
+  líneas: huellas de rodadura pulidas, pintura lisa y manchas de aceite. Es solo
+  visual: el aceite no cambia el agarre. Por software no se notó diferencia
+  clara por cuadro.
 - **Coste del postproceso, medido solo por software.** Calidad alta: sombreado
   de contacto (GTAO), brillo, color de tarde y SMAA. Calidad baja (táctil):
   brillo a media resolución, color y FXAA, sin sombreado de contacto. En el
