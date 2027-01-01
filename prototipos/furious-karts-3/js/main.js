@@ -202,7 +202,7 @@ requestAnimationFrame(cuadro);
 // ---------------------------------------------------------------- ganchos de prueba (#debug)
 if (DEBUG) {
   window.__fk3 = {
-    auto, carrera, reg, camara, mundo, renderer, post,
+    auto, carrera, reg, camara, mundo, renderer, post, cieloListo: esc.cieloListo,
     get app() { return app; },
     correr, explorar, reiniciar, pausa,
     // Avanza la simulación sin esperar al reloj (con o sin piloto automático).

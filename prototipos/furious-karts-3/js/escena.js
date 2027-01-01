@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { CALLES, PLAZAS, TIERRA, COSTA, META, SALIDA, PILARES_META, FARO, SENALES, MUROS, CAJONES, azar } from './mapa.js';
 import { texturaRuido, conRuido } from './ruido.js';
 import { superficieAdoquin, superficieBaldosas, superficieAsfalto, rugosidadAsfalto, superficieTablas, superficieCorteza, superficieNeumatico } from './relieve.js';
+import { cargarCielo, ALTURA_SOL, BRUMA } from './cielo.js';
 
 // Mapas de una superficie listos para un material. Con `repeat` se clonan para que
 // cada malla lleve su escala. La rugosidad del mapa es absoluta: el factor va en 1.
@@ -26,7 +27,8 @@ const COLOR_ZONA = {
   fondo: [0x949ba4, 0xa7aeb6, 0x858c95, 0xb2a998],
   aduana: [0xa8977f],
 };
-const SOL_DIR = new THREE.Vector3(-0.55, 0.62, -0.56).normalize();
+// Mismo ángulo que el sol de la foto del cielo, para que las sombras cuadren con ella.
+const SOL_DIR = new THREE.Vector3(-0.55, 0.785 * Math.tan(ALTURA_SOL * Math.PI / 180), -0.56).normalize();
 const HORIZONTE = new THREE.Color(0xc3d8e6), CENIT = new THREE.Color(0x1748a6);
 
 // ---------------------------------------------------------------- utilidades
@@ -288,11 +290,19 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   const cielo = new THREE.Mesh(new THREE.SphereGeometry(820, 32, 16), materialCielo(uRuido, uT));
   cielo.renderOrder = -1; scene.add(cielo);
   const pm = new THREE.PMREMGenerator(renderer);
-  const env = new THREE.Scene(); env.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), materialCielo(uRuido, uT)));
+  const env = new THREE.Scene(), cieloEnv = new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), materialCielo(uRuido, uT)); env.add(cieloEnv);
   const suelo = new THREE.Mesh(new THREE.CircleGeometry(48, 24), new THREE.MeshBasicMaterial({ color: 0x8a8378 }));
   suelo.rotation.x = -Math.PI / 2; suelo.position.y = -2; env.add(suelo);
-  scene.environment = pm.fromScene(env, 0.02).texture;
-  pm.dispose();
+  let entorno = pm.fromScene(env, 0.02);
+  scene.environment = entorno.texture;
+  // El cielo de ruido se ve mientras llega la foto, y se queda si no llega.
+  const cieloListo = cargarCielo(alta, SOL_DIR).then(material => {
+    for (const [m, tope] of [[cielo, 64], [cieloEnv, 5]]) { m.material.dispose(); m.material = material(tope); }
+    const nuevo = pm.fromScene(env, 0.02);
+    scene.environment = nuevo.texture; entorno.dispose(); entorno = nuevo;
+    scene.fog.color.copy(BRUMA); scene.background.copy(BRUMA);
+    return true;
+  }).catch(e => { console.warn('Cielo HDRI no disponible; sigue el procedural.', e); return false; }).finally(() => pm.dispose());
 
   scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x8a7a66, 0.9));
   const sol = new THREE.DirectionalLight(0xffe0b5, 2.8);
@@ -607,7 +617,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
 
   // Lo que el sombreado de contacto (postproceso) debe ignorar.
   const sinAO = [cielo, marcas, ...humo.map(h => h.s)];
-  return { scene, sol, actualizar, limpiar, sinAO };
+  return { scene, cieloListo, sol, actualizar, limpiar, sinAO };
 }
 
 // --------------------------------------------------------------- detalle del barrio

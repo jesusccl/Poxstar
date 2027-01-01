@@ -8,7 +8,7 @@ const { chromium, devices } = require('playwright');
 
 const RAIZ = path.resolve(__dirname, '..');
 const CAPT = process.argv[2] || null, PARTE = process.env.PARTE || 'todo';
-const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.txt': 'text/plain' };
+const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.txt': 'text/plain', '.webp': 'image/webp', '.png': 'image/png' };
 const srv = http.createServer((req, res) => {
   const f = path.join(RAIZ, decodeURIComponent(req.url.split('?')[0].split('#')[0]).replace(/\/$/, '/index.html'));
   if (!f.startsWith(RAIZ) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
@@ -35,6 +35,7 @@ const ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swif
   await p.goto(URL);
   await p.waitForFunction(() => window.__fk3, null, { timeout: 20000 });
   ok(await p.isVisible('#menu'), 'carga y muestra el menú');
+  ok(await p.evaluate(() => __fk3.cieloListo), 'carga el cielo HDRI');
   const est = () => p.evaluate(() => __fk3.estado());
 
   for (const ruta of ['avenida', 'costanera', 'mercado', 'faro']) {
@@ -163,6 +164,16 @@ const ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swif
   ok((await t.evaluate(() => __fk3.estado())).fase === 'cuenta', 'CORRER empieza una carrera desde el modo libre');
   ok(errT.length === 0, 'sin errores en consola (táctil)' + (errT.length ? ': ' + errT.join(' | ') : ''));
   await tc.close();
+
+  console.log('Sin la foto del cielo (archivo bloqueado)');
+  const sc = await b.newContext({ viewport: { width: 480, height: 270 } }), q = await sc.newPage(), errQ = [];
+  q.on('pageerror', e => errQ.push(e.message));
+  await q.route('**/*.webp', r => r.abort());
+  await q.goto(URL); await q.waitForFunction(() => window.__fk3, null, { timeout: 60000 });
+  ok(await q.evaluate(() => __fk3.cieloListo) === false, 'avisa y sigue con el cielo procedural');
+  await q.evaluate(() => __fk3.correr());
+  ok((await q.evaluate(() => __fk3.estado().modo)) === 'carrera' && errQ.length === 0, 'la carrera empieza igual');
+  await sc.close();
   }
 
   await b.close(); srv.close();

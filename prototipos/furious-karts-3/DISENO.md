@@ -140,6 +140,12 @@ locales y fáciles de editar en `localStorage`: no son oficiales en ningún caso
   una aparte porque su gravilla se repite a otra escala. En las fachadas se
   calcula en el shader, también en calidad baja, que no tiene oclusión de
   pantalla. Por software cuesta entre un 1 % y un 3 % más por cuadro.
+- **Cielo HDRI como base más mapa de ganancia.** El `.hdr` de 4K pesa 20 MB; así
+  son 180 KB en escritorio y 76 KB en táctil, con rango de hasta 64 veces el
+  blanco. La luz del sol usa la altura medida en la foto (47,9°; antes 38°) para
+  que las sombras cuadren. En los reflejos se recorta el disco del sol, que ya es
+  una luz aparte. Las nubes ya no se mueven. El cielo de ruido queda de respaldo
+  mientras carga la foto o si falla. Por cuadro cuesta algo menos que el anterior.
 - **Coste del postproceso, medido solo por software.** Calidad alta: sombreado
   de contacto (GTAO), brillo, color de tarde y SMAA. Calidad baja (táctil):
   brillo a media resolución, color y FXAA, sin sombreado de contacto. En el

@@ -105,6 +105,7 @@ pueda aplicarlas igual.
 | `js/escena.js` | Dibujo del barrio y del kart: cielo, sol con sombras, fachadas con balcones, toldos y letreros, cables, árboles, autos estacionados, vendedores, mar, marcas de frenada y humo; el kart (carrocería curva generada en código, piloto con casco, llantas de cinco radios) | sí |
 | `js/ruido.js` | Ruido procedural: genera la textura al cargar y la aplica a suelos, fachadas, árboles y mar (también da las nubes) | sí |
 | `js/relieve.js` | Mapas de normales, rugosidad y oclusión ambiental generados al cargar: adoquines, baldosas, asfalto, madera, corteza y neumáticos | sí |
+| `js/cielo.js`, `cielo/` | Cielo HDRI de Poly Haven (CC0, ver `cielo/LICENCIA.txt`): fondo, reflejos y color de la niebla | sí |
 | `js/postproceso.js` | Filtros sobre la imagen: sombreado de contacto, brillo, color de tarde y antialiasing | sí |
 | `js/camara.js` | Cámara de persecución que no atraviesa fachadas | sí |
 | `js/entrada.js` | Teclado, táctil y mando | no |

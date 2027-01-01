@@ -1,0 +1,8 @@
+Cielo: "Kloofendal 48d Partly Cloudy (Pure Sky)", de Poly Haven.
+Autores: Greg Zaal (original) y Jarod Guest (edición del cielo).
+Licencia: CC0 (dominio público). https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+
+Convertido para el juego desde el HDR de 4096x2048 (md5 816340c969d2e60d659051d13ac3c4dc):
+solo la mitad superior, como imagen base (sRGB) y mapa de ganancia.
+  lineal = base * 2^(6 * ganancia)
+El rango llega a 64 veces el blanco; el disco del sol queda recortado ahí.
