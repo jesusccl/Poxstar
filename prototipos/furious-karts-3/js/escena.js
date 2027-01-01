@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { CALLES, PLAZAS, TIERRA, COSTA, META, SALIDA, PILARES_META, FARO, SENALES, MUROS, CAJONES, azar } from './mapa.js';
 import { texturaRuido, conRuido } from './ruido.js';
 import { superficieAdoquin, superficieBaldosas, superficieAsfalto, rugosidadAsfalto, superficieTablas, superficieCorteza, superficieNeumatico } from './relieve.js';
+import { instalarSombras, conDispersion } from './luz.js';
 import { cargarCielo, ALTURA_SOL, BRUMA } from './cielo.js';
 
 // Mapas de una superficie listos para un material. Con `repeat` se clonan para que
@@ -310,7 +311,9 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   const R = alta ? 70 : 50;
   Object.assign(sol.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 400 });
   sol.shadow.mapSize.set(alta ? 2048 : 1024, alta ? 2048 : 1024);
-  sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.04;
+  sol.shadow.bias = -0.00015; // 6 cm: el filtro ya compensa la pendiente
+  instalarSombras(alta, 2 * R);
+  sol.shadow.normalBias = 0.04;
   scene.add(sol, sol.target);
 
   // Mar con oleaje (mapa de normales que se desplaza)
@@ -466,7 +469,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   fruta.count = nfr; scene.add(fruta);
   const geoToldo = new THREE.BoxGeometry(1, 0.08, 1);
   const toldo = (x, z, ancho, fondo, y, k) => {
-    const m = new THREE.Mesh(geoToldo, new THREE.MeshStandardMaterial({ map: tToldo[k % tToldo.length], roughness: 0.8 }));
+    const m = new THREE.Mesh(geoToldo, conDispersion(new THREE.MeshStandardMaterial({ map: tToldo[k % tToldo.length], roughness: 0.8 }), 'lona'));
     m.scale.set(ancho, 1, fondo); m.position.set(x, y, z); m.rotation.x = -0.2; m.castShadow = true; scene.add(m);
   };
   mundo.puestos.forEach((p, i) => toldo(p.x, p.z - 0.6, p.hx * 2 + 0.4, p.hz * 2 + 1.6, 2.7, i));
@@ -499,7 +502,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   const arb = mundo.arboles.filter(a => a.tipo === 'arbol'), pal = mundo.arboles.filter(a => a.tipo === 'palmera');
   const mTronco = new THREE.MeshStandardMaterial({ color: 0x5b4636, ...mapasDe(superficieCorteza()) });
   const troncos = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16, 0.24, 3.2, 7), mTronco, Math.max(1, arb.length));
-  const copas = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.9, 1), conRuido(new THREE.MeshStandardMaterial({ roughness: 0.85, flatShading: true }), 'hoja', uRuido), Math.max(1, arb.length * 2));
+  const copas = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.9, 1), conDispersion(conRuido(new THREE.MeshStandardMaterial({ roughness: 0.85, flatShading: true, shadowSide: THREE.FrontSide }), 'hoja', uRuido), 'copa'), Math.max(1, arb.length * 2));
   const verdes = [0x4f7f3a, 0x5d8f40, 0x3f6e35, 0x6b9a48];
   troncos.count = arb.length; copas.count = arb.length * 2;
   arb.forEach((a, i) => {
@@ -514,7 +517,7 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
   const geoPalmTronco = unir([...Array(6)].map((_, k) => [new THREE.CylinderGeometry(0.17 - k * 0.012, 0.2 - k * 0.012, 1.25, 7), M4(k * k * 0.025, 0.62 + k * 1.2, 0, 0, 0, -k * 0.035)]));
   const geoPalmHojas = unir([...Array(7)].map((_, k) => [new THREE.BoxGeometry(0.5, 0.05, 3.2), M4(Math.sin(k / 7 * Math.PI * 2) * 1.5 + 0.9, 7.05, Math.cos(k / 7 * Math.PI * 2) * 1.5, 0.35, k / 7 * Math.PI * 2, 0)]));
   const ptr = new THREE.InstancedMesh(geoPalmTronco, new THREE.MeshStandardMaterial({ color: 0x8a6b4a, roughness: 0.9 }), Math.max(1, pal.length));
-  const pho = new THREE.InstancedMesh(geoPalmHojas, conRuido(new THREE.MeshStandardMaterial({ color: 0x4e8a3a, roughness: 0.8, side: THREE.DoubleSide }), 'hoja', uRuido), Math.max(1, pal.length));
+  const pho = new THREE.InstancedMesh(geoPalmHojas, conDispersion(conRuido(new THREE.MeshStandardMaterial({ color: 0x4e8a3a, roughness: 0.8, side: THREE.DoubleSide }), 'hoja', uRuido), 'hoja'), Math.max(1, pal.length));
   ptr.count = pho.count = pal.length;
   pal.forEach((a, i) => { const m = M4(a.x, 0, a.z, 0, rr() * 6.28, 0); ptr.setMatrixAt(i, m); pho.setMatrixAt(i, m); });
   ptr.castShadow = pho.castShadow = true; scene.add(ptr, pho);
@@ -617,6 +620,9 @@ export function crearEscena(renderer, mundo, { calidad = 'alta' } = {}) {
 
   // Lo que el sombreado de contacto (postproceso) debe ignorar.
   const sinAO = [cielo, marcas, ...humo.map(h => h.s)];
+  // Todo lo que proyecta sombra también la recibe.
+  scene.traverse(o => { if (o.castShadow && o.isMesh) o.receiveShadow = true; });
+
   return { scene, cieloListo, sol, actualizar, limpiar, sinAO };
 }
 
@@ -682,7 +688,7 @@ function detalleFachadas(scene, cuerpos) {
   // Toldos de comercio: rayas blancas por textura, color por instancia.
   const tRayas = lienzo(64, 64, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = '#f4efe4'; for (let i = 0; i < 4; i++) g.fillRect(i * 16 + 8, 0, 8, h); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, h - 6, w, 6); });
   const COL_TOLDO = [0x2a9d8f, 0xc1272d, 0x1d4e89, 0x2d6a4f, 0xe76f51];
-  const mt = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.06, 1), new THREE.MeshStandardMaterial({ map: tRayas, roughness: 0.85 }), Math.max(1, tol.length));
+  const mt = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.06, 1), conDispersion(new THREE.MeshStandardMaterial({ map: tRayas, roughness: 0.85 }), 'lona'), Math.max(1, tol.length));
   mt.count = tol.length; const col = new THREE.Color();
   tol.forEach((t, i) => { mt.setMatrixAt(i, t.m); mt.setColorAt(i, col.setHex(COL_TOLDO[t.c])); });
   mt.castShadow = true; scene.add(mt);
@@ -762,7 +768,7 @@ function vendedores(scene, puestos) {
   const ROPA = [0x264653, 0xe76f51, 0x2a9d8f, 0xf4a261, 0x6d597a, 0xb56576, 0x355070];
   const PIEL = [0xf1c27d, 0xe0ac69, 0xc68642, 0x8d5524, 0xffdbac];
   const torso = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.27, 0.95, 10), new THREE.MeshStandardMaterial({ roughness: 0.85 }), gente.length);
-  const cabeza = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 12, 8), new THREE.MeshStandardMaterial({ roughness: 0.7 }), gente.length);
+  const cabeza = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 12, 8), conDispersion(new THREE.MeshStandardMaterial({ roughness: 0.7 }), 'piel'), gente.length);
   const piernas = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2, 0.18, 0.8, 8), new THREE.MeshStandardMaterial({ color: 0x2b2d42, roughness: 0.9 }), gente.length);
   const c = new THREE.Color();
   gente.forEach((p, i) => {
@@ -860,7 +866,7 @@ export function crearKart(color = 0xff5a1f, fantasma = false) {
   const vidrio = new THREE.MeshStandardMaterial({ color: 0x0f1a24, roughness: 0.03, metalness: 0.7, transparent: true, opacity: fantasma ? 0.3 : 0.78, depthWrite: false });
   const llanta = new THREE.MeshStandardMaterial({ color: 0xb8bec6, roughness: 0.25, metalness: 0.95, ...op });
   const cromo = new THREE.MeshStandardMaterial({ color: 0xe6e9ee, roughness: 0.15, metalness: 1, ...op });
-  const add = (geo, mat, x = 0, y = 0, z = 0, padre = carro) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = !fantasma; padre.add(m); return m; };
+  const add = (geo, mat, x = 0, y = 0, z = 0, padre = carro) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = !fantasma; padre.add(m); return m; };
 
   add(geoCarroceria(), pint);
   const cab = add(geoCabina(), [pint, vidrio]); cab.renderOrder = 1;

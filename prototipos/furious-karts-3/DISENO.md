@@ -146,6 +146,13 @@ locales y fáciles de editar en `localStorage`: no son oficiales en ningún caso
   que las sombras cuadren. En los reflejos se recorta el disco del sol, que ya es
   una luz aparte. Las nubes ya no se mueven. El cielo de ruido queda de respaldo
   mientras carga la foto o si falla. Por cuadro cuesta algo menos que el anterior.
+- **Sombras suaves (PCSS) y dispersión con el mismo mapa de sombras.** En
+  escritorio la penumbra crece con la distancia al objeto que tapa el sol; en
+  táctil es un radio fijo con 9 lecturas en vez de 17. La dispersión mide en ese
+  mapa cuánta hoja o lona atravesó la luz. Es una aproximación: no simula la luz
+  rebotando por dentro. Por software, un 8 % más por cuadro en escritorio y un
+  2 % en táctil (esta vez con la escena táctil de verdad; las cifras de calidad
+  baja de los puntos anteriores usaban la escena de escritorio).
 - **Coste del postproceso, medido solo por software.** Calidad alta: sombreado
   de contacto (GTAO), brillo, color de tarde y SMAA. Calidad baja (táctil):
   brillo a media resolución, color y FXAA, sin sombreado de contacto. En el
